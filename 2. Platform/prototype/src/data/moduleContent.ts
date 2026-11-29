@@ -1303,6 +1303,8 @@ const M6_CHAPTER_2: ChapterContent = {
        * text is unchanged. **Case 4 is the old cases 4 and 5 merged into one
        * slice** in the revised source; no artwork shows both, so it renders as
        * live chat (`turns`), where coach lines are highlighted the same way.
+       * The old case-4/5 images were deleted and 6-8 renumbered to 5-7
+       * (2026-11-30), so file numbers match the steps.
        */
       id: 's15-ch2-know-how',
       navLabel: 'Know how',
@@ -1422,7 +1424,7 @@ const M6_CHAPTER_2: ChapterContent = {
             },
             {
               type: 'Case scenario',
-              image: 'case-6',
+              image: 'case-5',
               conversation:
                 'Coach: That helps me understand the pattern. They may be spending quite a long time in bed before they’re actually ready to sleep, and the daytime sleep may also be reducing some of the sleep hunger that would otherwise build by the evening. Care partner: I hadn’t thought about the nap affecting bedtime. I thought they needed it because they were tired. Coach: That makes sense. The nap may well be meeting a genuine need for rest, so I wouldn’t want to assume it needs to be removed.',
               prompt: 'Let\'s identify the coaching skills being used and explore why they matter.',
@@ -1445,7 +1447,7 @@ const M6_CHAPTER_2: ChapterContent = {
             },
             {
               type: 'Case scenario',
-              image: 'case-7',
+              image: 'case-6',
               conversation:
                 'Coach: Before we think about changing anything, I’d also like to understand what the caring role looks like overnight. Do you need to wake them, or change your own routine around them? Care partner: Yes, sometimes they’re awake at 2 or 3 in the morning, and I’m up with them. It can be so exhausting. Coach: That sounds important. Their sleep pattern isn’t happening in isolation, what happens overnight affects you both, and your routines need to be realistic around the care you’re providing.',
               prompt: 'Let\'s choose which skills the coach is showing, and see why.',
@@ -1468,7 +1470,7 @@ const M6_CHAPTER_2: ChapterContent = {
             },
             {
               type: 'Case scenario',
-              image: 'case-8',
+              image: 'case-7',
               conversation:
                 'Coach: From what you’ve described, there are a few things we could keep an eye on: the variable daytime naps, the long period between getting into bed and actually falling asleep, and how consistently they wake and go to bed. We can use that information to work out what, if anything, is worth changing.',
               prompt: 'Finally, the coach is summarising what they have learnt. What skills did you notice them use?',
