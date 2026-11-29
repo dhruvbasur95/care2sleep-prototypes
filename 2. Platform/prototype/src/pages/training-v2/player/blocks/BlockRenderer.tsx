@@ -63,6 +63,8 @@ import { ChunkedText } from './ChunkedText'
  *  one on the same slide and is labelled by it — the frames draw no title of
  *  their own, and one slide never carries two Know How blocks. */
 const KNOW_HOW_TITLE_ID = 'know-how-title'
+/** Only on a Style 1 heading that opens its slide, so it is unique per slide. */
+const STYLE_1_TITLE_ID = 'style-1-title'
 import { YourTurnFreeText } from './YourTurnFreeText'
 import { YourTurnRanking } from './YourTurnRanking'
 /* The animated pillow, imported from the Consumer Portal rather than copied
@@ -872,7 +874,10 @@ export function BlockView({
             <CaseScenarioBlock
               label={block.label}
               cases={block.cases}
-              labelledBy={KNOW_HOW_TITLE_ID}
+              // Whichever heading the slide has: a Know How block's, or (Module 6
+              // slide 23) a Style 1 heading that opens the slide. An id that
+              // does not resolve is skipped by `aria-labelledby`.
+              labelledBy={`${KNOW_HOW_TITLE_ID} ${STYLE_1_TITLE_ID}`}
               variant={block.variant}
             />
           </div>
@@ -903,17 +908,25 @@ export function BlockView({
     case 'text-3':
       return (
         <div>
-          <Heading
-            data-slide-heading={isFirst || undefined}
-            tabIndex={isFirst ? -1 : undefined}
-            className="text-sub-greeting leading-[1.4] text-ink outline-none"
-          >
-            <InlineText text={block.subtitle} />
-          </Heading>
+          {/* Module 6 Ch2 (2026-11-30) authors a Style 2 block with the
+              Sub-heading left empty; the body then stands alone rather than
+              under an empty heading. */}
+          {block.subtitle.trim() && (
+            <Heading
+              data-slide-heading={isFirst || undefined}
+              tabIndex={isFirst ? -1 : undefined}
+              className="text-sub-greeting leading-[1.4] text-ink outline-none"
+            >
+              <InlineText text={block.subtitle} />
+            </Heading>
+          )}
           {/* Module 7 authors some Style 2 blocks with the Body left empty; the
               sub-heading then stands alone rather than over an empty gap. */}
           {block.body.trim() && (
-            <ChunkedText text={block.body} className="mt-2 text-body text-ink-muted" />
+            <ChunkedText
+              text={block.body}
+              className={cn(block.subtitle.trim() && 'mt-2', 'text-body text-ink-muted')}
+            />
           )}
         </div>
       )
@@ -926,6 +939,7 @@ export function BlockView({
       return (
         <div>
           <Heading
+            id={isFirst ? STYLE_1_TITLE_ID : undefined}
             data-slide-heading={isFirst || undefined}
             tabIndex={isFirst ? -1 : undefined}
             className="font-display text-display-md text-ink text-balance outline-none"
@@ -1323,7 +1337,7 @@ export function BlockView({
               style={{ aspectRatio: '1281 / 360' }}
             >
               <img
-                src={`${import.meta.env.BASE_URL}illustrations/module-outro/summary-band.webp`}
+                src={`${import.meta.env.BASE_URL}illustrations/module-outro/${block.bannerArt ?? 'summary-band'}.webp`}
                 alt=""
                 className="block h-full w-full object-cover"
               />
@@ -1416,8 +1430,22 @@ export function nextModuleFromOutro(block: Extract<Block, { tag: 'chapter-outro'
   return Number.isFinite(number) ? PATHWAY_MODULES_V2[number - 1] : undefined
 }
 
+/**
+ * The pillow art for each module that can come up next, keyed by its number in
+ * the source's "Coming up next" cell. A module with no entry falls back to the
+ * shared `coming-up-next` image (the old Module 7 bed), so adding art for one
+ * module never changes another's summary. Module 7's entry is Module 6's summary
+ * art and Module 8's is Module 7's (both 2026-11-30, the new flat icon style).
+ */
+const COMING_UP_NEXT_ART: Record<number, string> = {
+  7: 'coming-up-next-m07',
+  8: 'coming-up-next-m08',
+}
+
 export function ComingUpNextCard({ block }: { block: Extract<Block, { tag: 'chapter-outro' }> }) {
   const nextModuleName = nextModuleFromOutro(block)?.title
+  const nextNumber = Number(block.comingUpNext.match(/\d+/)?.[0])
+  const nextArt = COMING_UP_NEXT_ART[nextNumber] ?? 'coming-up-next'
 
   return (
     <div className="flex flex-col items-center gap-12 rounded-[16px] bg-primary p-10 shadow-card lg:flex-row">
@@ -1463,7 +1491,7 @@ export function ComingUpNextCard({ block }: { block: Extract<Block, { tag: 'chap
         </defs>
         <path d={PILLOW_SHAPES[0].d} fill="#FBF5E6" />
         <image
-          href={`${import.meta.env.BASE_URL}illustrations/module-outro/coming-up-next.webp`}
+          href={`${import.meta.env.BASE_URL}illustrations/module-outro/${nextArt}.webp`}
           x={-324.265 * 0.06}
           y={-248.48 * 0.06}
           width={324.265 * 1.12}

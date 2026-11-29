@@ -71,6 +71,10 @@ export interface TrainingModuleV2 {
   cover: {
     colors: readonly [string, string, string]
     image?: string
+    /** CSS `background-position` for the module overview's wide hero only,
+     *  which shows a ~4:1 slice of a 16:9 cover. Set it when the centred slice
+     *  would clip a face (never allowed, 2026-11-30); cards ignore it. */
+    heroPosition?: string
   }
   estimatedMinutes: number
 }
@@ -81,7 +85,7 @@ export const PATHWAY_MODULES_V2: TrainingModuleV2[] = [
     // in `pathway.ts` for why this card and not module 2's, and why the id
     // stays `portal-orientation` while the copy does not.
     id: 'portal-orientation',
-    // Both strings are the source's own, from `05. Modules/Module 6_updated.md`'s MODULE
+    // Both strings are the source's own, from `05. Modules/Module 6/Module 6.md`'s MODULE
     // SETUP table — the description from "Core message". They are NOT written
     // here: a first pass invented a hero sub-line and it was caught.
     //
@@ -108,6 +112,8 @@ export const PATHWAY_MODULES_V2: TrainingModuleV2[] = [
     cover: {
       colors: ['#1c2b4a', '#5b7fa6', '#f0d9a8'],
       image: `${import.meta.env.BASE_URL}illustrations/modules/building-blocks-cover.webp`,
+      // Faces sit in the upper third; a centred 4:1 slice cut them at 1512px.
+      heroPosition: 'center 18%',
     },
     estimatedMinutes: 35,
   },
@@ -128,10 +134,12 @@ export const PATHWAY_MODULES_V2: TrainingModuleV2[] = [
     status: 'not-started',
     progress: 0,
     cover: {
-      // The curriculum's own cover for this topic (the Sleep-group
-      // `retraining-brain-sleep` card's), reused rather than generated.
+      // Redrawn 2026-11-30 with Module 7's pair A cast (the file is shared
+      // with the Sleep-group `retraining-brain-sleep` card).
       colors: ['#dce8ec', '#5a8ca3', '#a7c4b8'],
       image: `${import.meta.env.BASE_URL}illustrations/modules/retraining-brain-sleep-cover.webp`,
+      // Faces sit in the upper third; a centred 4:1 slice cut them at 1512px.
+      heroPosition: 'center 13%',
     },
     estimatedMinutes: 35,
   },

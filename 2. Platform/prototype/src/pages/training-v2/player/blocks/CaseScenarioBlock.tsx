@@ -107,6 +107,14 @@ export function CaseScenarioBlock({
             ) : (
               <ConversationImage case_={case_} />
             )}
+            {/* The case's own lead-in, in the interactive block title's type
+                (`InteractiveBlock`), between the conversation and the
+                question — where the source puts it. */}
+            {case_.prompt?.trim() && (
+              <p className="mt-6 text-sub-greeting leading-[1.4] text-primary text-pretty">
+                {case_.prompt}
+              </p>
+            )}
           </div>
         )
       }}

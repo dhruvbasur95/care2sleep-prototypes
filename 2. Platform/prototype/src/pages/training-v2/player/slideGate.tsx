@@ -27,7 +27,7 @@ import {
  * | **interaction** | one gated block reporting itself done |
  *
  * A slide is ready when **every** gate registered on it is satisfied. Slide 22
- * (`s23-ch3-your-turn-1`) carries two Your-turn blocks, so a single boolean
+ * (`s25-ch3-your-turn`) carries two Your-turn blocks, so a single boolean
  * would have let a coach past after answering one of them.
  *
  * ## Why a context and not props

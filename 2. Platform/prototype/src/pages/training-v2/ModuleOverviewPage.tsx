@@ -412,7 +412,11 @@ export function ModuleOverviewPage() {
       <AppHeader portal="training-v2" />
 
       <div className="relative overflow-hidden">
-        <div aria-hidden="true" className="absolute inset-0" style={moduleArt(module.cover.colors, module.cover.image)} />
+        <div aria-hidden="true" className="absolute inset-0" style={{
+            ...moduleArt(module.cover.colors, module.cover.image),
+            ...(module.cover.heroPosition ? { backgroundPosition: module.cover.heroPosition } : null),
+          }}
+        />
         <div aria-hidden="true" className="absolute inset-0 bg-black/70" />
 
         {/* Padding lives here, on the centered content box, not on the

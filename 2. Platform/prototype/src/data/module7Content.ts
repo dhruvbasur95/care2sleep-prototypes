@@ -98,6 +98,7 @@ const M7_OUTRO_SLIDE: Slide = {
   blocks: [
     {
       tag: 'chapter-outro',
+      bannerArt: 'm07-s24-summary-banner',
       moduleSummary:
         'In this module, you have learnt how sleep associations develop and explored four stimulus control strategies to help rebuild the connection between bed and sleep. You have also learnt how to respond calmly and supportively to night awakenings, particularly when supporting someone living with dementia.',
       comingUpNext: 'Module 8',
@@ -786,8 +787,7 @@ const M7_CHAPTER_3: ChapterContent = {
           chapterTitle: 'When Sleep Is Interrupted: Understanding and Responding to Awakenings',
           whatYouWillLearn:
             'In this chapter, you will learn how to support night-time wakefulness with understanding and empathy.',
-          // Verbatim, though the Skills row below it names all six — flagged.
-          coreSkillsIntro: 'We\'ll look at two parts of the SIPTEA framework:',
+          coreSkillsIntro: 'We\'ll look at six parts of the SIPTEA framework:',
           coreSkills: [...SIX_COMPONENTS, ...SUB_SKILLS, 'Open Questions'],
         },
       ],
@@ -993,7 +993,6 @@ export const MODULE_7: ModuleContent = {
  * read-only). Everything above is transcribed as authored.
  */
 export const CONTENT_FLAGS: string[] = [
-  'Chapter 3 intro: the fixed title reads "We\'ll look at two parts of the SIPTEA framework:" but its Skills row lists all six components.',
   'No chapter carries a "Scenarios used in this Chapter" selection or a repeated Know How / You Might Also Hear / Your turn / Transition unit, so every chapter is built as one pass (scenarioCount 1) and slides are read in source order.',
   'Chapter 3 has no Transition slide; the module goes straight from its Know Why (slide 23) to the module summary (slide 24).',
   'The Click to reveal blocks (slides 6 and 15) name the speaker in their Topic / concept column ("Person with lived experience might say…", "Care partner might say…", "Dyad might say…"). The block does not render that column, so who is speaking is not shown.',
