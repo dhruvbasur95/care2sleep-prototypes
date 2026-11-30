@@ -1237,9 +1237,9 @@ const M8_CHAPTER_3: ChapterContent = {
           heading: 'Supporting Your Dyad Through Light and Daily Activity',
           subheading: 'Watch a video putting these coaching strategies into action:',
         },
-        // Chapter 3's scenario video — placeholder until a YouTube id exists.
-        // Its dialogue script stays in module.md.
-        { tag: 'video', variant: 'scenario' },
+        // Chapter 3's case scenario video (2026-11-30). Its dialogue script
+        // stays in module.md — a `<Video block>` is only its YouTube id.
+        { tag: 'video', variant: 'scenario', youtubeId: 's6j9znjOlTQ' },
       ],
     },
     {
