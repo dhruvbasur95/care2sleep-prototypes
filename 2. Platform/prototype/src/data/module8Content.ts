@@ -12,10 +12,12 @@
  *   python3 "06. verify-slides.py" "05. Modules/Module 8/Module 8.md" "../2. Platform/prototype/src/data/module8Content.ts"
  *   python3 "09. verify-transcription.py" "05. Modules/Module 8/Module 8.md" "../2. Platform/prototype/src/data/module8Content.ts"
  *
- * Videos and images are placeholders (direct instruction, 2026-11-27: "images
- * and videos stay placeholder"): no YouTube ids, no artwork stems, no
- * `heroArt`, and no `brief`/`script` — a `<Video block>` is only its id, and an
- * `<Image block>`'s description is a brief for the artist, not copy.
+ * Videos are still placeholders (no YouTube ids yet), and there is no
+ * `brief`/`script` — a `<Video block>` is only its id, and an `<Image block>`'s
+ * description is a brief for the artist, not copy. Artwork landed 2026-11-30
+ * (Round 100): chapter covers, image blocks, accordion rows and the summary
+ * banner, cast = the older woman of pair A and her son (the auburn-bearded man),
+ * originals in `05. Modules/Module 8/Module 8 assets/`.
  *
  * Inline emphasis is kept as the source's own markdown and rendered by
  * `InlineText`; bold that formats a whole field is dropped. Paragraph breaks and
@@ -97,6 +99,7 @@ const M8_OUTRO_SLIDE: Slide = {
   blocks: [
     {
       tag: 'chapter-outro',
+      bannerArt: 'm08-s26-summary-banner',
       moduleSummary:
         'In this module, you have explored how sleep is regulated by the body\'s internal clock and how everyday habits related to light, physical activity, and routines, can influence sleep and wakefulness, particularly for people living with dementia.',
       comingUpNext: 'Module 9',
@@ -124,6 +127,7 @@ const M8_CHAPTER_1: ChapterContent = {
         {
           tag: 'chapter-intro',
           chapterNumber: 'Chapter 1',
+          heroArt: 'm08-ch1-cover',
           chapterTitle: 'What is the Clock?',
           whatYouWillLearn:
             'In this chapter, you will learn about the Body Clock, how it regulates our natural sleep-wake cycle, and how it works alongside Sleep Drive to determine when we feel sleepy and alert.',
@@ -193,7 +197,7 @@ const M8_CHAPTER_1: ChapterContent = {
             'In Module 6 - The Building Blocks of Good Sleep, we introduced the Good Sleep Recipe and how Process S of the Two-Process Model of Sleep Regulation involves building sleep drive (or hunger for sleep).\n\n' +
             'In this module, we will now introduce you to the second process of our model: Process C. Where Process S helps explain the pressure to sleep, Process C explains how our body knows to sleep at night and be alert during the day.',
         },
-        { tag: 'image' },
+        { tag: 'image', image: 'm08-ch1-s04-body-clock-day' },
         {
           tag: 'text-3',
           subtitle: 'The Body Clock: Your Internal 24-Hour Rhythm',
@@ -202,7 +206,7 @@ const M8_CHAPTER_1: ChapterContent = {
             'And as Module 6 first highlighted, the Body Clock (Process C) helps determine the timing of sleep and wakefulness across the 24-hour day. The body clock sends signals that change throughout the day, helping us feel alert during the day and gradually preparing our bodies for sleep at night.\n\n' +
             'Process C (Body Clock) works together with Process S (Sleep Drive) to regulate sleep, helping align sleep pressure with the body\'s natural sleep-wake rhythm.',
         },
-        { tag: 'image' },
+        { tag: 'image', image: 'm08-ch1-s04-process-c-rhythm' },
         {
           tag: 'text-3',
           subtitle: 'How Does the Body Clock Work?',
@@ -246,7 +250,7 @@ const M8_CHAPTER_1: ChapterContent = {
             '- Exposure to bright light before bedtime.\n\n' +
             'Over time, ongoing disruption can affect overall health and contribute to sleep disorders.',
         },
-        { tag: 'image' },
+        { tag: 'image', image: 'm08-ch1-s05-body-clock-disruptors' },
         {
           tag: 'text-3',
           subtitle: 'The Body Clock and Dementia',
@@ -325,28 +329,30 @@ const M8_CHAPTER_1: ChapterContent = {
           subheading:
             'Read on to learn more about how these two processes work together and what happens when they\'re out of sync.',
         },
-        // Four rows, no artwork yet: each image pane renders its numbered
-        // placeholder.
         {
           tag: 'accordion-image',
           items: [
             {
+              image: 'm08-ch1-s07-two-processes',
               subtitle: 'Factors influencing the Two-process Model of Sleep',
               body: 'The Two-Process Model explains the basic “engine” behind sleep: Process S builds the need for sleep, while Process C helps regulate the timing of sleep and wakefulness.',
             },
             {
+              image: 'm08-ch1-s07-working-together',
               subtitle: 'When these two processes are working together',
               body:
                 'We build enough sleep pressure during the day, while we receive strong signals from our body clock to be awake during the day and sleep at night.\n\n' +
                 'Throughout the day, the body clock\'s alerting signals gradually increase, helping us stay awake despite growing sleep pressure. In the evening, these altering signals decrease, allowing sleep pressure to take over and support sleep.',
             },
             {
+              image: 'm08-ch1-s07-mismatch',
               subtitle: 'When there is a mismatch between the two processes',
               body:
                 'Falling asleep, or staying asleep, might be harder.\n\n' +
                 'For example, if we have built up strong sleep pressure but our body clock is still signalling wakefulness, we may feel tired but struggle to fall asleep. Similarly, if our body clock is signalling that it is time for sleep but we have not built up enough sleep pressure (for example, after a long nap), we may not feel ready to sleep.',
             },
             {
+              image: 'm08-ch1-s07-other-factors',
               subtitle: 'Other factors that influence sleep',
               body:
                 'Even when the body\'s natural sleep processes are working as intended, other factors can make sleep more difficult. For example, stress, worry, pain, medications, environmental factors and sleep disorders can all influence how easily we fall asleep, how well we stay asleep and how refreshed we feel the next day.\n\n' +
@@ -558,6 +564,7 @@ const M8_CHAPTER_2: ChapterContent = {
         {
           tag: 'chapter-intro',
           chapterNumber: 'Chapter 2',
+          heroArt: 'm08-ch2-cover',
           chapterTitle: 'Using Light to Support the Body Clock',
           whatYouWillLearn:
             'In this chapter, you’ll learn how light exposure at different times of the day can help regulate the body clock and support better sleep. We’ll explore practical ways to use morning, daytime and evening light to encourage a healthy sleep-wake rhythm, as well as how to adapt these strategies to support people living with dementia.',
@@ -897,6 +904,7 @@ const M8_CHAPTER_3: ChapterContent = {
         {
           tag: 'chapter-intro',
           chapterNumber: 'Chapter 3',
+          heroArt: 'm08-ch3-cover',
           chapterTitle: 'Moving Through the Day: Building Healthy Habits for Better Sleep',
           whatYouWillLearn:
             'In this chapter, you will learn how movement and daily routines can support better sleep and wellbeing.',
@@ -965,7 +973,7 @@ const M8_CHAPTER_3: ChapterContent = {
             'Research suggests that regular physical activity can help regulate the body\'s clock genes and synchronise the circadian rhythm, supporting a healthier sleep-wake cycle.\n\n' +
             'Being active during the day can also help create structure and routine, improve mood and reduce long periods of sitting or daytime sleeping. Together, these benefits can help reinforce the body\'s natural signals for when to be awake and when to sleep.',
         },
-        { tag: 'image' },
+        { tag: 'image', image: 'm08-ch3-s21-garden-walk' },
         {
           tag: 'text-3',
           subtitle: 'Making Movement Part of Everyday Life',
@@ -979,7 +987,7 @@ const M8_CHAPTER_3: ChapterContent = {
             '- Build movement into activities that are already part of the daily routine, such as housework, walking to appointments or spending time in the garden.\n\n' +
             'Remember, consistency is more important than intensity. Even small amounts of enjoyable movement throughout the day can make a difference.',
         },
-        { tag: 'image' },
+        { tag: 'image', image: 'm08-ch3-s21-everyday-activities' },
         {
           tag: 'style-1',
           heading: 'Timing Matters',

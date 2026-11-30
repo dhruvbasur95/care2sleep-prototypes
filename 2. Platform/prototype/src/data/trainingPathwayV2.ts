@@ -158,10 +158,12 @@ export const PATHWAY_MODULES_V2: TrainingModuleV2[] = [
     status: 'not-started',
     progress: 0,
     cover: {
-      // The curriculum's own cover for this topic (the Sleep-group
-      // `resetting-body-clock` card's), reused rather than generated.
+      // Redrawn 2026-11-30 with Module 8's cast, the mother and her son (the
+      // file is shared with the Sleep-group `resetting-body-clock` card).
       colors: ['#232838', '#4a6fa1', '#7fd1c9'],
       image: `${import.meta.env.BASE_URL}illustrations/modules/resetting-body-clock-cover.webp`,
+      // Faces sit in the upper third; a centred 4:1 slice cut them at 1512px.
+      heroPosition: 'center 15%',
     },
     estimatedMinutes: 35,
   },

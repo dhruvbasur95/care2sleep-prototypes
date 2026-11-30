@@ -1436,10 +1436,12 @@ export function nextModuleFromOutro(block: Extract<Block, { tag: 'chapter-outro'
  * shared `coming-up-next` image (the old Module 7 bed), so adding art for one
  * module never changes another's summary. Module 7's entry is Module 6's summary
  * art and Module 8's is Module 7's (both 2026-11-30, the new flat icon style).
+ * Module 9's (calm mind and body) is Module 8's summary art, same day.
  */
 const COMING_UP_NEXT_ART: Record<number, string> = {
   7: 'coming-up-next-m07',
   8: 'coming-up-next-m08',
+  9: 'coming-up-next-m09',
 }
 
 export function ComingUpNextCard({ block }: { block: Extract<Block, { tag: 'chapter-outro' }> }) {
