@@ -641,8 +641,8 @@ const M8_CHAPTER_2: ChapterContent = {
             'When our eyes sense light, it sends a powerful message to our brain to “wake up”. This means we can use light strategically to help reset our body clocks each day.\n\n' +
             'A lot of the tools you’ll be learning about in this module come from a treatment approach called ***Light Therapy***. Light Therapy involves getting light at certain times of the day, usually through natural light or a specialised light box, and has been shown to improve mood in older adults and people living with dementia.',
         },
-        // Chapter 2's knowledge video — placeholder until a YouTube id exists.
-        { tag: 'video', variant: 'knowledge' },
+        // Chapter 2's knowledge video (2026-12-01).
+        { tag: 'video', variant: 'knowledge', youtubeId: 'L5oh6G_ICSg' },
       ],
     },
     {
