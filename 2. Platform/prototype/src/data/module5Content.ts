@@ -14,8 +14,10 @@
  *
  * Built 2026-12-02 (direct instruction: "add it before module 6"). Videos are
  * placeholders (no YouTube ids yet) and there is no `brief`/`script` — a
- * `<Video block>` is only its id. No artwork yet: image blocks, accordion rows,
- * flip cards and chapter covers render their placeholders.
+ * `<Video block>` is only its id. Flip cards (18) and accordion rows (18,
+ * slides 11/12/13/22/24/26, 2026-12-02) have their artwork; image blocks,
+ * chapter covers, the module cover and the summary banner still render
+ * placeholders.
  *
  * Inline emphasis is kept as the source's own markdown and rendered by
  * `InlineText`; bold that formats a whole field is dropped. Paragraph breaks and
@@ -532,10 +534,12 @@ const M5_CHAPTER_2: ChapterContent = {
           tag: 'accordion-image',
           items: [
             {
+              image: 'm05-ch2-s11-pillar-of-health',
               subtitle: 'Sleep as a pillar of good health',
               body: 'Sleep can be considered one of the three pillars of good health, alongside diet and exercise.',
             },
             {
+              image: 'm05-ch2-s11-life-spent-sleeping',
               subtitle: 'How much of our lives do we spend sleeping?',
               body:
                 'You may have heard the saying that we spend a third of our lives sleeping? That’s true! Each of us spend a big proportion of our lives sleeping:\n\n' +
@@ -543,6 +547,7 @@ const M5_CHAPTER_2: ChapterContent = {
                 '- Adults: Approximately 33%',
             },
             {
+              image: 'm05-ch2-s11-disrupted-sleep-impact',
               subtitle: 'The impact of disrupted sleep',
               body:
                 'What’s more, sleep disruptions are associated with:\n\n' +
@@ -574,6 +579,7 @@ const M5_CHAPTER_2: ChapterContent = {
           tag: 'accordion-image',
           items: [
             {
+              image: 'm05-ch2-s12-biological-factors',
               subtitle: 'Biological Factors',
               body:
                 'Things happening in the body that affect sleep.\n\n' +
@@ -588,6 +594,7 @@ const M5_CHAPTER_2: ChapterContent = {
                 '- Needing to use the bathroom overnight',
             },
             {
+              image: 'm05-ch2-s12-psychological-factors',
               subtitle: 'Psychological Factors',
               body:
                 'Our thoughts, emotions, and stress levels.\n\n' +
@@ -602,6 +609,7 @@ const M5_CHAPTER_2: ChapterContent = {
                 '- Rumination',
             },
             {
+              image: 'm05-ch2-s12-behavioural-factors',
               subtitle: 'Behavioural Factors',
               body:
                 'The things we do each day that influence sleep.\n\n' +
@@ -616,6 +624,7 @@ const M5_CHAPTER_2: ChapterContent = {
                 '- Spending long periods awake in bed',
             },
             {
+              image: 'm05-ch2-s12-social-environmental-factors',
               subtitle: 'Social and Environmental Factors',
               body:
                 'The people and responsibilities around us.\n\n' +
@@ -687,14 +696,17 @@ const M5_CHAPTER_2: ChapterContent = {
           tag: 'accordion-image',
           items: [
             {
+              image: 'm05-ch2-s13-brain-changes',
               subtitle: 'Brain changes',
               body: 'We know that some of the things that impact sleep in people living with dementia are brain changes that directly affect the parts of the brain that regulate sleep. This may be related to degeneration in areas of the brain that control the sleep-wake cycle, neurochemical imbalances (e.g., changes in dopamine), or reduced melatonin production.',
             },
             {
+              image: 'm05-ch2-s13-unmet-needs',
               subtitle: 'Unmet needs or problems',
               body: 'Others may be related to unmet needs or problems, such as pain, other health conditions, needing to go to the toilet, and/or depression and anxiety.',
             },
             {
+              image: 'm05-ch2-s13-sleep-and-dementia',
               subtitle: 'Sleep as a factor in dementia',
               body: 'The relationship between sleep and dementia is bidirectional. Sleep disturbances have been linked to cognitive decline, including memory impairments and difficulties with attention and concentration. They are also known to exacerbate daytime symptoms commonly experienced by people living with dementia, such as agitation, fatigue, and daytime napping. Some people may even have sleep disorders, such as sleep apnoea and restless legs syndrome.',
             },
@@ -1138,18 +1150,21 @@ const M5_CHAPTER_3: ChapterContent = {
           tag: 'accordion-image',
           items: [
             {
+              image: 'm05-ch3-s22-sleep-deprivation',
               subtitle: 'Sleep Deprivation',
               body:
                 'In ***Sleep Deprivation,*** people aren\'t getting enough opportunity to sleep. For example, needing to go to the toilet, pain, snoring, pets, noise, nighttime care, or too much light where they sleep.\n\n' +
                 'It can also be caused by behavioural choices and routines, including demanding work schedules, a busy lifestyle, or overbooked routines where individuals simply choose or are forced to sacrifice sleep.',
             },
             {
+              image: 'm05-ch3-s22-insomnia',
               subtitle: 'Insomnia',
               body:
                 'In ***Insomnia***, the person has the opportunity to sleep but experiences difficulty falling asleep, staying asleep or waking earlier than intended.\n\n' +
                 'Insomnia is often related to unhelpful sleep habits and worries, such as worrying about not getting enough sleep, or worrying about whether they can fall asleep.',
             },
             {
+              image: 'm05-ch3-s22-dementia-sleep-challenges',
               subtitle: 'Recognising different sleep challenges in dementia',
               body:
                 'In the dementia context, it is likely that people living with dementia, and the persons who support them at home, are experiencing some of each at different times. The ability to differentiate between sleep deprivation and insomnia is crucial because they can have completely different root causes, requiring completely different approaches to supporting sleep.\n\n' +
@@ -1225,10 +1240,12 @@ const M5_CHAPTER_3: ChapterContent = {
           tag: 'accordion-image',
           items: [
             {
+              image: 'm05-ch3-s24-where-help',
               subtitle: 'Where can they help?',
               body: 'They can be helpful for short-term insomnia, or in situations where other treatments have not worked.',
             },
             {
+              image: 'm05-ch3-s24-watch-for',
               subtitle: 'What to watch for?',
               body:
                 'Sleep medications generally do not address the underlying factors contributing to sleep difficulties, such as changes in sleep routines, body clock regulation, health conditions, stress, or dementia-related changes.\n\n' +
@@ -1236,6 +1253,7 @@ const M5_CHAPTER_3: ChapterContent = {
                 'While they often work quickly, they can become less effective over time, which is why many sleep medications are recommended for short-term use and should be reviewed regularly if used for longer periods.',
             },
             {
+              image: 'm05-ch3-s24-learn-more',
               subtitle: 'Where can I learn more?',
               body:
                 'Module 12 - Sleep Assessment of this training will provide you with more information about how to ask about medications and common interactions between sleep and medication-use.\n\n' +
@@ -1393,6 +1411,7 @@ const M5_CHAPTER_3: ChapterContent = {
           tag: 'accordion-image',
           items: [
             {
+              image: 'm05-ch3-s26-sleep-inertia',
               subtitle: 'Just after waking',
               body:
                 'Another misconception is that feeling tired upon waking is an immediate sign that an individual hasn’t slept well. However, research suggests the initial feeling of brain fog in the morning is better explained by ***sleep inertia***.\n\n' +
@@ -1400,6 +1419,7 @@ const M5_CHAPTER_3: ChapterContent = {
                 'Often caused by waking during deep sleep, symptoms of sleep inertia can include mental fog and slow reaction times. It is therefore important not to judge how well an individual slept based only on their first impressions after waking up - that might be the sleep inertia talking!',
             },
             {
+              image: 'm05-ch3-s26-persistent-sleepiness',
               subtitle: 'Still very tired well after waking',
               body:
                 'Persistent or excessive daytime sleepiness is different.\n\n' +
