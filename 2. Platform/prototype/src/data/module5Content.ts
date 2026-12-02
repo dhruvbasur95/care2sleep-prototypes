@@ -15,9 +15,9 @@
  * Built 2026-12-02 (direct instruction: "add it before module 6"). Videos are
  * placeholders (no YouTube ids yet) and there is no `brief`/`script` — a
  * `<Video block>` is only its id. Flip cards (18) and accordion rows (18,
- * slides 11/12/13/22/24/26, 2026-12-02) have their artwork; image blocks,
- * chapter covers, the module cover and the summary banner still render
- * placeholders.
+ * slides 11/12/13/22/24/26, 2026-12-02), the module cover, the three
+ * chapter covers, the six image blocks and the summary banner have their
+ * artwork.
  *
  * Inline emphasis is kept as the source's own markdown and rendered by
  * `InlineText`; bold that formats a whole field is dropped. Paragraph breaks and
@@ -76,6 +76,7 @@ const M5_OUTRO_SLIDE: Slide = {
   blocks: [
     {
       tag: 'chapter-outro',
+      bannerArt: 'm05-s32-summary-banner',
       moduleSummary:
         'In this module, you’ve explored how sleep works, why it matters for health and wellbeing, and how sleep changes with ageing and dementia. You’ve learned about the factors that influence sleep, common sleep difficulties such as sleep deprivation and insomnia, the role of sleep and health medications, and what good sleep can look like.\n\n' +
         'Together, these foundations will help you better understand sleep concerns in people living with dementia and their carers and support conversations about healthy, sustainable sleep.',
@@ -104,6 +105,7 @@ const M5_CHAPTER_1: ChapterContent = {
         {
           tag: 'chapter-intro',
           chapterNumber: 'Chapter 1',
+          heroArt: 'm05-ch1-cover',
           chapterTitle: 'Sleep 101: Understanding How Sleep Works',
           whatYouWillLearn:
             'In this chapter, you’ll explore how sleep works, the science behind sleep stages, and how sleep patterns and needs naturally change as we age.',
@@ -454,6 +456,7 @@ const M5_CHAPTER_2: ChapterContent = {
         {
           tag: 'chapter-intro',
           chapterNumber: 'Chapter 2',
+          heroArt: 'm05-ch2-cover',
           chapterTitle: 'So why do we need sleep?',
           whatYouWillLearn:
             'In this chapter, you\'ll learn why we need sleep, how sleep and health affect each other, and the many factors that shape how well we sleep. We will also take a closer look at how sleep can change for people living with dementia and the people who support them at home.',
@@ -524,7 +527,7 @@ const M5_CHAPTER_2: ChapterContent = {
           subtitle: 'What is the purpose of sleep?',
           body: 'While the exact function of sleep is still unknown, current evidence suggests sleep serves a restorative function and is crucial for physical and mental health. For example, sleep contributes to memory consolidation, skill learning, and emotion regulation, as well as “housekeeping” functions that support physical repair, boost immune function, help clear waste products, and support cognitive performance.',
         },
-        { tag: 'image' },
+        { tag: 'image', image: 'm05-ch2-s11-purpose-of-sleep' },
         {
           tag: 'text-3',
           subtitle: 'What happens when we don\'t get enough sleep?',
@@ -650,7 +653,7 @@ const M5_CHAPTER_2: ChapterContent = {
           subtitle: 'Changing what we can, supporting what we can’t',
           body: 'Although some sleep influences listed here (such as ageing or dementia-related brain changes) cannot be changed, many behavioural and environmental factors are modifiable. This program will teach practical strategies to target these areas.',
         },
-        { tag: 'image' },
+        { tag: 'image', image: 'm05-ch2-s12-sleep-factors-wheel' },
       ],
     },
     {
@@ -724,7 +727,7 @@ const M5_CHAPTER_2: ChapterContent = {
             'Care partners also commonly report poor sleep quality, sleep loss, and insomnia.\n\n' +
             'Some of these complaints can be linked to their care recipients’ sleep challenges, and the need to attend to their care recipients’ nighttime needs, monitor for disturbances, and provide support during sleep hours.',
         },
-        { tag: 'image' },
+        { tag: 'image', image: 'm05-ch2-s13-care-partner-at-night' },
         {
           tag: 'text-3',
           subtitle: 'But what about the care partners?',
@@ -1071,6 +1074,7 @@ const M5_CHAPTER_3: ChapterContent = {
         {
           tag: 'chapter-intro',
           chapterNumber: 'Chapter 3',
+          heroArt: 'm05-ch3-cover',
           chapterTitle:
             'What does “good sleep” really mean? Understanding sleep health vs. sleep problems',
           whatYouWillLearn:
@@ -1145,7 +1149,7 @@ const M5_CHAPTER_3: ChapterContent = {
             'One type is ***sleep deprivation*** which is when external things get in the way of sleeping.\n\n' +
             'Another type of sleep problem is ***insomnia***. This is when someone has the chance to sleep but has problems in getting to sleep, staying asleep, getting up too early in the morning, or a combination of all three.',
         },
-        { tag: 'image' },
+        { tag: 'image', image: 'm05-ch3-s22-deprivation-vs-insomnia' },
         {
           tag: 'accordion-image',
           items: [
@@ -1312,7 +1316,7 @@ const M5_CHAPTER_3: ChapterContent = {
             'The evidence-based sleep recommendations outlined in these modules can be effective for improving sleep and may be used alongside current medications. These approaches focus on addressing the factors that maintain sleep difficulties and supporting long-term improvements in sleep.\n\n' +
             'Should you have any questions about the medications your client is taking, please contact the project lead. They will be happy to provide guidance and help direct you to appropriate resources or supports where needed.',
         },
-        { tag: 'image' },
+        { tag: 'image', image: 'm05-ch3-s24-medication-and-sleep-strategies' },
       ],
     },
     {
@@ -1327,7 +1331,7 @@ const M5_CHAPTER_3: ChapterContent = {
             'The bidirectional relationship between sleep and health outcomes underscores the need for sleep health solutions. Encouragingly, in addition to supporting health, cognition, and general functioning, there is strong evidence to suggest that treatments for sleep and circadian rhythms may reduce risk and delay the rate of decline in dementia and related conditions.\n\n' +
             'In this way, good sleep health is an important early prevention strategy in people living with mild cognitive impairment or dementia, and in supporting people caring for them at home. However, the idea of good quality sleep is individual, and broadly comes down to an individual\'s subjective experience. That is, does the person feel refreshed, energised, and functional upon waking.',
         },
-        { tag: 'image' },
+        { tag: 'image', image: 'm05-ch3-s25-how-much-sleep' },
         {
           tag: 'text-3',
           subtitle: 'How much sleep is good enough?',

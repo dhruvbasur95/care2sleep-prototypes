@@ -104,10 +104,13 @@ export const PATHWAY_MODULES_V2: TrainingModuleV2[] = [
     status: 'not-started',
     progress: 0,
     cover: {
-      // The Sleep-group `understanding-sleep` card's own cover, shared, as
-      // cards 2-4 share theirs. Not redrawn for Module 5 yet.
+      // Redrawn 2026-12-02 with Module 5's cast, the father and his
+      // daughter, standing at a window at dusk (the file is shared with the
+      // Sleep-group `understanding-sleep` card).
       colors: ['#f3e4e2', '#c97b6e', '#e8b98f'],
       image: `${import.meta.env.BASE_URL}illustrations/modules/understanding-sleep-cover.webp`,
+      // Faces sit at 26-50% of the height; a centred 4:1 slice cut the hair.
+      heroPosition: 'center 30%',
     },
     estimatedMinutes: 35,
   },
@@ -187,6 +190,8 @@ export const PATHWAY_MODULES_V2: TrainingModuleV2[] = [
       // behind it — `moduleArt()` layers the image OVER the gradient, so it
       // is still what paints while the image loads.
       image: `${import.meta.env.BASE_URL}illustrations/modules/understanding-sleep-cover.webp`,
+      // Same file as Module 5's card 1, so the same slice.
+      heroPosition: 'center 30%',
     },
     estimatedMinutes: 35,
   },

@@ -1449,6 +1449,7 @@ export function nextModuleFromOutro(block: Extract<Block, { tag: 'chapter-outro'
  * Module 9's (calm mind and body) is Module 8's summary art, same day.
  */
 const COMING_UP_NEXT_ART: Record<number, string> = {
+  6: 'coming-up-next-m06',
   7: 'coming-up-next-m07',
   8: 'coming-up-next-m08',
   9: 'coming-up-next-m09',
