@@ -2,18 +2,31 @@ import { useEffect, useId, useRef, useState } from 'react'
 import { useReducedMotion } from 'framer-motion'
 import {
   Activity,
+  AlarmClock,
   Armchair,
+  BatteryCharging,
   Bed,
   Blocks,
   BookOpen,
   Clock,
   CookingPot,
+  Eye,
+  EyeClosed,
+  Feather,
   FlaskConical,
   Gauge,
+  Hash,
   Hourglass,
+  Layers,
   Moon,
+  Percent,
+  Repeat,
+  Star,
+  Sun,
   SunMoon,
+  Sunset,
   Thermometer,
+  Timer,
   TrendingUp,
   Utensils,
   Wind,
@@ -188,6 +201,22 @@ const REVISION_ICONS: Record<RevisionIcon, LucideIcon> = {
   bed: Bed,
   moon: Moon,
   armchair: Armchair,
+  // Module 5.
+  repeat: Repeat,
+  layers: Layers,
+  feather: Feather,
+  'battery-charging': BatteryCharging,
+  eye: Eye,
+  // NREM Sleep — non-rapid EYE movement, so a still, closed eye beside
+  // REM's open one (direct instruction, 2026-12-02: "for nrem sleep use eye icons").
+  'eye-closed': EyeClosed,
+  'alarm-clock': AlarmClock,
+  sun: Sun,
+  sunset: Sunset,
+  timer: Timer,
+  hash: Hash,
+  percent: Percent,
+  star: Star,
 }
 
 function FlipCard({
@@ -436,7 +465,10 @@ function FlipCard({
           {/* `<Text block_3>` — Sub title over Body, the frame's own pairing. */}
           <span className="flex w-full flex-col gap-2 text-ink-muted">
             <span className="text-sub-greeting leading-[1.4]">{term.term}</span>
-            <span className="text-body">{term.definition}</span>
+            {/* `whitespace-pre-line`: Module 5's sleep-metric cards put each
+                rating on its own line, as the .docx does. No other definition
+                carries a line break. */}
+            <span className="whitespace-pre-line text-body">{term.definition}</span>
           </span>
         </button>
       </div>

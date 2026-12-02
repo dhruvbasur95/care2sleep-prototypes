@@ -80,33 +80,47 @@ export interface TrainingModuleV2 {
 }
 
 export const PATHWAY_MODULES_V2: TrainingModuleV2[] = [
+  // ── The four review-hosting cards (Foundational tier) ──────────────────
+  // Each hosts one real coaching module for review, in module order, through
+  // `DEMO_PLAYER_REDIRECTS` in `pathway.ts`. The ids stay where they are:
+  // they are code, keyed on by curriculum order, `moduleState()` and the
+  // research seed; the titles, copy and covers move with the content.
+  //
+  // 2026-12-02 (direct instruction: "add it before module 6, remove any one
+  // dummy module after 8"): Module 5 took card 1, Modules 6-8 moved down one
+  // card each, and the last placeholder in this tier ("Onboarding and getting
+  // set up") went, so the count stays 11. Every module still to come takes the
+  // next placeholder after the last real card.
   {
-    // Hosts the real Module 6 content for review — see `DEMO_PLAYER_REDIRECTS`
-    // in `pathway.ts` for why this card and not module 2's, and why the id
-    // stays `portal-orientation` while the copy does not.
+    // Module 5 (`05. Modules/Module 5/Module 5.md`). Title from its Module
+    // name row; description is its Core message, verbatim.
     id: 'portal-orientation',
-    // Both strings are the source's own, from `05. Modules/Module 6/Module 6.md`'s MODULE
-    // SETUP table — the description from "Core message". They are NOT written
-    // here: a first pass invented a hero sub-line and it was caught.
-    //
-    // The TITLE carries a "(sample module)" suffix, added 2026-10-08 on direct
-    // instruction. Without it this card and `building-blocks-good-sleep` in the
-    // Sleep group read as the same module listed twice — the source's own title
-    // carries a leading "The", which is a one-word difference nobody spots. The
-    // duplication is real and deliberate: this slot hosts Module 6's content so
-    // a reviewer meets it first, while the Sleep-group entry is the curriculum's
-    // own slot for that topic and has no content yet. The suffix says which is
-    // which. Drop it when the content moves to its proper slot.
-    //
-    // 2026-11-20 (direct instruction): the suffix names the module number —
-    // "(Module 6)" — now that card 2 hosts Module 7 the same way.
+    title: 'Understanding Sleep (Module 5)',
+    description:
+      'Understand the basics of how sleep works and why it is essential for health and wellbeing.',
+    // `not-started`, not `completed`: the card is the way into content a
+    // reviewer is meant to actually play, and `livePlayerStatus()` overrides
+    // this from the real store the moment they do.
+    status: 'not-started',
+    progress: 0,
+    cover: {
+      // The Sleep-group `understanding-sleep` card's own cover, shared, as
+      // cards 2-4 share theirs. Not redrawn for Module 5 yet.
+      colors: ['#f3e4e2', '#c97b6e', '#e8b98f'],
+      image: `${import.meta.env.BASE_URL}illustrations/modules/understanding-sleep-cover.webp`,
+    },
+    estimatedMinutes: 35,
+  },
+  {
+    // Module 6 (`05. Modules/Module 6/Module 6.md`), on card 1 until
+    // 2026-12-02. Both strings are the source's own, from its MODULE SETUP
+    // table — the description from "Core message". The "(Module N)" suffix
+    // (2026-10-08, renamed 2026-11-20) says which card hosts the content and
+    // which is the curriculum's own Sleep-group slot for the topic.
+    id: 'population-understanding',
     title: 'The Building Blocks of Good Sleep (Module 6)',
     description:
       'Understand the key foundations of good, consistent sleep, what sleep drive is, and simple ways to strengthen your body\u2019s natural drive for sleep.',
-    // `not-started`, not `completed`: the card is the way into content a
-    // reviewer is meant to actually play, and `livePlayerStatus()` overrides
-    // this from the real store the moment they do. Leaving it `completed`
-    // showed a finished module nobody had opened.
     status: 'not-started',
     progress: 0,
     cover: {
@@ -118,16 +132,10 @@ export const PATHWAY_MODULES_V2: TrainingModuleV2[] = [
     estimatedMinutes: 35,
   },
   {
-    // Hosts the real Module 7 content for review, exactly as card 1 hosts
-    // Module 6 (direct instruction, 2026-11-20: "add the new module 7 after
-    // The Building Blocks of Good Sleep … the next one will be module 7"; card 2
-    // replaced, unlocked). `DEMO_PLAYER_REDIRECTS` in `pathway.ts` points it at
-    // `retraining-brain-sleep`. The id stays: it is code, keyed on by curriculum
-    // order and the research seed. "Your coaching toolkit" is off the list
-    // until Module 7 moves to its proper slot.
-    id: 'population-understanding',
-    // Title from `Module 7.md`'s Module name row; description is its Core
+    // Module 7 (`05. Modules/Module 7/`), on card 2 from 2026-11-20 until
+    // 2026-12-02. Title from its Module name row; description is its Core
     // message, verbatim.
+    id: 'program-structure-onboarding',
     title: 'Retraining Your Brain Where to Sleep (Module 7)',
     description:
       'Explore how sleep associations develop through classical conditioning and how stimulus control strategies can strengthen the bed-sleep connection and support calm responses to nighttime awakenings.',
@@ -144,14 +152,10 @@ export const PATHWAY_MODULES_V2: TrainingModuleV2[] = [
     estimatedMinutes: 35,
   },
   {
-    // Hosts the real Module 8 content for review, exactly as cards 1 and 2 host
-    // Modules 6 and 7 (direct instruction, 2026-11-27: "add it to the modules
-    // and show it after module 7"). `DEMO_PLAYER_REDIRECTS` in `pathway.ts`
-    // points it at `resetting-body-clock`. The id stays; "SIPTEA framework" is
-    // off the list until Module 8 moves to its proper slot.
-    id: 'program-structure-onboarding',
-    // Title from `Module 8.md`'s Module name row; description is its Core
+    // Module 8 (`05. Modules/Module 8/`), on card 3 from 2026-11-27 until
+    // 2026-12-02. Title from its Module name row; description is its Core
     // message, verbatim.
+    id: 'siptea-framework-v2',
     title: 'Resetting Your Body Clock (Module 8)',
     description:
       'A consistent body clock, supported by regular light exposure, physical activity and daily routines, helps regulate sleep and wakefulness and improve sleep quality, particularly for people living with dementia.',
@@ -164,25 +168,6 @@ export const PATHWAY_MODULES_V2: TrainingModuleV2[] = [
       image: `${import.meta.env.BASE_URL}illustrations/modules/resetting-body-clock-cover.webp`,
       // Faces sit in the upper third; a centred 4:1 slice cut them at 1512px.
       heroPosition: 'center 15%',
-    },
-    estimatedMinutes: 35,
-  },
-  {
-    id: 'siptea-framework-v2',
-    title: 'Onboarding and getting set up',
-    description:
-      "Get comfortable with the platform interface and the tools you'll use throughout your training.",
-    status: 'not-started',
-    progress: 0,
-    cover: {
-      colors: ['#e9f2ec', '#6fa88a', '#e8c9a0'],
-      // Module cover, generated with Nano Banana Pro in the series'
-      // established watercolour-and-ink style and recurring cast. 1600x893,
-      // the exact size of `building-blocks-cover.webp`, which is the
-      // reference this set was matched to. `colors` stays as the wash
-      // behind it — `moduleArt()` layers the image OVER the gradient, so it
-      // is still what paints while the image loads.
-      image: `${import.meta.env.BASE_URL}illustrations/modules/siptea-framework-v2-cover.webp`,
     },
     estimatedMinutes: 35,
   },

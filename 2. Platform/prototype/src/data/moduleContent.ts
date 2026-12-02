@@ -39,6 +39,7 @@
  */
 
 import type { SipteaInitial } from './siptea'
+import { MODULE_5 } from './module5Content'
 import { MODULE_7 } from './module7Content'
 import { MODULE_8 } from './module8Content'
 
@@ -155,6 +156,21 @@ export type RevisionIcon =
   | 'bed'
   | 'moon'
   | 'armchair'
+  // Module 5's sleep terms, day/evening/night and sleep metrics (`moon`,
+  // `thermometer`, `hourglass` and `clock` reused).
+  | 'repeat'
+  | 'layers'
+  | 'feather'
+  | 'battery-charging'
+  | 'eye'
+  | 'eye-closed'
+  | 'alarm-clock'
+  | 'sun'
+  | 'sunset'
+  | 'timer'
+  | 'hash'
+  | 'percent'
+  | 'star'
 
 export interface RevisionTerm {
   term: string
@@ -532,6 +548,10 @@ export type TopicIcon =
   | 'sunrise'
   | 'footprints'
   | 'calendar-clock'
+  // Module 5's key topics.
+  | 'hourglass'
+  | 'scale'
+  | 'pill'
 
 export interface KeyTopic {
   text: string
@@ -2109,6 +2129,8 @@ export const MODULE_CONTENT: Record<string, ModuleContent> = {
   // (`06. verify-slides.py`, `09. verify-transcription.py`) read one module
   // only — both scan the whole .ts they are given.
   'retraining-brain-sleep': MODULE_7,
+  // Module 5 (2026-12-02), hosted on card 1 ahead of Module 6.
+  'understanding-sleep': MODULE_5,
   'resetting-body-clock': MODULE_8,
 }
 

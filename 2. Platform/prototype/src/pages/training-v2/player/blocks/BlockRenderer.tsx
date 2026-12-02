@@ -16,7 +16,9 @@ import {
   CookingPot,
   Dumbbell,
   Gauge,
+  Hourglass,
   Layers,
+  Pill,
   Footprints,
   Lightbulb,
   MessagesSquare,
@@ -149,6 +151,10 @@ const TOPIC_ICONS: Record<TopicIcon, LucideIcon> = {
   sunrise: Sunrise,
   footprints: Footprints,
   'calendar-clock': CalendarClock,
+  // Module 5's key topics.
+  hourglass: Hourglass,
+  scale: Scale,
+  pill: Pill,
 }
 
 /** The `<Image block>` placeholder's wash — the same lookup `VideoPlaceholder`
@@ -853,9 +859,12 @@ export function BlockView({
           >
             {block.title}
           </Heading>
-          <p className="mt-2 text-sub-greeting leading-[1.4] text-ink-muted text-pretty">
-            {block.subtitle}
-          </p>
+          {/* Through `ChunkedText` so a two-paragraph sub-title (Module 5's
+              slide 28) keeps its break. A single paragraph renders as before. */}
+          <ChunkedText
+            text={block.subtitle}
+            className="mt-2 text-sub-greeting leading-[1.4] text-ink-muted text-pretty"
+          />
         </div>
       )
 
@@ -1364,7 +1373,8 @@ export function BlockView({
                   nothing here. `pretty` is the rule for a paragraph this long:
                   it leaves the earlier lines alone and only pulls a word down
                   to stop the last line being a single word. */}
-              <p className="text-body text-pretty text-ink-muted">{block.moduleSummary}</p>
+              {/* `ChunkedText`: Module 5's summary is two paragraphs. */}
+              <ChunkedText text={block.moduleSummary} className="text-body text-pretty text-ink-muted" />
             </div>
           </BlockBox>
 

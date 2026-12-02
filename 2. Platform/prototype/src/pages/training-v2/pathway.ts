@@ -92,13 +92,14 @@ export const MODULE_PLAYER_ID = 'building-blocks-good-sleep'
  * once module 1 has its own authored content, or once this demo need passes.
  */
 const DEMO_PLAYER_REDIRECTS: Record<string, string> = {
-  'portal-orientation': MODULE_PLAYER_ID,
-  // Module 7 (`3. Coaching modules/05. Modules/Module 7/Module 7.md`) on card 2, the
-  // same way — direct instruction, 2026-11-20.
-  'population-understanding': 'retraining-brain-sleep',
-  // Module 8 (`05. Modules/Module 8/Module 8.md`) on card 3, right after
-  // Module 7 — direct instruction, 2026-11-27.
-  'program-structure-onboarding': 'resetting-body-clock',
+  // The four Foundational cards host the real coaching modules in module
+  // order. 2026-12-02 (direct instruction: "add it before module 6"): Module 5
+  // took card 1 and Modules 6-8 moved down one card each; card 4's placeholder
+  // ("Onboarding and getting set up") went to make room.
+  'portal-orientation': 'understanding-sleep',
+  'population-understanding': MODULE_PLAYER_ID,
+  'program-structure-onboarding': 'retraining-brain-sleep',
+  'siptea-framework-v2': 'resetting-body-clock',
 }
 
 /** Resolves a home-timeline module id to the id its real content/progress
