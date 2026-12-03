@@ -3,7 +3,8 @@
  *
  * Source: `3. Coaching modules/05. Modules/Module 9/Module 9.md` (the words) and
  * `Module 9.docx` (the formatting), transcribed verbatim. **Both are
- * read-only** — never edit them; discrepancies are listed in `CONTENT_FLAGS` at
+ * read-only** — never edit them unless the user asks (the Module Brief's Core
+ * skills were filled in both at their request, 2026-12-03); discrepancies are listed in `CONTENT_FLAGS` at
  * the foot of this file rather than corrected.
  *
  * Its own file for the same reason as Modules 5, 7 and 8: both checks scan the
@@ -46,11 +47,10 @@ const M9_SETUP: ModuleSetup = {
   name: 'Module 9 - Setting the Stage for Sleep',
   coreMessage:
     'Prioritising self-care through relaxation, healthy sleep habits, and seeking support helps you manage stress and care for others.',
-  // The Module Brief's "Core skills" cell is blank in the source, so it stays
-  // blank; the overview shows a "Missing" label (direct instruction,
-  // 2026-12-03). See CONTENT_FLAGS.
-  coreSkillsIntro: '',
-  coreSkills: [],
+  // The Module Brief's "Core skills" cell was blank; filled on 2026-12-03 at
+  // the user's instruction (in the .md and .docx too) with Modules 7-8's sentence.
+  coreSkillsIntro: 'In this module, we\'ll look at all six parts of the SIPTEA framework:',
+  coreSkills: SIX_COMPONENTS,
 }
 
 const M9_INTRO_SLIDE: Slide = {
@@ -89,6 +89,7 @@ const M9_OUTRO_SLIDE: Slide = {
   blocks: [
     {
       tag: 'chapter-outro',
+      bannerArt: 'm09-s22-summary-banner',
       moduleSummary:
         'This module explored how calming the mind and body can support better sleep for people living with dementia and their care partners. It covered the relationship between stress and sleep, the importance of self-care, and practical relaxation strategies. It also introduced sleep hygiene practices and highlighted the importance of recognising when additional support may be needed to promote the wellbeing and quality of life of both members of the dyad.',
       comingUpNext: 'Module 10',
@@ -117,6 +118,7 @@ const M9_CHAPTER_1: ChapterContent = {
           tag: 'chapter-intro',
           chapterNumber: 'Chapter 1',
           chapterTitle: 'Calm Mind, Calm Body: Understanding the Stress-Sleep Connection',
+          heroArt: 'm09-ch1-cover',
           whatYouWillLearn:
             'In this chapter, you will explore the relationship between stress, sleep and wellbeing, including how stress and hyperarousal can affect sleep.',
           coreSkillsIntro: 'We\'ll look at two parts of the SIPTEA framework:',
@@ -196,37 +198,44 @@ const M9_CHAPTER_1: ChapterContent = {
             '**Hyperarousal** is a heightened state of alertness that keeps the brain and body feeling on guard or ready for action. When this happens, it can be difficult to relax and drift off to sleep, even when we feel physically exhausted.\n\n' +
             'Remember the two natural processes that help regulate sleep? Sometimes, our internal alarm system can compete with these natural sleep signals, making it harder to fall asleep or stay asleep. So, even if we have built up enough sleep drive (Process S) and our body clock (Process C) is signalling that it is nighttime, our brain’s “alarm system” can keep us awake.',
         },
-        { tag: 'image' },
+        { tag: 'image', image: 'm09-ch1-s04-awake-alert-mind' },
         {
           tag: 'accordion-image',
           items: [
             {
               subtitle: 'Worrying about sleep or not getting enough rest',
               body: 'The harder someone tries to fall asleep, the more pressure they can put on themselves, making it even harder to switch off.',
+              image: 'm09-ch1-s04-worrying-about-sleep',
             },
             {
               subtitle: 'Stressful life events',
               body: 'When life feels overwhelming, the mind and body can remain on high alert, even when it\'s time to rest.',
+              image: 'm09-ch1-s04-stressful-life-events',
             },
             {
               subtitle: 'Caregiving responsibilities and demands',
               body: 'Caring for others can leave individuals mentally "on call" long after they lie down.',
+              image: 'm09-ch1-s04-caregiving-demands',
             },
             {
               subtitle: 'Racing thoughts or persistent worries',
               body: 'The mind keeps replaying, planning, and problem-solving instead of winding down.',
+              image: 'm09-ch1-s04-racing-thoughts',
             },
             {
               subtitle: 'Feeling physically tense or restless',
               body: 'Tension in the jaw, shoulders or legs can make it harder for the body to relax and feel ready for sleep.',
+              image: 'm09-ch1-s04-physical-tension',
             },
             {
               subtitle: 'Frequently checking the time',
               body: 'Watching the minutes tick by can create pressure to fall asleep quickly, increasing frustration and making sleep feel further away.',
+              image: 'm09-ch1-s04-checking-the-time',
             },
             {
               subtitle: 'Being highly alert to noises or sensations',
               body: 'When someone is on high alert, even the smallest sounds or physical sensations can capture their attention and make it harder to relax.',
+              image: 'm09-ch1-s04-alert-to-noises',
             },
           ],
         },
@@ -243,7 +252,7 @@ const M9_CHAPTER_1: ChapterContent = {
       navLabel: 'Know what',
       fixedTemplate: false,
       blocks: [
-        { tag: 'image' },
+        { tag: 'image', image: 'm09-ch1-s05-stress-sleep-loop' },
         {
           tag: 'text-3',
           subtitle: 'Understanding the Stress–Sleep Connection',
@@ -277,7 +286,7 @@ const M9_CHAPTER_1: ChapterContent = {
             'Our physical and emotional experiences are closely connected. Noticing these early signs can help to recognise when the internal alarm system is becoming activated.\n\n' +
             'Once individuals become more aware of their own signs of stress and tension, they can begin to use relaxation strategies to help calm their mind and body before stress becomes overwhelming. This will be part of your role.',
         },
-        { tag: 'image' },
+        { tag: 'image', image: 'm09-ch1-s05-pause-mind-body-emotions' },
       ],
     },
     {
@@ -409,6 +418,7 @@ const M9_CHAPTER_2: ChapterContent = {
           tag: 'chapter-intro',
           chapterNumber: 'Chapter 2',
           chapterTitle: 'Finding Your Calm',
+          heroArt: 'm09-ch2-cover',
           whatYouWillLearn:
             'In this chapter, you will learn practical relaxation strategies, the importance of self-care, and when and how to seek support as a care partner and person living with dementia.',
           coreSkillsIntro: 'We\'ll look at two parts of the SIPTEA framework:',
@@ -541,26 +551,32 @@ const M9_CHAPTER_2: ChapterContent = {
             {
               subtitle: 'Enjoying nature',
               body: 'Gardening, sitting outside, going for a walk or enjoying fresh air.',
+              image: 'm09-ch2-s13-enjoying-nature',
             },
             {
               subtitle: 'Connecting with others',
               body: 'Spending time with family or friends, sharing a conversation or enjoying a familiar social activity.',
+              image: 'm09-ch2-s13-connecting-with-others',
             },
             {
               subtitle: 'Being creative',
               body: 'Painting, drawing, knitting, writing, cooking or doing a puzzle.',
+              image: 'm09-ch2-s13-being-creative',
             },
             {
               subtitle: 'Enjoying familiar comforts',
               body: 'Listening to favourite music, looking through photographs, spending time with a pet or reading.',
+              image: 'm09-ch2-s13-familiar-comforts',
             },
             {
               subtitle: 'Moving the body',
               body: 'Gentle stretching, dancing, yoga, walking, or other movement that feels comfortable.',
+              image: 'm09-ch2-s13-moving-the-body',
             },
             {
               subtitle: 'Making time to pause',
               body: 'Enjoying a cup of tea, practising mindfulness, having a quiet moment or simply resting.',
+              image: 'm09-ch2-s13-time-to-pause',
             },
           ],
         },
@@ -777,6 +793,7 @@ const M9_CHAPTER_3: ChapterContent = {
           tag: 'chapter-intro',
           chapterNumber: 'Chapter 3',
           chapterTitle: 'Setting Yourself Up for Sleep Success',
+          heroArt: 'm09-ch3-cover',
           whatYouWillLearn:
             'In this chapter, you will explore healthy lifestyle and environmental factors that promote the optimal conditions for sleep.',
           coreSkillsIntro: 'We\'ll look at all six parts of the SIPTEA framework:',
@@ -857,10 +874,12 @@ const M9_CHAPTER_3: ChapterContent = {
             {
               subtitle: 'Avoid caffeine, alcohol and nicotine 4-6-hours before bed.',
               body: 'Caffeine and nicotine are stimulants that can increase alertness and make it harder to fall asleep. Alcohol may initially cause drowsiness but can disrupt sleep quality and cause more frequent waking during the night. Together they can make it harder to fall or stay asleep.',
+              image: 'm09-ch3-s18-avoid-stimulants',
             },
             {
               subtitle: 'Manage food and fluid intake.',
               body: 'Try not to go to bed hungry or too full. The same for liquids. Hunger can make it difficult to fall asleep, while a heavy meal may cause discomfort or indigestion, while drinking too much fluid before bed can increase the need to wake up during the night to use the bathroom.',
+              image: 'm09-ch3-s18-food-and-fluids',
             },
             {
               subtitle:
@@ -868,12 +887,14 @@ const M9_CHAPTER_3: ChapterContent = {
               body:
                 'A dark, quiet and comfortably cool environment supports the body\'s natural sleep processes and helps minimise disturbances that may interrupt sleep.\n\n' +
                 'A familiar and calming environment can also be helpful for people living with dementia, who may experience increased confusion or sensitivity to changes in their surroundings.',
+              image: 'm09-ch3-s18-sleep-environment',
             },
             {
               subtitle: 'Establish a consistent bedtime routine.',
               body:
                 'A relaxing bedtime routine helps signal to the brain and body that it is time to wind down, promoting relaxation and making it easier to fall asleep.\n\n' +
                 'Suggest your dyads find something relaxing to do before bed and repeat each evening. This routine may include some of the things they identified earlier in this module or in earlier modules. They may also need to experiment with different activities until they find something that works for them. Repeating familiar routines can also provide reassurance and create predictable cues that support sleep.',
+              image: 'm09-ch3-s18-bedtime-routine',
             },
           ],
         },
@@ -1050,7 +1071,6 @@ export const CONTENT_FLAGS: string[] = [
   'Slide 8\'s Know Why title is "Understanding the Body Clock and Sleep" — Module 8\'s topic, on a slide about stress and sleep. Probably carried over from Module 8.',
   'Slides 4 and 12 have the same Know What title, "A Calm Mind and Body".',
   'Slide 10 says "We\'ll look at two parts of the SIPTEA framework:" and then lists four (S, I, T, A).',
-  'The Module Brief\'s "Core skills" cell is empty. Left blank; the overview shows a "Missing" label.',
   'Slide 13 has a bare "IMAGE" line instead of an <Image block>. Built as an image placeholder.',
   'Slide 14, case 3 has no case number.',
   'Slide 15\'s Know Why body has a stray space: "their own wellbeing ." ',

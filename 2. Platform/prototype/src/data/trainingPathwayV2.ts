@@ -179,9 +179,8 @@ export const PATHWAY_MODULES_V2: TrainingModuleV2[] = [
     // "add new one after module 8", then "under foundational modules"). It
     // takes the next placeholder card, and `MODULE_GROUPS` moves this card
     // into the Foundational tier as its fifth card. Title from its Module name row;
-    // description is its Core message, verbatim. The cover is the curriculum's
-    // own `setting-stage-sleep` card's, reused rather than generated. The id
-    // stays (code, keyed by position and the research seed).
+    // description is its Core message, verbatim. The id stays (code, keyed by
+    // position and the research seed).
     id: 'understanding-sleep',
     title: 'Setting the Stage for Sleep (Module 9)',
     description:
@@ -189,8 +188,14 @@ export const PATHWAY_MODULES_V2: TrainingModuleV2[] = [
     status: 'not-started',
     progress: 0,
     cover: {
-      colors: ['#eef0e6', '#8a9a5b', '#d8c7a1'],
+      // Redrawn 2026-12-03 with Module 9's cast, the father and his son,
+      // winding down on the sofa in the evening (the file is shared with the
+      // Sleep-group `setting-stage-sleep` card).
+      colors: ['#c9c3e0', '#c79a3e', '#6f8fb5'],
       image: `${import.meta.env.BASE_URL}illustrations/modules/setting-stage-sleep-cover.webp`,
+      // The son's hair top sits at row 77 of 893; at 8% the 1512px hero
+      // starts 38px down the image, leaving 35px above it.
+      heroPosition: 'center 8%',
     },
     estimatedMinutes: 35,
   },
