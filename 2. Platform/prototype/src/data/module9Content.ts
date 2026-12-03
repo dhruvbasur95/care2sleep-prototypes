@@ -13,9 +13,9 @@
  *   python3 "06. verify-slides.py" "05. Modules/Module 9/Module 9.md" "../2. Platform/prototype/src/data/module9Content.ts"
  *   python3 "09. verify-transcription.py" "05. Modules/Module 9/Module 9.md" "../2. Platform/prototype/src/data/module9Content.ts"
  *
- * Images and videos are placeholders: the source has no YouTube ids and no
- * artwork exists yet. There is no `brief`/`script` — a `<Video block>` is only
- * its id, and an `<Image block>`'s description is a brief for the artist.
+ * Slide 7's scenario video is embedded (2026-12-03); slide 12's knowledge
+ * video is still a placeholder. There is no `brief`/`script` — a
+ * `<Video block>` is only its id, and an `<Image block>`'s description is a brief for the artist.
  *
  * Inline emphasis is kept as the source's own markdown and rendered by
  * `InlineText`; bold that formats a whole field is dropped. Paragraph breaks and
@@ -362,9 +362,9 @@ const M9_CHAPTER_1: ChapterContent = {
           subtitle:
             'In this video, watch the sleep coach in a real conversation with their dyad and observe the skills they use as they discuss the stress-sleep connection.',
         },
-        // Scenario video. No YouTube id yet, so the placeholder renders; its
-        // dialogue script stays in module.md.
-        { tag: 'video', variant: 'scenario' },
+        // Scenario video (embedded 2026-12-03); its dialogue script stays in
+        // module.md.
+        { tag: 'video', variant: 'scenario', youtubeId: 'D7PPD3VbyjE' },
       ],
     },
     {
@@ -1076,5 +1076,5 @@ export const CONTENT_FLAGS: string[] = [
   'Slide 15\'s Know Why body has a stray space: "their own wellbeing ." ',
   'Slide 20, You Might Also Hear row 4: "Use practical solutions such as:" has four sub-bullets in the .docx. The list renders one level deep, so they show as siblings.',
   'The Click to reveal blocks (slides 14 and 20) name the speaker in their Topic / concept column ("Dyad might say…"). The block does not render that column.',
-  'Neither video block (slide 7 scenario, slide 12 knowledge) has a YouTube id, and no image has artwork yet; all render as placeholders.',
+  'The source gives neither video block a YouTube id. Slide 7 (scenario) was embedded from an id the user supplied (2026-12-03); slide 12 (knowledge) still renders as a placeholder.',
 ]
