@@ -175,23 +175,22 @@ export const PATHWAY_MODULES_V2: TrainingModuleV2[] = [
     estimatedMinutes: 35,
   },
   {
+    // Module 9 (`05. Modules/Module 9/`), from 2026-12-03 (direct instruction:
+    // "add new one after module 8", then "under foundational modules"). It
+    // takes the next placeholder card, and `MODULE_GROUPS` moves this card
+    // into the Foundational tier as its fifth card. Title from its Module name row;
+    // description is its Core message, verbatim. The cover is the curriculum's
+    // own `setting-stage-sleep` card's, reused rather than generated. The id
+    // stays (code, keyed by position and the research seed).
     id: 'understanding-sleep',
-    title: 'Understanding Sleep',
+    title: 'Setting the Stage for Sleep (Module 9)',
     description:
-      'Core concepts of sleep science, sleep cycles, and what healthy sleep looks like.',
+      'Prioritising self-care through relaxation, healthy sleep habits, and seeking support helps you manage stress and care for others.',
     status: 'not-started',
     progress: 0,
     cover: {
-      colors: ['#f3e4e2', '#c97b6e', '#e8b98f'],
-      // Module cover, generated with Nano Banana Pro in the series'
-      // established watercolour-and-ink style and recurring cast. 1600x893,
-      // the exact size of `building-blocks-cover.webp`, which is the
-      // reference this set was matched to. `colors` stays as the wash
-      // behind it — `moduleArt()` layers the image OVER the gradient, so it
-      // is still what paints while the image loads.
-      image: `${import.meta.env.BASE_URL}illustrations/modules/understanding-sleep-cover.webp`,
-      // Same file as Module 5's card 1, so the same slice.
-      heroPosition: 'center 30%',
+      colors: ['#eef0e6', '#8a9a5b', '#d8c7a1'],
+      image: `${import.meta.env.BASE_URL}illustrations/modules/setting-stage-sleep-cover.webp`,
     },
     estimatedMinutes: 35,
   },
@@ -327,7 +326,8 @@ export const PATHWAY_MODULES_V2: TrainingModuleV2[] = [
  * that flat array's index, not from anything tier-relative. Consumed by
  * `ModuleTimeline.tsx` to render one canvas per tier. Round 29: these two
  * tiers are now the *whole* curriculum — the Practice tier and its single
- * module were removed on direct instruction, so 4 + 7 = 11 modules total.
+ * module were removed on direct instruction, so 4 + 7 = 11 modules total
+ * (5 + 6 since 2026-12-03, when card 5 moved into Foundational to host Module 9).
  */
 export interface ModuleGroup {
   key: string
@@ -365,6 +365,10 @@ export const MODULE_GROUPS: ModuleGroup[] = [
       'population-understanding',
       'program-structure-onboarding',
       'siptea-framework-v2',
+      // Card 5, hosting Module 9 (direct instruction, 2026-12-03: "module 9
+      // not showing after module 8 ... under foundational modules"). Moved
+      // from the Sleep tier, so Part A is 5 and Part B 6; still 11 in all.
+      'understanding-sleep',
     ],
   },
   {
@@ -388,7 +392,6 @@ export const MODULE_GROUPS: ModuleGroup[] = [
     // tone pass now that the two no longer share a register, just a phrase.
     subtitle: "The science and techniques you'll use to help consumers sleep better, module by module.",
     moduleIds: [
-      'understanding-sleep',
       'building-blocks-good-sleep',
       'retraining-brain-sleep',
       'resetting-body-clock',

@@ -1,4 +1,5 @@
 import {
+  Activity,
   AlarmClockOff,
   Bed,
   Blocks,
@@ -6,8 +7,12 @@ import {
   Brain,
   CalendarClock,
   Clock,
+  Heart,
   HeartHandshake,
   ImageIcon,
+  LifeBuoy,
+  Palette,
+  Wind,
   Link,
   Moon,
   Tv,
@@ -155,6 +160,12 @@ const TOPIC_ICONS: Record<TopicIcon, LucideIcon> = {
   hourglass: Hourglass,
   scale: Scale,
   pill: Pill,
+  // Module 9's key topics.
+  activity: Activity,
+  heart: Heart,
+  wind: Wind,
+  palette: Palette,
+  'life-buoy': LifeBuoy,
 }
 
 /** The `<Image block>` placeholder's wash — the same lookup `VideoPlaceholder`
@@ -173,6 +184,8 @@ const TRANSITION_ICONS: Record<TransitionIcon, LucideIcon> = {
   // Module 8: into light (Ch1 -> Ch2), into movement (Ch2 -> Ch3).
   sun: Sun,
   footprints: Footprints,
+  // Module 9: into relaxation (Ch1 -> Ch2).
+  wind: Wind,
 }
 
 /**
@@ -833,8 +846,10 @@ export function BlockView({
           >
             {block.title}
           </Heading>
+          {/* Through `InlineText`: Module 9's slide 18 sub-title carries
+              ***Sleep Hygiene Therapy***. Plain copy renders as before. */}
           <p className="mt-2 text-sub-greeting leading-[1.4] text-ink-muted text-pretty">
-            {block.subtitle}
+            <InlineText text={block.subtitle} />
           </p>
         </div>
       )

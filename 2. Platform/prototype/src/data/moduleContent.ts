@@ -42,6 +42,7 @@ import type { SipteaInitial } from './siptea'
 import { MODULE_5 } from './module5Content'
 import { MODULE_7 } from './module7Content'
 import { MODULE_8 } from './module8Content'
+import { MODULE_9 } from './module9Content'
 
 /** One attributed quote — the `Quotes_` atom (`2584:1049`). */
 export interface Quote {
@@ -121,7 +122,7 @@ export type InteractivePattern = 'revision' | 'you-might-also-hear' | 'your-turn
  * the union small and meaning-bearing; do not add a glyph without a slide that
  * needs it.
  */
-export type TransitionIcon = 'blocks' | 'search' | 'scale' | 'sun-moon' | 'bed' | 'moon' | 'sun' | 'footprints'
+export type TransitionIcon = 'blocks' | 'search' | 'scale' | 'sun-moon' | 'bed' | 'moon' | 'sun' | 'footprints' | 'wind'
 
 /** Know What revision — glossary term/definition pairs, click to reveal. */
 /**
@@ -552,6 +553,12 @@ export type TopicIcon =
   | 'hourglass'
   | 'scale'
   | 'pill'
+  // Module 9's key topics.
+  | 'activity'
+  | 'heart'
+  | 'wind'
+  | 'palette'
+  | 'life-buoy'
 
 export interface KeyTopic {
   text: string
@@ -2132,6 +2139,8 @@ export const MODULE_CONTENT: Record<string, ModuleContent> = {
   // Module 5 (2026-12-02), hosted on card 1 ahead of Module 6.
   'understanding-sleep': MODULE_5,
   'resetting-body-clock': MODULE_8,
+  // Module 9 (2026-12-03), hosted on card 5, the first card after Module 8.
+  'setting-stage-sleep': MODULE_9,
 }
 
 /**

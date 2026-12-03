@@ -100,7 +100,31 @@ const DEMO_PLAYER_REDIRECTS: Record<string, string> = {
   'population-understanding': MODULE_PLAYER_ID,
   'program-structure-onboarding': 'retraining-brain-sleep',
   'siptea-framework-v2': 'resetting-body-clock',
+  // 2026-12-03 (direct instruction: "add new one after module 8", "under
+  // foundational modules"): Module 9 takes the next placeholder, card 5, which
+  // `MODULE_GROUPS` now lists fifth in Part A. Its id is also Module 5's CONTENT id; that is safe
+  // because this map is looked up once (card id -> content id, never chained)
+  // and the player keys on the content id it is handed, never redirecting.
+  'understanding-sleep': 'setting-stage-sleep',
 }
+
+/**
+ * The curriculum card the player names a module by, for a CONTENT id.
+ *
+ * Usually the card with that id. The one exception is a content id that is
+ * also a review-hosting card's id and that card now hosts a different module —
+ * `understanding-sleep` is Module 5's content and card 5, which hosts Module 9
+ * (2026-12-03). Its title is then Module 9's, so the module keeps its own name
+ * from its source's "Module name" row instead; the position (its number in the
+ * player) is unchanged.
+ */
+export function curriculumCardFor(contentId: string): TrainingModuleV2 | undefined {
+  const card = PATHWAY_MODULES_V2.find((m) => m.id === contentId)
+  if (!card || realPlayerContentId(card.id) === contentId) return card
+  const name = MODULE_CONTENT[contentId]?.setup.name.replace(/^Module \d+\s*-\s*/, '')
+  return name ? { ...card, title: name } : card
+}
+
 
 /** Resolves a home-timeline module id to the id its real content/progress
  *  actually lives under — itself, unless redirected above. */

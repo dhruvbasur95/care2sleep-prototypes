@@ -14,6 +14,7 @@ import { getModuleStepIndex } from './moduleProgressStore'
 import { markOnboardingSeen } from '@/components/delivery/onboardingState'
 import { rangeProgress, sectionRanges } from './playerSteps'
 import { buttonVariants } from '@/components/ui/button'
+import { Chip } from '@/components/research/StatusChip'
 
 /**
  * Module overview page (Figma node 1:1433) — the hub a coach lands on
@@ -678,6 +679,15 @@ export function ModuleOverviewPage() {
                     : "In this module, we'll look at these parts of the SIPTEA framework:"
                   return (
                     <>
+                      {/* A blank "Core skills" cell in the source stays blank
+                          and is labelled, never filled in (direct instruction,
+                          2026-12-03: "if the data field is blank then just add
+                          Missing label for now"). */}
+                      {components.length === 0 && (
+                        <div className="self-start">
+                          <Chip tone="destructive" label="Missing" />
+                        </div>
+                      )}
                       {components.length > 0 && (
                         <p className="text-body-md leading-[1.4] text-ink-muted">
                           {sipteaIntro}

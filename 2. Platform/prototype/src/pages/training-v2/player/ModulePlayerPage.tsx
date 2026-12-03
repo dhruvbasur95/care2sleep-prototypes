@@ -6,6 +6,7 @@ import { ConfirmDialog } from '@/components/research/ConfirmDialog'
 import { PATHWAY_MODULES_V2 } from '@/data/trainingPathwayV2'
 import { MODULE_CONTENT } from '@/data/moduleContent'
 import { buildPlayerSteps, type PlayerStep } from '../playerSteps'
+import { curriculumCardFor } from '../pathway'
 import { ScrollCue } from '@/components/shared/ScrollCue'
 import { getModuleStepIndex, setModuleStepIndex, resetModuleProgress } from '../moduleProgressStore'
 import {
@@ -69,7 +70,10 @@ export function ModulePlayerPage() {
   // direct URL), so "Exit" still lands somewhere sensible either way.
   const fromModuleId = searchParams.get('from') ?? moduleId
 
-  const module = moduleId ? PATHWAY_MODULES_V2.find((m) => m.id === moduleId) : undefined
+  // By content id, through `curriculumCardFor`: card 5's id is also Module 5's
+  // content id, and card 5 hosts Module 9, so a plain find would title Module
+  // 5's player "Setting the Stage for Sleep (Module 9)".
+  const module = moduleId ? curriculumCardFor(moduleId) : undefined
   const content = moduleId ? MODULE_CONTENT[moduleId] : undefined
 
   const didInitRestart = useRef(false)
