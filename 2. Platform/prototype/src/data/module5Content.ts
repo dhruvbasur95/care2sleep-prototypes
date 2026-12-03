@@ -12,9 +12,9 @@
  *   python3 "06. verify-slides.py" "05. Modules/Module 5/Module 5.md" "../2. Platform/prototype/src/data/module5Content.ts"
  *   python3 "09. verify-transcription.py" "05. Modules/Module 5/Module 5.md" "../2. Platform/prototype/src/data/module5Content.ts"
  *
- * Built 2026-12-02 (direct instruction: "add it before module 6"). Videos are
- * placeholders (no YouTube ids yet) and there is no `brief`/`script` — a
- * `<Video block>` is only its id. Flip cards (18) and accordion rows (18,
+ * Built 2026-12-02 (direct instruction: "add it before module 6"). Both videos
+ * are embedded (2026-12-03): slide 4's knowledge video and slide 15's scenario
+ * video. There is no `brief`/`script` — a `<Video block>` is only its id. Flip cards (18) and accordion rows (18,
  * slides 11/12/13/22/24/26, 2026-12-02), the module cover, the three
  * chapter covers, the six image blocks and the summary banner have their
  * artwork.
@@ -175,7 +175,7 @@ const M5_CHAPTER_1: ChapterContent = {
           subtitle:
             'Sleep is more than simply switching off. Let’s watch a short video to discover what happens in your brain and body as you move through the different stages of sleep each night.',
         },
-        { tag: 'video', variant: 'knowledge' },
+        { tag: 'video', variant: 'knowledge', youtubeId: 'NSy98Z4ZcaU' },
         {
           tag: 'interactive',
           pattern: 'revision',
@@ -881,8 +881,7 @@ const M5_CHAPTER_2: ChapterContent = {
           subtitle:
             'Watch how the sleep coach works with a care dyad to explore their sleep concerns. Notice how they help the dyad recognise that their sleep difficulties may be interconnected and explore the patterns and factors contributing to sleep changes for both of them.',
         },
-        // Chapter 2's scenario video — placeholder until a YouTube id arrives.
-        { tag: 'video', variant: 'scenario' },
+        { tag: 'video', variant: 'scenario', youtubeId: 'DKB78R3cPZU' },
         {
           tag: 'text-3',
           subtitle: 'Coaching for Sleep Disturbances',
