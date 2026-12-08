@@ -1,0 +1,871 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Keeping Sleep on Track</title>
+<style>
+/* ==========================================================================
+   MODULE 6 RESOURCE — built on the Module 5 resource (Module 5/Resource/index.html)
+   and the Module 6 source text. Pictures: Dyads Figma storyboard shots the source names, the rest painted to match.
+   Design direction: ../../Design direction/design direction.md
+
+   GRID (pt)  A4 595.28 x 841.89 · margins 54 · text area from 72pt, 487.28 x 702
+              12 cols, 12 gutter (col 29.607) · baseline 6 · body 13/18
+   Page numbers and contents numbers are generated from page order (script at end).
+   ========================================================================== */
+
+@font-face { font-family: "Atkinson"; src: url(assets/atkinson.woff2) format("woff2"); font-weight: 200 800; }
+@font-face { font-family: "Inter"; src: url(assets/inter.woff2) format("woff2"); font-weight: 100 900; }
+@font-face { font-family: "Inter"; src: url(assets/inter-italic.woff2) format("woff2"); font-weight: 100 900; font-style: italic; }
+
+:root {
+  --purple-50: #f3efff; --purple-200: #e4d6ff; --purple-300: #c2a3ff; --purple-400: #a070ff;
+  --purple-500: #3a00ad; --purple-900: #200061;
+  --yellow-50: #fff8e5; --yellow-100: #fff0cc; --yellow-200: #ffe299; --yellow-400: #ffcc4d;
+  --canvas: #ffffff; --ink: #1a1a1a; --ink-muted: #333333; --hairline: #e0e0e0; --ink-faint: #6d6d6d;
+  --highlight: #ffdd75; --radius: 8pt;
+  --m: 54pt; --top: 72pt; --area-h: 702pt; --col: 29.607pt; --gut: 12pt;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+/* viewer (not part of the document) */
+html, body { background: #d9d6d2; }
+body { font-family: "Inter", system-ui, sans-serif; color: var(--ink); padding: 40px 16px 96px; }
+.sheet-wrap { width: 595.28pt; margin: 0 auto 40px; }
+
+/* the page */
+.page { position: relative; width: 595.28pt; height: 841.89pt; overflow: hidden; background: var(--canvas);
+  box-shadow: 0 2px 4px rgba(0,0,0,.08), 0 12px 32px rgba(0,0,0,.14); }
+.area { position: absolute; left: var(--m); top: var(--top); width: 487.28pt; height: var(--area-h);
+  display: grid; grid-template-columns: repeat(12, var(--col)); column-gap: var(--gut); align-content: start; }
+.area > * { grid-column: 1 / 13; }
+
+/* running head + page-number tab */
+.running { position: absolute; left: var(--m); right: var(--m); top: 24pt; height: 12pt;
+  font: 500 10pt/12pt Inter, sans-serif; color: var(--ink-faint); }
+.running::after { content: ""; position: absolute; left: 0; right: 42pt; top: 18pt; height: .75pt; background: var(--hairline); }
+.running .pno { position: absolute; right: 0; top: -24pt; width: 30pt; height: 46pt; padding-bottom: 9pt;
+  display: flex; align-items: flex-end; justify-content: center; background: var(--purple-500); color: #fff;
+  border-radius: 0 0 15pt 15pt; font: 600 11pt/12pt Inter, sans-serif; font-variant-numeric: tabular-nums; }
+
+/* running foot: mirrors the head. Grey hairline, then "Care2Sleep" left and "Module 1" right under it;
+   the text sits 24pt from the page bottom, as the head's sits 24pt from the top */
+.foot { position: absolute; left: var(--m); right: var(--m); bottom: 24pt; padding-top: 6pt; border-top: .75pt solid var(--hairline);
+  display: flex; justify-content: space-between;
+  font: 500 10pt/12pt Inter, sans-serif; color: var(--ink-faint); }
+
+/* type scale */
+.display { font: 700 48pt/54pt Atkinson, sans-serif; color: var(--purple-500); letter-spacing: -.01em; text-wrap: balance; }
+.h1 { font: 700 36pt/42pt Atkinson, sans-serif; color: var(--purple-500); letter-spacing: -.01em; text-wrap: balance; }
+.h2 { font: 700 22pt/30pt Atkinson, sans-serif; color: var(--purple-500); text-wrap: balance; margin-bottom: 6pt; }
+.h2 + .lead { margin-top: -6pt; }
+.lead { font: 400 15pt/24pt Inter, sans-serif; color: var(--purple-900); text-wrap: pretty; margin-bottom: 12pt; }
+p, li { font: 400 13pt/18pt Inter, sans-serif; color: var(--ink); text-wrap: pretty; hyphens: manual; orphans: 2; widows: 2; }
+p + p { margin-top: 12pt; }
+.eyebrow { font: 700 12pt/18pt Atkinson, sans-serif; color: var(--purple-500); letter-spacing: .02em; }
+mark { background: var(--highlight); color: inherit; font-weight: inherit; padding: .06em .22em; margin: 0 -.06em;
+  border-radius: .17em; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
+
+.s6 { margin-top: 6pt; } .s12 { margin-top: 12pt; } .s18 { margin-top: 18pt; } .s24 { margin-top: 24pt; }
+.s36 { margin-top: 36pt; } .s48 { margin-top: 48pt; } .s72 { margin-top: 72pt; }
+
+/* lists */
+ul.dots { list-style: none; }
+ul.dots li { position: relative; padding-left: 18pt; }
+ul.dots li + li { margin-top: 6pt; }
+ul.dots li::before { content: ""; position: absolute; left: 2pt; top: 6pt; width: 6pt; height: 6pt; border-radius: 50%; background: var(--purple-500); }
+ul.dots.roomy li + li { margin-top: 12pt; }
+.dots.two-col { display: grid; grid-template-columns: 1fr 1fr; column-gap: 24pt; row-gap: 12pt; align-items: start; }
+.dots.two-col li + li { margin-top: 0; }
+.list-lead { font: 700 13pt/18pt Atkinson, sans-serif; color: var(--purple-500); margin-bottom: 6pt; }
+
+/* panels */
+.panel { padding: 18pt 24pt; border-radius: var(--radius); }
+.panel p { font: 600 14pt/24pt Atkinson, sans-serif; }
+.panel .list-lead { font: 700 13pt/18pt Atkinson, sans-serif; }
+.panel.deep { background: var(--purple-500); }
+.panel.deep p { color: #fff; }
+.panel.deep mark { color: var(--purple-900); }
+.panel.pale { background: var(--yellow-100); }
+.panel.pale p, .panel.pale li { color: var(--purple-900); }
+.panel.lilac { background: var(--purple-50); }
+.panel-row { display: grid; grid-template-columns: 24pt 1fr; column-gap: 12pt; align-items: start; }
+.panel p + p { margin-top: 6pt; }
+.panel .dots { margin-top: 6pt; }
+
+.ico { width: 24pt; height: 24pt; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
+/* figures */
+figure { margin: 0; }
+figure img { display: block; width: 100%; height: auto; }
+figure.fig-panel { background: var(--purple-50); border-radius: var(--radius); padding: 18pt; display: flex; justify-content: center; }
+figure.fig-panel img { width: auto; height: 100%; object-fit: contain; }
+figure.trio { display: grid; grid-template-columns: repeat(3, 1fr); column-gap: 12pt; }
+
+/* NREM stages: zig-zag pictures joined by a dotted curve with arrows */
+.stage-flow { position: relative; height: 492pt; }
+.stage-flow .flow-line { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.stage-flow .flow-line path.dots { fill: none; stroke: var(--purple-400); stroke-width: 2.5; stroke-linecap: round; stroke-dasharray: 0 7; }
+.stage-flow .flow-line marker path { fill: var(--purple-400); stroke: none; }
+.stage-flow ol { list-style: none; display: grid; grid-template-rows: repeat(3, 144pt); row-gap: 30pt; }
+.stage-flow li { display: grid; column-gap: 24pt; align-items: center; }
+.stage-flow li.pic-left { grid-template-columns: 132pt 1fr; }
+.stage-flow li.pic-right { grid-template-columns: 1fr 132pt; }
+.stage-flow li.pic-right img { order: 2; }
+.stage-flow .stage-title { font: 700 16pt/24pt Atkinson, sans-serif; color: var(--purple-500); margin-bottom: 6pt; }
+.stage-flow img { width: 132pt; height: 132pt; object-fit: contain; position: relative; }
+
+/* the three ingredients: titled rows, each with its own icon */
+.ingr { display: grid; grid-template-columns: 24pt 1fr; column-gap: 18pt; padding: 18pt 0 17.25pt; border-bottom: .75pt solid var(--purple-200); }
+.ingr:first-of-type { border-top: .75pt solid var(--purple-200); }
+.ingr:not(:has(+ .ingr)) { border-bottom: 0; }  /* last row: no bottom stroke */
+.ingr .ico { color: var(--purple-500); }
+.ingr .ttl { font: 700 16pt/24pt Atkinson, sans-serif; color: var(--purple-500); }
+.ingr p { margin-top: 0; }
+
+/* grid overlay (press G) */
+.grid-overlay { position: absolute; inset: 0; pointer-events: none; display: none; z-index: 5; }
+body.show-grid .grid-overlay { display: block; }
+.grid-overlay .cols { position: absolute; left: var(--m); top: var(--top); width: 487.28pt; height: var(--area-h);
+  display: grid; grid-template-columns: repeat(12, var(--col)); column-gap: var(--gut); }
+.grid-overlay .cols i { background: rgba(255,80,120,.09); border-left: .5pt solid rgba(255,80,120,.35); border-right: .5pt solid rgba(255,80,120,.35); }
+.grid-overlay .base { position: absolute; left: 0; right: 0; top: var(--top); height: var(--area-h);
+  background-image: repeating-linear-gradient(to bottom, transparent 0, transparent 17.5pt, rgba(0,150,255,.45) 17.5pt, rgba(0,150,255,.45) 18pt),
+    repeating-linear-gradient(to bottom, transparent 0, transparent 5.6pt, rgba(0,150,255,.14) 5.6pt, rgba(0,150,255,.14) 6pt); }
+
+/* COVER */
+.cover .logo { position: absolute; left: var(--m); top: var(--m); width: 120pt; height: auto; }
+/* COVER (ref-12): one frame. The painting's white paper IS the page: it fills the page bottom edge to
+   edge, no wave, no border, and the logos, "Module N" and title are laid over its open white top. */
+.cover.divider { --tint: var(--canvas); }
+.cover .title { margin-top: 18pt; font-size: 54pt; line-height: 60pt; }
+.cover .head { top: 150pt; z-index: 2; }   /* left-aligned, laid over the painting's open white paper */
+.cover .logo { z-index: 2; }
+
+/* CONTENTS */
+.toc-title { font: 700 36pt/42pt Atkinson, sans-serif; color: var(--purple-500); padding-bottom: 18pt; border-bottom: 1.5pt solid var(--purple-500); }
+.toc-row { align-items: start;  /* no min-height: every row ends 12pt below its title, label or not */ display: grid; grid-template-columns: 36pt 1fr; column-gap: 12pt; padding: 24pt 0 23.25pt; border-bottom: .75pt solid var(--purple-200); color: inherit; text-decoration: none; }
+.toc-row:last-child { border-bottom: 0; }  /* the last row of a ruled list never has a bottom stroke */
+.toc-row .t { grid-column: 2; font: 600 16pt/24pt Atkinson, sans-serif; color: var(--purple-500); }
+.toc-row .t small { display: block; font: 600 11pt/18pt Inter, sans-serif; color: var(--purple-900); opacity: .75; letter-spacing: .02em; }
+.toc-row .n { grid-row: 1; grid-column: 1; font: 600 16pt/24pt Atkinson, sans-serif; color: var(--purple-500); font-variant-numeric: tabular-nums; }
+
+/* OPENING */
+.learn-panel { position: relative; padding: 30pt 30pt 36pt; }
+.learn-panel .h2 { color: #fff; }
+.learn-panel ul.dots li { color: #fff; font: 500 13pt/24pt Inter, sans-serif; }
+.learn-panel ul.dots li::before { background: var(--yellow-400); top: 9pt; }
+.learn-panel ul.dots li + li { margin-top: 12pt; }
+.peek { position: absolute; width: 108pt; }
+
+/* CHAPTER OPENER: tint page, title just above the painting's wave edge */
+.divider { --tint: var(--purple-50); background: var(--tint); }
+.divider.warm { --tint: var(--yellow-50); }
+.divider .head { position: absolute; left: var(--m); width: 487.28pt; }   /* bottom set per page: painting height + 64pt */
+.divider .chapno { font: 700 18pt/24pt Atkinson, sans-serif; color: var(--purple-500); }
+.divider .h1 { margin-top: 18pt; font-size: 60pt; line-height: 66pt; }
+.divider .scene { position: absolute; left: 0; right: 0; bottom: 0; }
+.divider .scene .art { display: block; width: 100%; height: auto; }
+.divider .scene .wave { position: absolute; z-index: 1; top: -1pt; left: 0; width: 100%; height: 20pt; }
+.divider .scene .wave path { fill: var(--tint); }
+
+/* REFLECTION: pillow + bubble, full-width write-in lines */
+.reflect { display: grid; grid-template-columns: repeat(12, var(--col)); column-gap: var(--gut); }
+.bubble { position: relative; grid-column: 4 / 13; background: var(--purple-50); padding: 18pt 24pt 18pt 66pt; border-radius: var(--radius); }
+.bubble.tail::before { content: ""; position: absolute; left: -14pt; bottom: 18pt; width: 30pt; height: 24pt; background: var(--purple-50);
+  clip-path: polygon(100% 0, 0 70%, 100% 100%); }
+.bubble.wide { grid-column: 1 / 13; }
+.bubble .ico { position: absolute; left: 24pt; top: 18pt; color: var(--purple-500); }
+.bubble p { font: 700 15pt/24pt Atkinson, sans-serif; color: var(--purple-500); }
+.reflect .who { grid-column: 1 / 4; align-self: end; width: 100%; }
+.lines { grid-column: 1 / 13; margin-top: 12pt; }
+.lines i { display: block; height: 30pt; border-bottom: 1pt solid var(--purple-300); }
+
+/* BACK PAGE: Care2Sleep logo centred; partners bottom left, QR bottom right */
+.page.back { background: var(--yellow-50); }
+.back .logo-c { position: absolute; left: 50%; top: calc(50% - 96pt); width: 240pt; transform: translate(-50%, -50%); }  /* centred, lifted 96pt */
+.back .bottom { position: absolute; left: var(--m); right: var(--m); bottom: var(--m); display: flex; justify-content: space-between; align-items: stretch; gap: 24pt; }
+.back .left { display: flex; flex-direction: column; justify-content: space-between; }  /* Contact us on the QR's top line, partners on its bottom line */
+.back .contact { font: 400 13pt/18pt Inter, sans-serif; color: var(--ink); margin-top: 0 !important; }  /* directly under its label */
+.back .partners-label { font: 700 12pt/18pt Atkinson, sans-serif; color: var(--purple-500); margin-bottom: 12pt; }
+.back .contact-label { margin-bottom: 0; }
+.back .partners { display: flex; align-items: center; gap: 24pt; }
+.back .partners img { display: block; height: auto; }
+.back .qr { width: 96pt; }
+.back .qr img { display: block; width: 96pt; height: 96pt; }
+.back .qr p { margin-top: 6pt; font: 500 10pt/12pt Inter, sans-serif; color: var(--ink-muted); text-wrap: balance; text-align: center; }  /* centred under the code: user's exception to left-align */
+
+.nobr { white-space: nowrap; }
+.page.overflow { outline: 4px solid red; }
+
+/* ---------- PRINT / PDF: one A4 sheet per .page, nothing from the screen viewer ---------- */
+@page { size: 595.28pt 841.89pt; margin: 0; }
+@media print {
+  html, body { background: none !important; padding: 0 !important; margin: 0 !important; zoom: 1 !important; }
+  .sheet-wrap { width: auto; margin: 0; }
+  .page { box-shadow: none; outline: none !important; break-after: page; page-break-after: always; }
+  .sheet-wrap:last-of-type .page { break-after: auto; page-break-after: auto; }
+  .grid-overlay { display: none !important; }
+  * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+}
+
+/* ---------- MODULE 2 additions (same grid, same scale) ---------- */
+
+/* formula line: the source's "Bed + sleep = strong sleep connection" lines, words unchanged */
+.formula { padding: 12pt 24pt; border-radius: var(--radius); font: 700 15pt/24pt Atkinson, sans-serif; color: var(--purple-500); }
+.formula.lilac { background: var(--purple-50); }
+.formula.pale { background: var(--yellow-100); color: var(--purple-900); }
+
+/* the "BED = … VS. BED = …" key point: the two sides as white cards facing each other across a "VS." disc,
+   inside the usual pale-yellow key-point box. Words and order exactly as the source */
+.vs { display: grid; grid-template-columns: 1fr 36pt 1fr; column-gap: 12pt; align-items: stretch; padding: 18pt; }
+.vs > p + p { margin-top: 0; }
+.vs .side { background: #fff; border-radius: var(--radius); padding: 18pt 18pt 18pt; }
+.vs .side .bed { display: block; font: 700 12pt/18pt Atkinson, sans-serif; letter-spacing: .04em; color: var(--purple-500); }
+.vs .side .what { display: block; margin-top: 6pt; font: 700 16pt/24pt Atkinson, sans-serif; color: var(--purple-900); text-wrap: balance; }
+.panel.vs .vs-word { align-self: center; width: 36pt; height: 36pt; border-radius: 50%; background: var(--purple-500); color: #fff;
+  display: flex; align-items: center; justify-content: center; font: 700 11pt/12pt Atkinson, sans-serif; letter-spacing: .02em; }
+
+/* bed habits: each list item beside its own picture, hairlines between rows only */
+.habits { list-style: none; }
+.habits li { display: grid; grid-template-columns: 108pt 1fr; column-gap: 24pt; align-items: center;
+  padding: 12pt 0 11.25pt; border-bottom: .75pt solid var(--purple-200); }
+.habits li:first-child { padding-top: 0; }
+.habits li:last-child { border-bottom: 0; padding-bottom: 0; }
+.habits img { display: block; width: 108pt; height: auto; border-radius: 4pt; }
+.habits p { font: 500 14pt/24pt Inter, sans-serif; color: var(--ink); }
+
+/* strategy heading: the strategy's picture beside its title */
+.strategy { display: grid; grid-template-columns: 84pt 1fr; column-gap: 24pt; align-items: center; margin-bottom: 18pt; }
+.strategy img { display: block; width: 84pt; height: auto; }
+.strategy .h2 { margin-bottom: 0; }
+
+/* ---------- MODULE 3 additions (same grid, same scale) ---------- */
+
+/* picture list at a fixed picture height: the pictures keep their own proportions (never cropped),
+   so a list mixing landscape and portrait art still reads as one even column */
+.habits.fixed li { grid-template-columns: var(--picw, 96pt) 1fr; }
+.habits.fixed img { width: auto; height: var(--pich, 100pt); max-width: var(--picw, 96pt); }
+.habits.fixed.wide { --picw: 116pt; --pich: 87pt; }
+
+/* the clock and the four functions it controls: the clock cut out (transparent circle) on a lilac panel,
+   each function an icon in an identical white disc, so every icon reads the same size */
+.clock-fig { display: grid; grid-template-columns: 168pt 1fr; column-gap: 30pt; align-items: center;
+  background: var(--purple-50); border-radius: var(--radius); padding: 18pt 24pt; }
+.clock-fig img { width: 168pt; height: auto; display: block; }
+.clock-fig ul { list-style: none; display: grid; row-gap: 12pt; }
+.clock-fig li { display: grid; grid-template-columns: 40pt 1fr; column-gap: 12pt; align-items: center;
+  font: 700 15pt/24pt Atkinson, sans-serif; color: var(--purple-500); }
+.clock-fig .disc { width: 40pt; height: 40pt; border-radius: 50%; background: #fff; display: flex; align-items: center; justify-content: center; }
+.clock-fig .ico { width: 22pt; height: 22pt; color: var(--purple-500); }
+
+/* drawn charts (alertness across the day; the same light pattern every day) */
+.chart { background: var(--purple-50); border-radius: var(--radius); padding: 18pt; }
+.chart svg { display: block; width: 100%; height: auto; overflow: visible; }
+.chart text { font-family: Inter, sans-serif; }
+.chart .lbl { font: 500 10pt Inter, sans-serif; fill: var(--ink-muted); }
+.chart .lbl-strong { font: 700 11pt Atkinson, sans-serif; fill: var(--purple-500); }
+
+
+/* path: list items as icon stops in one vertical column, each title beside its own stop,
+   the stops joined by a dotted line (Module 1's dots, purple-400), no arrows */
+.path { position: relative; }
+.path::before { content: ""; position: absolute; left: 35pt; top: 36pt; bottom: 36pt; width: 2.5pt;
+  background-image: radial-gradient(circle, var(--purple-400) 1.25pt, transparent 1.5pt); background-size: 2.5pt 7pt; background-repeat: repeat-y; }
+.path ul { list-style: none; position: relative; display: grid; row-gap: 24pt; }
+.path li { display: grid; grid-template-columns: 72pt 1fr; column-gap: 24pt; align-items: center; }
+.path .stop { width: 72pt; height: 72pt; border-radius: 50%; background: var(--purple-50); display: flex; align-items: center; justify-content: center; }
+.path .stop .ico { width: 32pt; height: 32pt; color: var(--purple-500); }
+.path li p { font: 700 16pt/24pt Atkinson, sans-serif; color: var(--purple-500); }
+
+/* painted charts: watercolour art, labels laid over it as live text (never painted in) */
+.painted-chart .pc-art, .painted-week .pw-art { position: relative; }
+.painted-chart img, .painted-week img { display: block; width: 100%; height: auto; }
+/* the three labels share one row at the top; each points down to its part of the curve */
+.pc-lbl { position: absolute; top: 5%; transform: translateX(-50%); font: 700 12pt/18pt Atkinson, sans-serif; color: var(--purple-500); white-space: nowrap; }
+.pc-ptr { position: absolute; top: 17%; width: 1.5pt; margin-left: -.75pt; background: var(--purple-500); }
+.pc-ptr::after { content: ""; position: absolute; left: 50%; bottom: -3pt; width: 6pt; height: 6pt; margin-left: -3pt; border-radius: 50%; background: inherit; }
+.pc-lbl.pc-night { color: #fff; }
+.pc-ptr.pc-night { background: #fff; }
+.pc-axis { position: relative; height: 18pt; margin-top: 6pt; }
+.pc-axis span { position: absolute; transform: translateX(-50%); font: 500 11pt/18pt Inter, sans-serif; color: var(--ink-muted); white-space: nowrap; }
+.painted-week .pw-row { display: grid; grid-template-columns: 36pt 1fr; column-gap: 6pt; }
+.painted-week .pw-days { position: relative; height: calc(100% - 24pt); }
+.painted-week .pw-days span { position: absolute; left: 0; transform: translateY(-50%); font: 700 12pt/18pt Atkinson, sans-serif; color: var(--purple-500); }
+.painted-week { background: var(--purple-50); border-radius: var(--radius); padding: 18pt 24pt 18pt 18pt; }
+.painted-week figcaption { margin-top: 12pt; font: 700 15pt/24pt Atkinson, sans-serif; color: var(--purple-500); text-align: center; }  /* centred: the user's exception to left-align */
+
+/* full-scene pictures: painted edge to edge, so they carry the 8pt radius */
+figure.scene img { border-radius: var(--radius); }
+figure.trio img { display: block; width: 100%; height: auto; }
+
+/* ---------- MODULE 4 additions (same grid, same scale) ---------- */
+
+/* a chain of icon stops in one row, joined by a dotted line (no arrows): the stress -> sleep chain */
+.chain { position: relative; display: grid; grid-template-columns: repeat(4, 1fr); column-gap: 12pt; }
+.chain::before { content: ""; position: absolute; left: 12.5%; right: 12.5%; top: 27pt; height: 2.5pt;
+  background-image: radial-gradient(circle, var(--purple-400) 1.25pt, transparent 1.5pt); background-size: 7pt 2.5pt; background-repeat: repeat-x; }
+.chain li { list-style: none; position: relative; display: flex; flex-direction: column; align-items: center; text-align: center; }  /* centred under its stop */
+.chain .stop { width: 56pt; height: 56pt; border-radius: 50%; background: var(--purple-50); display: flex; align-items: center; justify-content: center; }
+.chain .stop .ico { width: 26pt; height: 26pt; color: var(--purple-500); }
+.chain p { margin-top: 6pt; font: 700 13pt/18pt Atkinson, sans-serif; color: var(--purple-500); text-wrap: balance; }
+
+/* a painted figure with its own live labels: Stress / Sleep over the loop */
+.loop { position: relative; }
+.loop img { display: block; width: 100%; height: auto; }
+.loop .pc-lbl { top: auto; }
+
+/* three pictures in a row, each with a short label under it */
+.trio-l { display: grid; grid-template-columns: repeat(3, 1fr); column-gap: 12pt; }
+.trio-l figure img { display: block; width: 100%; height: auto; }
+.trio-l figcaption { margin-top: 6pt; font: 700 13pt/18pt Atkinson, sans-serif; color: var(--purple-500); text-align: center; }
+
+/* picture beside a column of word cards (self-talk): each card has its own icon, and a curved dotted
+   arrow runs from the woman to each card (drawn by script from the real positions) */
+.chips-fig { position: relative; display: grid; grid-template-columns: 1.25fr 1fr; column-gap: 48pt; align-items: center; }
+.chips-fig img { display: block; width: 100%; height: auto; }
+.chips-fig ul { list-style: none; display: grid; row-gap: 12pt; position: relative; z-index: 1; }
+.chips-fig li { display: grid; grid-template-columns: 24pt 1fr; column-gap: 12pt; align-items: center; background: var(--purple-50); border-radius: var(--radius); padding: 12pt 18pt; font: 700 15pt/24pt Atkinson, sans-serif; color: var(--purple-500); }
+.chips-fig li .ico { color: var(--purple-500); }
+.chips-fig svg.arrows { position: absolute; left: 0; top: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+.chips-fig svg.arrows path.dots { fill: none; stroke: var(--purple-400); stroke-width: 2.5; stroke-linecap: round; }
+.chips-fig svg.arrows marker path { fill: var(--purple-400); }
+
+/* icon list: short items in two columns, each with its own icon */
+.icon-list { list-style: none; display: grid; grid-template-columns: 1fr 1fr; column-gap: 24pt; row-gap: 12pt; }
+.icon-list li { display: grid; grid-template-columns: 36pt 1fr; column-gap: 12pt; align-items: center; font: 500 14pt/18pt Inter, sans-serif; color: var(--ink); }
+.icon-list .disc { width: 36pt; height: 36pt; border-radius: 50%; background: #fff; display: flex; align-items: center; justify-content: center; }
+.icon-list .ico { width: 20pt; height: 20pt; color: var(--purple-500); }
+
+/* sleep-hygiene rows: a bold lead sentence, then its text */
+.habits.rich p { font: 400 13pt/18pt Inter, sans-serif; }
+.habits.fixed.wide.hy { --picw: 60pt; --pich: 60pt; }
+.habits.fixed.wide.hy li { padding: 6pt 0 5.25pt; }
+.habits.fixed.wide.hy li:first-child { padding-top: 0; }
+.habits.fixed.wide.hy li:last-child { padding-bottom: 0; }  /* painted spot icons: one square size for all four */
+.habits.hy img { border-radius: 0; }
+.habits.rich li { padding: 9pt 0 8.25pt; }
+.habits.rich li:first-child { padding-top: 0; }
+.habits.rich li:last-child { padding-bottom: 0; }
+.habits.rich p strong { font: 700 13pt/18pt Atkinson, sans-serif; color: var(--purple-500); }
+
+/* support services: one card per organisation */
+.org { padding: 18pt 0 17.25pt; border-bottom: .75pt solid var(--purple-200); break-inside: avoid; }
+.org:last-child { border-bottom: 0; }
+.org .org-name { font: 700 16pt/24pt Atkinson, sans-serif; color: var(--purple-500); margin-bottom: 6pt; }
+.org a { color: var(--purple-500); text-decoration: underline; text-underline-offset: 2pt; }
+.h3 { font: 700 18pt/24pt Atkinson, sans-serif; color: var(--purple-900); }
+
+/* ---------- MODULE 5 additions (same grid, same scale) ---------- */
+
+/* fatigue looks different for everyone: one card per person, their round portrait above their own list.
+   The words are the source paragraph's, in order, set as two lists */
+.who-cards { display: grid; grid-template-columns: 1fr 1fr; column-gap: 12pt; }
+.who-card { background: var(--purple-50); border-radius: var(--radius); padding: 18pt 18pt 24pt; }
+.who-card img { display: block; width: 120pt; height: auto; margin-bottom: 12pt; mix-blend-mode: multiply; }  /* the circle's white paper takes the card's tint */
+.who-card .list-lead { margin-bottom: 6pt; }
+.who-card li { font: 400 13pt/18pt Inter, sans-serif; }
+
+/* fatigue vs sleepiness: a real table, each column its own tinted panel with its painted circle on top */
+table.cmp { width: calc(100% + 24pt); margin: 0 -12pt; border-collapse: separate; border-spacing: 12pt 0; table-layout: fixed; }
+.cmp th, .cmp td { text-align: left; vertical-align: top; padding: 9pt 18pt 8.25pt; font: 400 13pt/18pt Inter, sans-serif; color: var(--ink); }
+.cmp .f { background: var(--purple-50); }
+.cmp .s { background: var(--yellow-50); }
+.cmp thead th { padding: 18pt 18pt 12pt; border-radius: var(--radius) var(--radius) 0 0; }
+.cmp thead img { display: block; width: 96pt; height: auto; margin-bottom: 12pt; }  /* round cut-out, transparent outside the circle */
+.cmp thead span { display: block; font: 700 18pt/24pt Atkinson, sans-serif; color: var(--purple-500); }
+.cmp tbody tr + tr td { border-top: .75pt solid var(--purple-200); }
+.cmp tbody tr:last-child td { padding-bottom: 18pt; border-radius: 0 0 var(--radius) var(--radius); }
+
+/* energy rating: ten numbered steps rising in tint, then a box to write today's number */
+.scale { display: grid; grid-template-columns: 1fr 120pt; column-gap: 30pt; align-items: end; background: var(--purple-50); border-radius: var(--radius); padding: 24pt 30pt; }
+.scale ol { list-style: none; display: grid; grid-template-columns: repeat(10, 1fr); column-gap: 6pt; align-items: end; }
+.scale li { display: flex; align-items: flex-end; justify-content: center; width: 100%; border-radius: 6pt;
+  font: 700 16pt/24pt Atkinson, sans-serif; color: var(--purple-900); padding-bottom: 6pt; letter-spacing: -.02em; }
+.scale .ends { grid-column: 1; display: flex; justify-content: space-between; margin-top: 9pt; font: 500 13pt/18pt Inter, sans-serif; color: var(--ink-muted); }
+.scale .write { grid-column: 2; grid-row: 1 / 3; align-self: stretch; display: flex; flex-direction: column; }
+.scale .write span { font: 700 15pt/24pt Atkinson, sans-serif; color: var(--purple-500); margin-bottom: 6pt; }
+.scale .write i { flex: 1; min-height: 120pt; background: #fff; border: 1pt solid var(--purple-300); border-radius: var(--radius); }
+
+/* a picture beside its own words (battery %, the to-do list) */
+.side-fig { display: grid; grid-template-columns: var(--sw, 180pt) 1fr; column-gap: 30pt; align-items: center; }
+.side-fig img { display: block; width: 100%; height: auto; }
+.side-fig .q { font: 700 15pt/24pt Atkinson, sans-serif; color: var(--purple-500); }
+.pct { display: flex; align-items: flex-end; gap: 6pt; margin-top: 12pt; }
+.pct i { display: block; width: 96pt; height: 48pt; background: #fff; border: 1pt solid var(--purple-300); border-radius: var(--radius); }
+.pct span { font: 700 24pt/30pt Atkinson, sans-serif; color: var(--purple-500); }
+
+/* the 3P's: the full battery beside the three words, as the storyboard shot sets them */
+.threep { position: relative; display: grid; grid-template-columns: 72pt max-content; justify-content: center; column-gap: 108pt; align-items: center; background: var(--yellow-50); border-radius: var(--radius); padding: 18pt 30pt; }
+.threep ol { position: relative; z-index: 1; }
+.threep svg.arrows, .wheel svg.arrows { position: absolute; left: 0; top: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+.threep svg.arrows path.dots { fill: none; stroke: var(--purple-400); stroke-width: 2.5; stroke-linecap: round; }
+.threep svg.arrows marker path, .wheel svg.arrows marker path { fill: var(--purple-400); }
+.threep img { display: block; width: 72pt; height: auto; mix-blend-mode: multiply; }
+.threep ol { list-style: none; display: grid; row-gap: 12pt; }
+.threep li { font: 700 22pt/30pt Atkinson, sans-serif; color: var(--purple-500); }
+
+/* personal signs: picture list, tighter rows so the lead-in and all four signs share one page */
+.habits.fixed.wide.hy.signs { --picw: 60pt; --pich: 60pt; }
+.habits.signs li { padding: 9pt 0 8.25pt; }
+.habits.signs li:first-child { padding-top: 0; }
+.habits.signs li:last-child { padding-bottom: 0; }
+.habits.signs p { font: 400 13pt/18pt Inter, sans-serif; }
+
+/* the daily wheel: painted lines removed from the art, clean dotted arrows drawn over it, labels under the outer pictures */
+.wheel { position: relative; margin-bottom: 24pt; }
+.wheel img { display: block; width: 100%; height: auto; }
+.wheel svg.arrows { height: auto; aspect-ratio: 1707 / 905; }
+.wheel svg.arrows path.dots { fill: none; stroke: var(--purple-400); stroke-width: 8.8; stroke-linecap: round; }
+.wheel .wl { position: absolute; transform: translateX(-50%); font: 700 12pt/18pt Atkinson, sans-serif; color: var(--purple-500); white-space: nowrap; }
+
+/* four painted spot icons in a row, each with its label */
+.spots4 { display: grid; grid-template-columns: repeat(4, 1fr); column-gap: 12pt; }
+.spots4 figure { display: flex; flex-direction: column; align-items: center; }
+.spots4 img { display: block; width: 84pt; height: 84pt; }
+.spots4 figcaption { margin-top: 6pt; font: 700 13pt/18pt Atkinson, sans-serif; color: var(--purple-500); text-align: center; text-wrap: balance; }
+
+/* ---------- MODULE 6 additions (same grid, same scale) ---------- */
+
+/* the five-module look back: one row per module, its painted spot icon beside the module title and its points,
+   hairlines between rows only */
+.mods { list-style: none; }
+.mod { display: grid; grid-template-columns: 84pt 1fr; column-gap: 24pt; align-items: start; padding: 18pt 0 17.25pt; border-bottom: .75pt solid var(--purple-200); break-inside: avoid; }
+.mod:first-child { padding-top: 0; }
+.mod:last-child { border-bottom: 0; padding-bottom: 0; }
+.mod img { display: block; width: 84pt; height: 84pt; }
+.mod .mod-t { font: 700 16pt/24pt Atkinson, sans-serif; color: var(--purple-500); margin-bottom: 6pt; }
+.mod ul.dots li + li { margin-top: 6pt; }
+
+/* traffic light zones: the heading carries an empty ring in its light's colour (the word says it too,
+   so meaning never rests on colour alone) */
+.zone-h { display: flex; align-items: center; column-gap: 12pt; }
+/* a small filled traffic light beside the heading, its own zone's light on and the other two dimmed
+   (user, 2026-12-08: "fill color and show full signal"). The word says it too, so meaning never rests on colour alone */
+.zone-h .sig { flex: none; width: auto; height: 60pt; display: block; }  /* cut from the big painted light (traffic-light.jpg), the other two lights greyed */
+
+/* the outline traffic light beside its words; each empty light is a typeable box (pdf-fields.json) */
+.tl-fig { position: relative; align-items: center; }  /* words centred beside the light (user, 2026-12-08) */
+.tl-fig .light { position: absolute; left: var(--cx); top: var(--cy); width: 30%; aspect-ratio: 1; transform: translate(-50%, -50%); }  /* the square inside each ring (ring = 49% of the art's width) */
+</style>
+</head>
+<body>
+
+<!-- lucide icons (from the app's own lucide-react package). Each used once, except the question icon, which marks every question. -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-question" viewBox="0 0 24 24"><path d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></symbol>
+  <symbol id="i-traffic-cone" viewBox="0 0 24 24"><path d="M16.05 10.966a5 2.5 0 0 1-8.1 0"/><path d="m16.923 14.049 4.48 2.04a1 1 0 0 1 .001 1.831l-8.574 3.9a2 2 0 0 1-1.66 0l-8.574-3.91a1 1 0 0 1 0-1.83l4.484-2.04"/><path d="M16.949 14.14a5 2.5 0 1 1-9.9 0L10.063 3.5a2 2 0 0 1 3.874 0z"/><path d="M9.194 6.57a5 2.5 0 0 0 5.61 0"/></symbol>
+  <symbol id="i-life-buoy" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m4.93 4.93 4.24 4.24"/><path d="m14.83 9.17 4.24-4.24"/><path d="m14.83 14.83 4.24 4.24"/><path d="m9.17 14.83-4.24 4.24"/><circle cx="12" cy="12" r="4"/></symbol>
+</svg>
+
+<!-- COVER -->
+<div class="sheet-wrap"><section class="page cover divider">
+  <img class="logo" src="assets/care2sleep-logo.svg" alt="Care2Sleep">
+  <div class="head"><div class="chapno">Module 6</div><h1 class="display title">Keeping Sleep on Track</h1></div>
+  <div class="scene">
+    <img class="art" src="assets/cover.jpg" alt="The older woman and her care partner walk arm in arm along a winding path of golden stepping stones towards a cosy lit house under the evening moon, the care partner carrying a smiling pillow under her arm."></div>
+</section></div>
+
+<!-- CONTENTS -->
+<div class="sheet-wrap"><section class="page" data-foot>
+  <div class="area">
+    <h2 class="toc-title">Contents</h2>
+    <a class="toc-row s12" href="#p-learn"><div class="t">What You Will Learn</div><div class="n"></div></a>
+    <a class="toc-row" href="#p-recap"><div class="t">Looking back at last week</div><div class="n"></div></a>
+    <a class="toc-row" href="#p-ch1"><div class="t"><small>Chapter 1</small>Looking Back to Move Forward</div><div class="n"></div></a>
+    <a class="toc-row" href="#p-ch2"><div class="t"><small>Chapter 2</small>Knowing Your Own Signs</div><div class="n"></div></a>
+    <a class="toc-row" href="#p-ch3"><div class="t"><small>Chapter 3</small>A Plan for the Amber and Red Days</div><div class="n"></div></a>
+    <a class="toc-row" href="#p-close"><div class="t">Bringing it all together</div><div class="n"></div></a>
+  </div>
+</section></div>
+
+<!-- MODULE OPENING -->
+<div class="sheet-wrap"><section class="page" id="p-learn" data-head="What You Will Learn" data-first-numbered>
+  <div class="area">
+    <h1 class="h1">Keeping Sleep on Track</h1>
+    <div class="panel deep learn-panel s72">
+      <h2 class="h2">What You Will Learn</h2>
+      <ul class="dots">
+        <li>What you have picked up over the six modules, and what is worth keeping.</li>
+        <li>How to notice early when things start to slip.</li>
+        <li>What to do, and who to turn to, when they do.</li>
+      </ul>
+      <img class="peek" src="assets/pillow-awake-on-dark.svg" alt="" aria-hidden="true" style="right: 24pt; top: -64pt;">
+    </div>
+  </div>
+</section></div>
+
+<!-- LOOKING BACK AT LAST WEEK -->
+<div class="sheet-wrap"><section class="page" id="p-recap" data-head="Looking back at last week">
+  <div class="area">
+    <h2 class="h1">Looking back at last week</h2>
+    <h3 class="h2 s24">Previous Module Recap: Understanding and Managing Fatigue</h3>
+    <p>Last week we learnt that fatigue is a common experience and can affect different facets of your daily life. We also discussed the fact that <mark>fatigue is not the same as sleepiness</mark>: while sleepiness signals a need for sleep, fatigue is about feeling drained and needing rest or recovery.</p>
+    <p>Hopefully by learning to recognise your personal signs of fatigue, you were able to take steps to pause and recharge. The last module also discussed strategies to help manage your energy before it becomes too low. This included <mark>pacing yourself, prioritising what matters, and taking regular breaks.</mark> Just as importantly, <mark>reaching out for support and making time for small, positive moments</mark> each day can help protect your energy and support your overall wellbeing.</p>
+    <div class="reflect s36">
+      <img class="who" src="assets/pillow-awake.svg" alt="" aria-hidden="true">
+      <div class="bubble tail"><svg class="ico" aria-hidden="true"><use href="#i-question"/></svg>
+        <p>What strategies worked well for you last week?</p></div>
+      <div class="lines" data-field="recap-1-worked-well" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    </div>
+  </div>
+</section></div>
+<div class="sheet-wrap"><section class="page" data-head="Looking back at last week">
+  <div class="area">
+    <div class="reflect">
+      <div class="bubble wide"><svg class="ico" aria-hidden="true"><use href="#i-question"/></svg>
+        <p>What challenges came up for you last week (big or small!)?</p></div>
+      <div class="lines" data-field="recap-2-challenges" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    </div>
+  </div>
+</section></div>
+
+<!-- CHAPTER 1 -->
+<div class="sheet-wrap"><section class="page divider" id="p-ch1">
+  <div class="head"><div class="chapno">Chapter 1</div><h2 class="h1">Looking Back to Move Forward</h2></div>
+  <div class="scene"><svg class="wave" viewBox="0 -1 595.28 20" preserveAspectRatio="none" aria-hidden="true"><path/></svg>
+    <img class="art" src="assets/ch1-opener.jpg" alt="The older woman and her care partner sit close together on a sofa, smiling as they look back through a photo album."></div>
+</section></div>
+<div class="sheet-wrap"><section class="page" data-head="Chapter 1: Looking Back to Move Forward">
+  <div class="area">
+    <h3 class="h2">Looking Back</h3>
+    <p>Congratulations for making it to your last module! Well done on your commitment to improving your own sleep and supporting the sleep of the person you care for. This is a great opportunity to reflect on everything you’ve learned and the progress you’ve made along the way.</p>
+    <p>In this final module, you’ll bring everything together and look ahead to maintaining your progress. But before we do, let’s look back at the learnings so far:</p>
+    <ul class="mods s24">
+      <li class="mod"><img src="assets/mod-1.jpg" alt="Three toy building blocks stacked into a small tower.">
+        <div><h4 class="mod-t">Module 1: The Building Blocks of Good Sleep</h4>
+        <ul class="dots">
+          <li><mark>Sleep is an active process that occurs in roughly <span class="nobr">90-minute</span> cycles</mark> and involves different stages (NREM and REM), each supporting functions such as memory, learning, physical repair, and overall health. Brief awakenings during the night are normal.</li>
+          <li><mark>Sleep patterns can change with age and dementia.</mark> People living with dementia and care partners may experience more disrupted sleep due to brain changes, caregiving demands, health issues, stress, or environmental factors.</li>
+          <li>Sleep problems can take different forms. <mark>Sleep deprivation</mark> occurs when external factors interrupt sleep, while <mark>insomnia</mark> occurs when there is an opportunity to sleep but difficulty falling or staying asleep.</li>
+          <li><mark>Good sleep relies on three key ingredients</mark>: Strong sleep drive, a well-aligned body clock, and a calm mind and body before bed.</li>
+          <li><mark>Building sleep drive helps sleep come more easily</mark>. Strategies include keeping a consistent wake time, limiting naps, and avoiding going to bed too early.</li>
+        </ul></div></li>
+    </ul>
+  </div>
+</section></div>
+<div class="sheet-wrap"><section class="page" data-head="Chapter 1: Looking Back to Move Forward">
+  <div class="area">
+    <ul class="mods">
+      <li class="mod"><img src="assets/mod-2.jpg" alt="A neatly made bed with a plain pillow.">
+        <div><h4 class="mod-t">Module 2: Retraining Your Brain Where to Sleep</h4>
+        <ul class="dots">
+          <li><mark>Our brains learn sleep associations.</mark> Spending long periods awake in bed can teach the brain to link the bed with wakefulness, worry, or frustration, rather than sleep.</li>
+          <li>Stimulus control strategies help retrain the brain. <mark>Using the bed only for sleep, going to bed only when sleepy, getting out of bed if you cannot sleep, and avoiding looking at the clock</mark> can strengthen the bed-sleep connection.</li>
+          <li><mark>Night awakenings are normal.</mark> If sleep doesn’t come easily, <mark>focus on resting and use calm, supportive strategies</mark>, especially when supporting someone living with dementia who wakes at night.</li>
+        </ul></div></li>
+      <li class="mod"><img src="assets/mod-3.jpg" alt="A golden morning sun rising over a round clock.">
+        <div><h4 class="mod-t">Module 3: Resetting Your Body Clock</h4>
+        <ul class="dots">
+          <li><mark>Your body clock (circadian rhythm) helps regulate sleep</mark>, sending signals that help you stay awake during the day and sleep at night. These signals can change in people living with dementia.</li>
+          <li><mark>Light is the strongest signal for the body clock.</mark> Getting bright light in the morning and natural light during the day helps keep the clock in sync, while bright light and electronic devices in the evening can delay sleep by suppressing melatonin. Consistency is key!</li>
+          <li><mark>Around 30 minutes of physical activity supports the body clock and sleep.</mark> Daily movement (such as walking, gardening, or cycling) can improve sleep quality, mood, and overall health.</li>
+          <li><mark>Timing matters.</mark> Avoid bright light and intense exercise close to bedtime, as these can stimulate the body and make it harder to fall asleep.</li>
+        </ul></div></li>
+    </ul>
+  </div>
+</section></div>
+<div class="sheet-wrap"><section class="page" data-head="Chapter 1: Looking Back to Move Forward">
+  <div class="area">
+    <ul class="mods">
+      <li class="mod"><img src="assets/mod-4.jpg" alt="A lit candle beside a steaming mug of tea.">
+        <div><h4 class="mod-t">Module 4: Setting the Stage for Sleep</h4>
+        <ul class="dots">
+          <li><mark>Sleep and stress affect each other.</mark> High stress can make it difficult to fall asleep, while poor sleep can lower energy, increase emotional reactivity, and make it harder to cope with daily challenges.</li>
+          <li><mark>Caregiving can add to stress.</mark> Worry, night-time care, and the emotional demands of supporting someone with dementia can impact both stress levels and sleep.</li>
+          <li><mark>Relaxation and self-care can help.</mark> Strategies such as deep breathing, journaling, self-compassionate thinking, and progressive muscle relaxation may calm the mind and body and support better sleep.</li>
+          <li><mark>Healthy sleep habits and support matter.</mark> Creating a calming bedtime routine, improving the sleep environment, and reaching out for support can help reduce stress and improve sleep.</li>
+        </ul></div></li>
+      <li class="mod"><img src="assets/mod-5.jpg" alt="A battery recharging, a small lightning bolt beside it.">
+        <div><h4 class="mod-t">Module 5: Understanding and Managing Fatigue</h4>
+        <ul class="dots">
+          <li><mark>Fatigue is a state of mental, physical, or emotional exhaustion</mark> and can fluctuate across the day, week, or over longer periods.</li>
+          <li><mark>Fatigue is different from sleepiness.</mark> Sleepiness means your body needs sleep, whereas fatigue is feeling drained and needing rest or recovery.</li>
+          <li><mark>Recognising your personal signs of fatigue</mark> can help you pause and recharge before your energy becomes too depleted.</li>
+          <li><mark>Managing fatigue involves using your energy wisely</mark>, such as pacing activities, planning and prioritising tasks, taking regular breaks, and keeping realistic expectations.</li>
+          <li><mark>Support and small positive moments matter.</mark> Reaching out for help and making time for small daily activities that bring joy can help protect your energy and wellbeing.</li>
+        </ul></div></li>
+    </ul>
+  </div>
+</section></div>
+<div class="sheet-wrap"><section class="page" data-head="Chapter 1: Looking Back to Move Forward">
+  <div class="area">
+    <div class="reflect">
+      <img class="who" src="assets/pillow-awake.svg" alt="" aria-hidden="true">
+      <div class="bubble tail"><svg class="ico" aria-hidden="true"><use href="#i-question"/></svg>
+        <p>What have you taken away from the program?</p></div>
+      <div class="lines" data-field="ch1-taken-away" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    </div>
+    <div class="reflect s36">
+      <div class="bubble wide"><svg class="ico" aria-hidden="true"><use href="#i-question"/></svg>
+        <p>What have you found helpful/not that helpful?</p></div>
+      <div class="lines" data-field="ch1-helpful" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    </div>
+  </div>
+</section></div>
+<div class="sheet-wrap"><section class="page" data-head="Chapter 1: Looking Back to Move Forward">
+  <div class="area">
+    <div class="reflect">
+      <div class="bubble wide"><svg class="ico" aria-hidden="true"><use href="#i-question"/></svg>
+        <p>What would you have said to yourself about 2 months ago as you were about to start the program? And now?</p></div>
+      <div class="lines" data-field="ch1-said-to-yourself" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    </div>
+    <div class="reflect s36">
+      <div class="bubble wide"><svg class="ico" aria-hidden="true"><use href="#i-question"/></svg>
+        <p>Do you have any questions about any of the content of the modules?</p></div>
+      <div class="lines" data-field="ch1-content-questions" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    </div>
+  </div>
+</section></div>
+
+<!-- CHAPTER 2 -->
+<div class="sheet-wrap"><section class="page divider warm" id="p-ch2">
+  <div class="head"><div class="chapno">Chapter 2</div><h2 class="h1">Knowing Your Own Signs</h2></div>
+  <div class="scene"><svg class="wave" viewBox="0 -1 595.28 20" preserveAspectRatio="none" aria-hidden="true"><path/></svg>
+    <img class="art" src="assets/ch2-opener.jpg" alt="On a garden bench, the care partner pauses with a cup of tea and a small notebook while the older woman smiles at her kindly."></div>
+</section></div>
+<div class="sheet-wrap"><section class="page" data-head="Chapter 2: Knowing Your Own Signs">
+  <div class="area">
+    <h3 class="h2">Tuning into Personal Signs</h3>
+    <p>Highs and lows are natural and are very much expected. You might find yourself enjoying the moment when things are going well and keeping afloat when times are tough. As you very well know, life might not be smooth-sailing all the time.</p>
+    <p>In times of stress, people might find themselves slipping into unhelpful ways of coping and thinking. They might blame themselves, feel hopeless or out of control, and they might think that they’re a failure. It’s really important to not listen to these thoughts when they arise. It might also be helpful to come back to the program’s handouts and your notes, and remind yourself of your goals.</p>
+    <p>It is also important to remember that caregiving circumstances, dementia progression, health, routines, and sleep patterns are likely to change over time. The goal of this program is not to create a permanent “fix”. Instead, we hope that these strategies are not only helpful for maintaining good sleep, but can be adapted to new and evolving circumstances. Sleep itself will naturally change over time due to factors such as age, stress, and physical or mental health. Being aware of these changes can help you respond with flexibility and self-compassion, rather than self-criticism.</p>
+  </div>
+</section></div>
+<div class="sheet-wrap"><section class="page" data-head="Chapter 2: Knowing Your Own Signs">
+  <div class="area">
+    <h3 class="h2">The Traffic Light of Wellbeing</h3>
+    <p class="lead">Things rarely slip all at once. Here is a simple way to notice, and what you can do.</p>
+    <div class="side-fig tl-fig s12" style="--sw: 180pt;">
+      <div class="tl-art" style="position: relative;">
+        <img src="assets/traffic-light.jpg" alt="One traffic light, painted: red at the top, amber in the middle, green at the bottom, with room to write your own signs in each light.">
+        <!-- one typeable box inside each empty light (centres and diameters measured on the art) -->
+        <i class="light" data-field="ch2-light-red" data-q="My red signs (top light)" style="--cx: 49.88%; --cy: 21.38%;"></i>
+        <i class="light" data-field="ch2-light-amber" data-q="My amber signs (middle light)" style="--cx: 50%; --cy: 46.92%;"></i>
+        <i class="light" data-field="ch2-light-green" data-q="My green signs (bottom light)" style="--cx: 50.12%; --cy: 72.55%;"></i>
+      </div>
+      <p>It can be common for people to be unaware when things are slipping. One way to keep yourself in check is through self-monitoring using a traffic light. This can be particularly helpful when living with dementia or supporting someone with dementia, as changes can happen gradually and it is not always easy to notice how much things have shifted over time.</p>
+    </div>
+  </div>
+</section></div>
+<div class="sheet-wrap"><section class="page" data-head="Chapter 2: Knowing Your Own Signs">
+  <div class="area">
+    <h3 class="h2 zone-h zone-green"><img class="sig" src="assets/signal-green.jpg" alt="" aria-hidden="true">Green</h3>
+    <p>The green light indicates when you feel like things are going well. Things may be challenging, but you are coping well and have a good support network. You are keeping healthy and you are being gentle and compassionate to yourself. You are reaching out for support when you need to. Mostly, you might feel content and happy.</p>
+    <p>For people living with dementia, being in the green zone does not mean that everything is easy or that there are no challenges. It means you have strategies, supports, and routines that help you manage day-to-day life and maintain things that are important to you.</p>
+    <div class="reflect s24">
+      <img class="who" src="assets/pillow-awake.svg" alt="" aria-hidden="true">
+      <div class="bubble tail"><svg class="ico" aria-hidden="true"><use href="#i-question"/></svg>
+        <p>What are my personal green ‘well’ signs?</p></div>
+      <div class="lines" data-field="ch2-green-signs" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    </div>
+  </div>
+</section></div>
+<div class="sheet-wrap"><section class="page" data-head="Chapter 2: Knowing Your Own Signs">
+  <div class="area">
+    <h3 class="h2 zone-h zone-amber"><img class="sig" src="assets/signal-amber.jpg" alt="" aria-hidden="true">Amber</h3>
+    <p>The amber light is your personal warning sign that things might be starting to slip. Your mood might be dipping, you might feel unhappy, anxious or angry more often than not. You might start to disconnect from friends and family. Your self-care activities and routines might start to drop off. You might feel very fatigued too. You might not be doing the things you were doing in the green zone to cope anymore. In the amber zone, some people may notice that you’re struggling.</p>
+    <p>For people living with dementia, amber signs may also include noticing that usual tasks feel harder, feeling more frustrated about changes, withdrawing from activities that are meaningful, or needing more support than usual.</p>
+    <div class="reflect s24">
+      <div class="bubble wide"><svg class="ico" aria-hidden="true"><use href="#i-question"/></svg>
+        <p>What are my personal amber ‘warning’ signs?</p></div>
+      <div class="lines" data-field="ch2-amber-signs" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    </div>
+  </div>
+</section></div>
+<div class="sheet-wrap"><section class="page" data-head="Chapter 2: Knowing Your Own Signs">
+  <div class="area">
+    <h3 class="h2 zone-h zone-red"><img class="sig" src="assets/signal-red.jpg" alt="" aria-hidden="true">Red</h3>
+    <p>In the red light zone, life might feel extremely challenging. Your mood might be very low, you might feel out of control. You might not be using the coping strategies discussed in this program anymore. You might feel powerless, angry, upset or hopeless most of the day, nearly every day. You might feel completely drained of energy. You might not be sleeping well and have disengaged from your social circle. In the red zone, others clearly notice that you’re struggling.</p>
+    <p>For the people you are supporting, this may be a time when extra support is needed to maintain safety, comfort, and wellbeing. It may also be a sign that the demands of caring have become too much to manage alone and additional support should be considered.</p>
+    <div class="reflect s24">
+      <div class="bubble wide"><svg class="ico" aria-hidden="true"><use href="#i-question"/></svg>
+        <p>What are my personal red ‘alarm’ signs?</p></div>
+      <div class="lines" data-field="ch2-red-signs" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    </div>
+    <div class="panel deep s24"><div class="panel-row"><svg class="ico" style="color: var(--yellow-400)" aria-hidden="true"><use href="#i-traffic-cone"/></svg>
+      <p>Paying attention to your personal green, amber, and red signs can help you recognise when things are starting to slip and take action early.</p></div></div>
+  </div>
+</section></div>
+
+<!-- CHAPTER 3 -->
+<div class="sheet-wrap"><section class="page divider" id="p-ch3">
+  <div class="head"><div class="chapno">Chapter 3</div><h2 class="h1">A Plan for the Amber and Red Days</h2></div>
+  <div class="scene"><svg class="wave" viewBox="0 -1 595.28 20" preserveAspectRatio="none" aria-hidden="true"><path/></svg>
+    <img class="art" src="assets/ch3-opener.jpg" alt="In the kitchen, the care partner pins a handwritten plan to the fridge while the older woman stands beside her with a cup of tea, both smiling."></div>
+</section></div>
+<div class="sheet-wrap"><section class="page" data-head="Chapter 3: A Plan for the Amber and Red Days">
+  <div class="area">
+    <h3 class="h2">Planning Beyond the Program</h3>
+    <p>Having a bit of a contingency plan can be helpful knowing what to do when circumstances get more challenging.</p>
+    <div class="reflect s24">
+      <img class="who" src="assets/pillow-awake.svg" alt="" aria-hidden="true">
+      <div class="bubble tail"><svg class="ico" aria-hidden="true"><use href="#i-question"/></svg>
+        <p>What might you do in each of the different light zones?</p></div>
+      <div class="lines" data-field="ch3-light-zones" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    </div>
+    <p class="s24">When you are in the <mark>green zone</mark>, you might want to plan to keep doing what you’re doing, and make the most of the moment!</p>
+    <p>When you’re in the <mark>amber zone</mark>, you could go back to the strategies you know have worked previously. You might want to refer back to your list of strategies in the journal. You could also reach out to friends and family, or more formal support.</p>
+  </div>
+</section></div>
+<div class="sheet-wrap"><section class="page" data-head="Chapter 3: A Plan for the Amber and Red Days">
+  <div class="area">
+    <p>When in the <mark>red zone</mark>, aim to dial things back to the fundamentals. This might mean focusing on the basics: getting some rest, accepting help, reducing expectations, maintaining safety, and doing what is needed for today rather than trying to solve everything at once. Consider asking yourself: What do you need to do right now? Who do you need support from? What are <span class="nobr">1-2</span> things you can realistically stick to today/tonight to get you through? Remember to be patient with yourself and the journey, and that things do change.</p>
+    <div class="panel pale s24"><div class="panel-row"><svg class="ico" style="color: var(--purple-500)" aria-hidden="true"><use href="#i-life-buoy"/></svg>
+      <p>Returning to the strategies and supports that have helped you before can make it easier to navigate challenging times and care for your wellbeing.</p></div></div>
+  </div>
+</section></div>
+
+<!-- BRINGING IT ALL TOGETHER -->
+<div class="sheet-wrap"><section class="page" id="p-close" data-head="Bringing it all together">
+  <div class="area">
+    <h2 class="h1">Bringing it all together</h2>
+    <div class="reflect s24">
+      <img class="who" src="assets/pillow-awake.svg" alt="" aria-hidden="true">
+      <div class="bubble tail"><svg class="ico" aria-hidden="true"><use href="#i-question"/></svg><p>How will you know when you need extra support?</p></div>
+      <div class="lines" data-field="close-1-know-when" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    </div>
+    <div class="reflect s36">
+      <div class="bubble wide"><svg class="ico" aria-hidden="true"><use href="#i-question"/></svg><p>Who or where can you reach out to when you need extra support?</p></div>
+      <div class="lines" data-field="close-2-reach-out" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    </div>
+  </div>
+</section></div>
+<div class="sheet-wrap"><section class="page" data-head="Bringing it all together">
+  <div class="area">
+    <div class="reflect">
+      <div class="bubble wide"><svg class="ico" aria-hidden="true"><use href="#i-question"/></svg><p>What’s a message to yourself moving forward?</p></div>
+      <div class="lines" data-field="close-3-message" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    </div>
+    <div class="reflect s36">
+      <div class="bubble wide"><svg class="ico" aria-hidden="true"><use href="#i-question"/></svg><p>Do you have any last questions for your coach?</p></div>
+      <div class="lines" data-field="close-4-questions-coach" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    </div>
+  </div>
+</section></div>
+
+<!-- BACK PAGE -->
+<div class="sheet-wrap"><section class="page back">  <!-- no running head, foot or number -->
+  <img class="logo-c" src="assets/care2sleep-logo.svg" alt="Care2Sleep">
+  <div class="bottom">
+    <div class="left">
+      <div>
+        <p class="partners-label contact-label">Contact us:</p>
+        <p class="contact">research.team@care2sleep.example.au</p>  <!-- PLACEHOLDER email: the user will supply the real one -->
+      </div>
+      <div>
+      <p class="partners-label">Project Partners:</p>
+      <div class="partners">
+        <img src="../../Resource shell/monash-university-black.svg" alt="Monash University" style="width: 84pt;">
+        <img src="../../Resource shell/dementia-australia-logo.svg" alt="Dementia Australia" style="width: 98pt;">
+      </div>
+      </div>
+    </div>
+    <div class="qr">
+      <img class="qr-code" src="../../Resource shell/qr-project-website.svg" alt="QR code linking to the project website">  <!-- PLACEHOLDER: encodes https://example.com/care2sleep -->
+      <p>Scan to visit the project website</p>
+    </div>
+  </div>
+</section></div>
+
+<script>
+  const PAGE_W = 595.28;
+  const pages = [...document.querySelectorAll('.page')];
+  // page 1 is "What You Will Learn": cover and contents are front matter, unnumbered
+  const first = pages.indexOf(document.querySelector('[data-first-numbered]'));
+  const pageNo = pg => pages.indexOf(pg) - first + 1;
+  pages.forEach((pg, i) => {
+    // running head + page-number tab on text pages
+    if (pg.dataset.head) {
+      const r = document.createElement('div'); r.className = 'running';
+      r.innerHTML = `<span></span><span class="pno">${pageNo(pg)}</span>`;
+      r.firstChild.textContent = pg.dataset.head;
+      pg.prepend(r);
+    }
+    // running foot on every text page, plus the contents
+    if (pg.dataset.head || pg.hasAttribute('data-foot')) {
+      const f = document.createElement('div'); f.className = 'foot';
+      f.innerHTML = '<span>Care2Sleep</span><span>Module 6</span>';
+      pg.append(f);
+    }
+    // grid overlay (G)
+    const g = document.createElement('div'); g.className = 'grid-overlay';
+    g.innerHTML = '<div class="cols">' + '<i></i>'.repeat(12) + '</div><div class="base"></div>';
+    pg.append(g);
+  });
+  // contents numbers come from the real page order
+  document.querySelectorAll('.toc-row').forEach(a => {
+    const t = document.querySelector(a.getAttribute('href'));
+    a.querySelector('.n').textContent = pageNo(t);
+  });
+  // chapter opener wave: 3.5 even crests, 18pt crest to trough (the cover has none)
+  const wave = (P, A) => { let d = 'M0,-1';
+    for (let x = 0; x <= PAGE_W + 2; x += 2) d += ` L${x.toFixed(1)},${(A / 2 * (1 - Math.cos(2 * Math.PI * x / P))).toFixed(2)}`;
+    return d + ` L${(PAGE_W + 4).toFixed(1)},-1 Z`; };
+  document.querySelectorAll('.divider:not(.cover) .wave path').forEach(p => p.setAttribute('d', wave(170, 18)));
+  // dotted flow: one dot exactly on each end
+  document.querySelectorAll('.flow-line path.dots').forEach(pth => {
+    const len = pth.getTotalLength(), n = Math.max(1, Math.round(len / 7));
+    pth.style.strokeDasharray = `0 ${len / n}`;
+  });
+  document.addEventListener('keydown', e => { if (e.key === 'g' || e.key === 'G') document.body.classList.toggle('show-grid'); });
+  // self-talk: curved dotted arrows from the woman (her head, measured in the picture) to each card
+  const drawChipArrows = () => document.querySelectorAll('.chips-fig').forEach(fig => {
+    fig.querySelector(':scope > svg.arrows')?.remove();
+    const f = fig.getBoundingClientRect(), k = fig.offsetWidth / f.width, img = fig.querySelector('img').getBoundingClientRect();
+    const ox = (img.left - f.left + img.width * 0.80) * k, oy = (img.top - f.top + img.height * 0.40) * k;
+    const NS = 'http://www.w3.org/2000/svg', svg = document.createElementNS(NS, 'svg');
+    svg.setAttribute('class', 'arrows'); svg.setAttribute('aria-hidden', 'true'); svg.setAttribute('viewBox', `0 0 ${fig.offsetWidth} ${fig.offsetHeight}`);
+    svg.innerHTML = '<defs><marker id="chip-arrow" viewBox="0 0 10 10" refX="0" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0.5 L10 5 L0 9.5 Z"/></marker></defs>';
+    fig.querySelectorAll('li').forEach(li => { const r = li.getBoundingClientRect();
+      const ex = (r.left - f.left) * k - 12, ey = (r.top - f.top + r.height / 2) * k;
+      const p = document.createElementNS(NS, 'path'); p.setAttribute('class', 'dots');
+      p.setAttribute('d', `M${ox},${oy} C${ox + (ex - ox) * 0.55},${oy} ${ex - (ex - ox) * 0.45},${ey} ${ex},${ey}`);
+      p.setAttribute('marker-end', 'url(#chip-arrow)'); svg.append(p);
+      const len = p.getTotalLength(), n = Math.max(1, Math.round(len / 7)); p.style.strokeDasharray = `0 ${len / n}`; });
+    fig.prepend(svg);
+  });
+  // 3P's: curved dotted arrows from the battery to each word
+  const drawPArrows = () => document.querySelectorAll('.threep').forEach(fig => {
+    fig.querySelector(':scope > svg.arrows')?.remove();
+    const f = fig.getBoundingClientRect(), k = fig.offsetWidth / f.width, img = fig.querySelector('img').getBoundingClientRect();
+    const ox = (img.right - f.left) * k + 12, oy = (img.top - f.top + img.height / 2) * k;
+    const NS = 'http://www.w3.org/2000/svg', svg = document.createElementNS(NS, 'svg');
+    svg.setAttribute('class', 'arrows'); svg.setAttribute('aria-hidden', 'true'); svg.setAttribute('viewBox', `0 0 ${fig.offsetWidth} ${fig.offsetHeight}`);
+    svg.innerHTML = '<defs><marker id="p-arrow" viewBox="0 0 10 10" refX="0" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0.5 L10 5 L0 9.5 Z"/></marker></defs>';
+    fig.querySelectorAll('li').forEach(li => { const r = li.getBoundingClientRect();
+      const ex = (r.left - f.left) * k - 18, ey = (r.top - f.top + r.height / 2) * k;
+      const p = document.createElementNS(NS, 'path'); p.setAttribute('class', 'dots');
+      p.setAttribute('d', `M${ox},${oy} C${ox + (ex - ox) * 0.5},${oy} ${ex - (ex - ox) * 0.5},${ey} ${ex},${ey}`);
+      p.setAttribute('marker-end', 'url(#p-arrow)'); svg.append(p);
+      const len = p.getTotalLength(), n = Math.max(1, Math.round(len / 7)); p.style.strokeDasharray = `0 ${len / n}`; });
+    fig.prepend(svg);
+  });
+  document.querySelectorAll('.wheel svg.arrows path.dots').forEach(p => { const len = p.getTotalLength(), n = Math.max(1, Math.round(len / 24.5)); p.style.strokeDasharray = `0 ${len / n}`; p.setAttribute('marker-end', 'url(#wheel-arrow)'); });
+  // opener title sits 64pt above the painting's wave; overflow check on text pages
+  const settle = () => {
+    drawChipArrows(); drawPArrows();
+    document.querySelectorAll('.divider:not(.cover)').forEach(pg => {
+      const art = pg.querySelector('.art'), head = pg.querySelector('.head');
+      const pt = pg.getBoundingClientRect().width / PAGE_W;
+      head.style.bottom = (art.getBoundingClientRect().height / pt + 64) + 'pt';
+    });
+    document.querySelectorAll('.page .area').forEach(a => {
+      const last = a.lastElementChild; if (!last) return;
+      const over = last.getBoundingClientRect().bottom - a.getBoundingClientRect().bottom;
+      const pg = a.closest('.page'); pg.dataset.over = Math.round(over);
+      pg.classList.toggle('overflow', over > 1);
+    });
+  };
+  // field rects for pdf-fields.json, in pt from the page's top left (run fieldRects() in the console)
+  window.fieldRects = () => [...document.querySelectorAll('[data-field]')].map(el => {
+    const pg = el.closest('.page'), pr = pg.getBoundingClientRect(), k = PAGE_W / pr.width, r = el.getBoundingClientRect();
+    const q = el.dataset.q || el.closest('.reflect')?.querySelector('.bubble p')?.textContent || el.closest('.side-fig')?.querySelector('.q')?.textContent || "Today's energy level, from 1 to 10";
+    return { name: el.dataset.field, page: pages.indexOf(pg), x: +((r.left - pr.left) * k).toFixed(2), top: +((r.top - pr.top) * k).toFixed(2),
+      w: +(r.width * k).toFixed(2), h: +(r.height * k).toFixed(2), q }; });
+  Promise.all([document.fonts.ready, ...[...document.images].map(im => im.complete ? 0 : new Promise(r => { im.onload = im.onerror = r; }))]).then(settle);
+</script>
+</body>
+</html>

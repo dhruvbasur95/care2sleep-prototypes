@@ -137,6 +137,12 @@ with their words and the date.
 | **Scene thumbnails as list markers.** A short list of quotes or signs gets painted spot icons (one object each, same square), not small scene pictures | *"change to picture based icons (not outline style)"* · 2026-12-08 |
 | **Faint painted connector lines and stray dots** in a diagram. Paint them out and draw clean dotted curved arrows (`purple-400`, solid head) over the art, with a short live label under each outer picture | *"fix the arrows / lines coming out, and add some small text below the images"* · 2026-12-08 |
 | **A small figure with empty page below it.** When a page has room, grow the figure into it (Module 5's energy scale) | *"utilise the space below for the image"* · 2026-12-08 |
+| **A prop with no reason to be there.** Every object in a scene is used by someone or tells the story; a bench standing empty beside the path read as random. On a cover the pillow is carried or used, never parked on furniture | *"why is there random chair in middile of no where"* · 2026-12-08 |
+| **Objects in front of the people.** Nothing stands between the reader and the characters (Module 6's three flower pots in front of the bench); story objects sit beside or behind them | *"flowres why are they ion front"* · 2026-12-08 |
+| **A spot icon lost in its own white margin.** Crop every painted icon to its drawing before placing it, then size it (Module 6 module icons: 84 pt) | *"image very small"*, *"icon small"* · 2026-12-08 |
+| **Text floating at the top beside a tall picture.** A paragraph beside a tall figure is centred vertically on it | *"center align text"* · 2026-12-08 |
+| **An outline where colour carries the idea.** A traffic light is painted in its colours, even when a source note asks for an empty outline to colour in; the reader writes inside the coloured lights | *"add colours to the signal"* · 2026-12-08 |
+| **A small marker drawn differently from the big picture it stands for.** A heading marker is cut from the page's own painting (Module 6's zone signals from the big traffic light), never redrawn as flat vector | *"image does not match the big signal"* · 2026-12-08 |
 
 ## 3. Brand
 
@@ -315,6 +321,9 @@ Each is designed once and reused identically in every module:
 | **Person cards** | Module 5: one `purple-50` card per person (living with dementia / care partner), round portrait on top, then the source sentence set as a lead plus a dot list, words unchanged |
 | **Rating scale** | Module 5 energy 1–10: rising stepped bars in the purple ramp (1 is white so it shows on the lilac panel), numbers at the bar foot, a typeable "Today" box beside it |
 | **Picture with arrows to words** | Module 5's 3P's: the picture and the words centred in a `yellow-50` panel, curved dotted `purple-400` arrows (solid head) from the picture to each word, drawn by script from real positions |
+| **Module look-back** | Module 6's recap of Modules 1–5: one row per module, an 84 pt painted spot icon (cropped to its drawing) beside the module title (Atkinson 16/24 purple) and its dot list, hairlines between rows only |
+| **Traffic light with fields** | Module 6: the painted light beside its paragraph (180 pt wide, text centred on it), a typeable box (30% of the art's width, square) centred in each light at measured % positions |
+| **Zone heading signal** | Module 6 Green / Amber / Red: a 60 pt copy of the big traffic light beside the heading, that zone's light in colour and the other two greyed (the word says it too) |
 | **Closing** | "Bringing it all together" recap and its reflection prompts |
 
 ## 8. Icons
