@@ -43,6 +43,8 @@ import { MODULE_5 } from './module5Content'
 import { MODULE_7 } from './module7Content'
 import { MODULE_8 } from './module8Content'
 import { MODULE_9 } from './module9Content'
+import { MODULE_10 } from './module10Content'
+import { MODULE_11 } from './module11Content'
 
 /** One attributed quote — the `Quotes_` atom (`2584:1049`). */
 export interface Quote {
@@ -122,7 +124,20 @@ export type InteractivePattern = 'revision' | 'you-might-also-hear' | 'your-turn
  * the union small and meaning-bearing; do not add a glyph without a slide that
  * needs it.
  */
-export type TransitionIcon = 'blocks' | 'search' | 'scale' | 'sun-moon' | 'bed' | 'moon' | 'sun' | 'footprints' | 'wind'
+export type TransitionIcon =
+  | 'blocks'
+  | 'search'
+  | 'scale'
+  | 'sun-moon'
+  | 'bed'
+  | 'moon'
+  | 'sun'
+  | 'footprints'
+  | 'wind'
+  // Module 10: into managing energy (Ch1 -> Ch2).
+  | 'battery-charging'
+  // Module 11: into planning for each zone (Ch2 -> Ch3).
+  | 'clipboard-list'
 
 /** Know What revision — glossary term/definition pairs, click to reveal. */
 /**
@@ -559,6 +574,13 @@ export type TopicIcon =
   | 'wind'
   | 'palette'
   | 'life-buoy'
+  // Module 10's key topics.
+  | 'battery-low'
+  | 'battery-charging'
+  | 'coffee'
+  // Module 11's key topics (the green and amber zones).
+  | 'circle-check'
+  | 'triangle-alert'
 
 export interface KeyTopic {
   text: string
@@ -2141,6 +2163,10 @@ export const MODULE_CONTENT: Record<string, ModuleContent> = {
   'resetting-body-clock': MODULE_8,
   // Module 9 (2026-12-03), hosted on card 5, the first card after Module 8.
   'setting-stage-sleep': MODULE_9,
+  // Module 10 (2026-12-08), hosted on the card after Module 9.
+  'managing-fatigue': MODULE_10,
+  // Module 11 (2026-12-08), hosted on the card after Module 10.
+  'keeping-sleep-on-track': MODULE_11,
 }
 
 /**

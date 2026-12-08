@@ -1,12 +1,15 @@
 import {
   Activity,
   AlarmClockOff,
+  BatteryCharging,
+  BatteryLow,
   Bed,
   Blocks,
   BookOpen,
   Brain,
   CalendarClock,
   Clock,
+  Coffee,
   Heart,
   HeartHandshake,
   ImageIcon,
@@ -17,6 +20,7 @@ import {
   Moon,
   Tv,
   ChevronRight,
+  CircleCheck,
   ClipboardList,
   CookingPot,
   Dumbbell,
@@ -37,6 +41,7 @@ import {
   Sun,
   SunMoon,
   Sunrise,
+  TriangleAlert,
   type LucideIcon,
 } from 'lucide-react'
 import { Card } from '@/components/ui/card'
@@ -166,6 +171,13 @@ const TOPIC_ICONS: Record<TopicIcon, LucideIcon> = {
   wind: Wind,
   palette: Palette,
   'life-buoy': LifeBuoy,
+  // Module 10's key topics.
+  'battery-low': BatteryLow,
+  'battery-charging': BatteryCharging,
+  coffee: Coffee,
+  // Module 11's key topics.
+  'circle-check': CircleCheck,
+  'triangle-alert': TriangleAlert,
 }
 
 /** The `<Image block>` placeholder's wash — the same lookup `VideoPlaceholder`
@@ -186,6 +198,10 @@ const TRANSITION_ICONS: Record<TransitionIcon, LucideIcon> = {
   footprints: Footprints,
   // Module 9: into relaxation (Ch1 -> Ch2).
   wind: Wind,
+  // Module 10: into managing energy (Ch1 -> Ch2).
+  'battery-charging': BatteryCharging,
+  // Module 11: into planning for each zone (Ch2 -> Ch3).
+  'clipboard-list': ClipboardList,
 }
 
 /**
@@ -772,7 +788,12 @@ export function BlockView({
                       className="size-8 shrink-0 text-yellow-200"
                       strokeWidth={1.75}
                     />
-                    <p className="text-body text-white">{topic.text}</p>
+                    {/* Through `InlineText`: Module 11's slide 18 topics open
+                        with bold **Green:** / **Amber:** / **Red:**. Plain
+                        topics render as before. */}
+                    <p className="text-body text-white">
+                      <InlineText text={topic.text} />
+                    </p>
                   </li>
                 )
               })}
