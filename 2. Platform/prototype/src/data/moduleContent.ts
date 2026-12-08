@@ -528,8 +528,11 @@ export type Block =
        *  `summary-band`. Build-side, not transcribed (module.md has no field). */
       bannerArt?: string
       moduleSummary: string
-      comingUpNext: string
-      nextModuleCopy: string
+      /** Optional: the last module in the curriculum has no next module, so
+       *  the Module complete screen shows no "Coming up next" card for it
+       *  (Module 11, direct instruction 2026-12-09). */
+      comingUpNext?: string
+      nextModuleCopy?: string
     }
 
 /**

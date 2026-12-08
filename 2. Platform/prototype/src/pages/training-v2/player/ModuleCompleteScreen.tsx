@@ -115,7 +115,8 @@ export function ModuleCompleteScreen({
         {/* `py-0` — sides only. The card is a filled `primary` surface with its
             own 40px inset, so the box's vertical padding would only add air the
             column's own gap already provides. */}
-        {outro && (
+        {/* No card when the module has no next one (Module 11, the last). */}
+        {outro?.comingUpNext && (
           <BlockBox className="py-0">
             <ComingUpNextCard block={outro} />
           </BlockBox>

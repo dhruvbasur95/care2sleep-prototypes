@@ -232,8 +232,8 @@ export const PATHWAY_MODULES_V2: TrainingModuleV2[] = [
     // Module 11 (`05. Modules/Module 11/`), from 2026-12-08 (direct
     // instruction: "add them after module 9"). It takes card 7, the next
     // placeholder after Module 10, second in the Sleep tier. Title from its Module name row;
-    // description is its Core message, verbatim. The cover is the curriculum's
-    // own `keeping-sleep-on-track` card's, reused rather than generated. The id
+    // description is its Core message, verbatim. The cover file is the
+    // curriculum's own `keeping-sleep-on-track` card's, redrawn 2026-12-09. The id
     // stays (code, keyed by position and the research seed); it is also
     // Module 7's CONTENT id, which `curriculumCardFor()` handles.
     id: 'retraining-brain-sleep',
@@ -244,7 +244,12 @@ export const PATHWAY_MODULES_V2: TrainingModuleV2[] = [
     progress: 0,
     cover: {
       colors: ['#1e2f2b', '#3f6d5e', '#a8d8c9'],
+      // Redrawn 2026-12-09 with Module 11's cast, the older man and his
+      // carer, looking through a photo album on the sofa (the file is shared
+      // with the Sleep-group `keeping-sleep-on-track` card).
       image: `${import.meta.env.BASE_URL}illustrations/modules/keeping-sleep-on-track-cover.webp`,
+      // The man's hair top sits at row 50 of 893; keep the hero near the top.
+      heroPosition: 'center 5%',
     },
     estimatedMinutes: 35,
   },

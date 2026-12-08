@@ -1472,7 +1472,7 @@ export function BlockView({
  * control that opens it can never point at different modules.
  */
 export function nextModuleFromOutro(block: Extract<Block, { tag: 'chapter-outro' }>) {
-  const number = Number(block.comingUpNext.match(/\d+/)?.[0])
+  const number = Number(block.comingUpNext?.match(/\d+/)?.[0])
   return Number.isFinite(number) ? PATHWAY_MODULES_V2[number - 1] : undefined
 }
 
@@ -1498,7 +1498,7 @@ const COMING_UP_NEXT_ART: Record<number, string> = {
 
 export function ComingUpNextCard({ block }: { block: Extract<Block, { tag: 'chapter-outro' }> }) {
   const nextModuleName = nextModuleFromOutro(block)?.title
-  const nextNumber = Number(block.comingUpNext.match(/\d+/)?.[0])
+  const nextNumber = Number(block.comingUpNext?.match(/\d+/)?.[0])
   const nextArt = COMING_UP_NEXT_ART[nextNumber] ?? 'coming-up-next'
 
   return (

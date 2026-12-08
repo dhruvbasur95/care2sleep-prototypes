@@ -17,10 +17,14 @@
  * but no `<Slide start block>`. Slide 20 is built as its own slide, as Module
  * 5's slide 14 was — see `CONTENT_FLAGS`.
  *
- * Text-only build: the knowledge video is a placeholder (the scenario video was
- * embedded 2026-12-09 from an id the user supplied) and every
- * image is a placeholder (no chapter covers, image blocks, accordion art or
- * summary banner yet). There is no `brief`/`script` — a `<Video block>` is only
+ * The knowledge video is a placeholder (the scenario video was embedded
+ * 2026-12-09 from an id the user supplied). Art (cast: the grey-bearded older
+ * man living with dementia and the curly-haired woman as his carer, user
+ * 2026-12-09: "Male + female carer"; the coach is Module 10's) was drawn
+ * 2026-12-09: module cover, three chapter covers, image blocks on slides 4, 5
+ * and 19, both accordions, the flip cards and the summary banner. Slide 4's
+ * Module 6 accordion picture reuses Module 6's own three ingredient images,
+ * as its Visual style asks. There is no `brief`/`script` — a `<Video block>` is only
  * its id, and an `<Image block>`'s description is a brief for the artist, as
  * is the accordion's Visual style column.
  *
@@ -88,14 +92,12 @@ const M11_OUTRO_SLIDE: Slide = {
   blocks: [
     {
       tag: 'chapter-outro',
+      bannerArt: 'm11-s24-summary-banner',
       moduleSummary:
         'This module explored how dyads can use the Traffic Light of Wellbeing to recognise changes in wellbeing, reflect on their progress, and plan for future challenges.',
-      // As authored. The app's curriculum has no Module 12, so the outro's
-      // derived name resolves to nothing and the card shows "Module 12" alone
-      // (see CONTENT_FLAGS).
-      comingUpNext: 'Module 12',
-      nextModuleCopy:
-        'As we come to the final module, Sleep Assessment builds on the sleep concepts introduced throughout the program. It explores the key areas to consider when assessing sleep for a person living with dementia and their care partner, and introduces questions that can be adapted to reflect their individual circumstances, needs and care situation.',
+      // No "Coming up next": Module 11 is the last module (direct
+      // instruction, 2026-12-09: "module 11 will not have any next module").
+      // The source's "Coming up next: Module 12" row is deliberately left out.
     },
   ],
 }
@@ -118,6 +120,7 @@ const M11_CHAPTER_1: ChapterContent = {
         {
           tag: 'chapter-intro',
           chapterNumber: 'Chapter 1',
+          heroArt: 'm11-ch1-cover',
           chapterTitle: 'Learning, Growing, and Adapting',
           whatYouWillLearn:
             'In this chapter, you’ll reflect on the key learnings from the program and recognise that sleep, wellbeing, and caregiving are constantly evolving, requiring ongoing reflection, flexibility and self-compassion.',
@@ -190,7 +193,7 @@ const M11_CHAPTER_1: ChapterContent = {
           title: 'Looking Back',
           subtitle: 'What We\'ve Learned Along the Way',
         },
-        { tag: 'image' },
+        { tag: 'image', image: 'm11-ch1-s04-journey-pathway' },
         {
           tag: 'text-3',
           subtitle: 'Coming to the End of the Program',
@@ -203,6 +206,7 @@ const M11_CHAPTER_1: ChapterContent = {
           items: [
             {
               subtitle: 'Module 5: Understanding Sleep',
+              image: 'm11-ch1-s04-m05-sleep-cycle',
               body:
                 '**Sleep is an active process that occurs in roughly 90-minute cycles** and involves different stages (NREM and REM), each supporting functions such as memory, learning, physical repair, and overall health. Brief awakenings during the night are normal.\n\n' +
                 '**Sleep is influenced by multiple interacting factors.** Dementia-related changes, health, stress, behaviours, routines and the caring environment can all affect sleep for both the person living with dementia and their care partner.\n\n' +
@@ -211,6 +215,7 @@ const M11_CHAPTER_1: ChapterContent = {
             },
             {
               subtitle: 'Module 6: The Building Blocks of Good Sleep',
+              image: 'm11-ch1-s04-m06-three-ingredients',
               body:
                 '**Good sleep relies on three key ingredients**: Strong sleep drive, a well-aligned body clock, and a calm mind and body before bed. Difficulties with sleep may relate to one or more of these ingredients.\n\n' +
                 '**Sleep drive builds the longer we are awake and decreases while we sleep.** Daytime naps, sleeping in and going to bed too early can reduce the sleep pressure that has built by bedtime.\n\n' +
@@ -219,6 +224,7 @@ const M11_CHAPTER_1: ChapterContent = {
             },
             {
               subtitle: 'Module 7: Retraining Your Brain Where to Sleep',
+              image: 'm11-ch1-s04-m07-cosy-bed',
               body:
                 '**Sleep associations develop through learning and repetition.** Spending long periods awake in bed can teach the brain to link the bed with wakefulness, worry, or frustration, rather than sleep. This is known as conditioned arousal.\n\n' +
                 '**Trying harder to sleep can make sleep more difficult.** Pressure, clock-watching and worrying about the consequences of a poor night\'s sleep can increase alertness and reinforce the cycle of wakefulness.\n\n' +
@@ -227,6 +233,7 @@ const M11_CHAPTER_1: ChapterContent = {
             },
             {
               subtitle: 'Module 8: Resetting Your Body Clock',
+              image: 'm11-ch1-s04-m08-body-clock',
               body:
                 '**The body clock helps regulate when we feel awake and sleepy.** This internal 24-hour rhythm influences sleep timing, alertness and other bodily functions. It works alongside sleep drive to determine when we feel ready for sleep.\n\n' +
                 '**Dementia can disrupt the body\'s natural sleep-wake rhythm.** Changes in the brain can weaken body clock signals, contributing to irregular sleep patterns, daytime sleepiness and experiences such as sundowning.\n\n' +
@@ -236,6 +243,7 @@ const M11_CHAPTER_1: ChapterContent = {
             },
             {
               subtitle: 'Module 9: Setting the Stage for Sleep',
+              image: 'm11-ch1-s04-m09-calm-mind-body',
               body:
                 '**Stress and sleep influence each other.** Stress can keep the mind and body on high alert, making it harder to fall or stay asleep. Poor sleep can then increase tiredness, irritability and difficulty coping, creating a cycle that can affect both members of the dyad.\n\n' +
                 '**Self-care supports wellbeing.** Taking time to look after physical, emotional and mental health is not selfish or a luxury. Small, meaningful activities can help both care partners and people living with dementia relax, recharge and maintain a sense of connection and enjoyment.\n\n' +
@@ -245,6 +253,7 @@ const M11_CHAPTER_1: ChapterContent = {
             },
             {
               subtitle: 'Module 10: Understanding and Managing Fatigue',
+              image: 'm11-ch1-s04-m10-battery',
               body:
                 '**Fatigue is a state of mental, physical, or emotional exhaustion.** It can fluctuate across the day, week, or over longer periods, and may persist even after a good night\'s sleep.\n\n' +
                 '**Fatigue is different from sleepiness.** Sleepiness means the body needs sleep, whereas fatigue is feeling drained and needing rest or recovery.\n\n' +
@@ -268,7 +277,7 @@ const M11_CHAPTER_1: ChapterContent = {
             '**Caregiving, dementia progression, and sleep are not linear journeys.** There will naturally be periods when things feel manageable and rewarding, as well as periods that feel challenging, uncertain, or overwhelming.\n\n' +
             'You can support your dyads by normalising these fluctuations and helping them recognise that difficult periods do not mean they have failed or are not coping.',
         },
-        { tag: 'image' },
+        { tag: 'image', image: 'm11-ch1-s05-coach-and-dyad-coffee' },
         {
           // Same sub-heading as the block above, as authored (see CONTENT_FLAGS).
           tag: 'text-3',
@@ -519,6 +528,7 @@ const M11_CHAPTER_2: ChapterContent = {
         {
           tag: 'chapter-intro',
           chapterNumber: 'Chapter 2',
+          heroArt: 'm11-ch2-cover',
           chapterTitle: 'The Traffic Light of Wellbeing',
           whatYouWillLearn:
             'In this chapter, we will introduce the Traffic Light of Wellbeing, a self-monitoring tool that helps dyads recognise when they are coping well, identify early warning signs, and know when additional support may be needed.',
@@ -615,18 +625,21 @@ const M11_CHAPTER_2: ChapterContent = {
             terms: [
               {
                 term: 'Green – Coping Well',
+                art: 'm11-ch2-s13-flip-green',
                 icon: 'sun',
                 definition:
                   'Things feel generally manageable, with routines, strategies and supports helping maintain wellbeing.',
               },
               {
                 term: 'Amber – Early Warning Signs',
+                art: 'm11-ch2-s13-flip-amber',
                 icon: 'eye',
                 definition:
                   'Stress, fatigue or changes in daily functioning suggest things may be becoming more difficult and early action may help.',
               },
               {
                 term: 'Red – Significant Difficulty',
+                art: 'm11-ch2-s13-flip-red',
                 icon: 'gauge',
                 definition:
                   'Challenges feel overwhelming, usual coping strategies may no longer be enough, and additional support may be needed.',
@@ -751,6 +764,7 @@ const M11_CHAPTER_3: ChapterContent = {
         {
           tag: 'chapter-intro',
           chapterNumber: 'Chapter 3',
+          heroArt: 'm11-ch3-cover',
           chapterTitle: 'Planning Beyond the Program',
           whatYouWillLearn:
             'In this chapter, you will learn how to help dyads develop a personalised plan for each wellbeing zone so they feel better prepared to recognise changes, respond to challenges, and access support when needed.',
@@ -837,7 +851,7 @@ const M11_CHAPTER_3: ChapterContent = {
             'Rather, the aim is to support dyads to recognise changes early, respond with compassion and reconnect with the strategies and supports that can help them navigate challenges. Having a plan in place can help build confidence and make it easier to know what to do when things feel difficult.\n\n' +
             'Invite your dyads to consider their signs and strategies for each zone.',
         },
-        { tag: 'image' },
+        { tag: 'image', image: 'm11-ch3-s19-traffic-light-zones' },
         {
           // The Visual style column is a brief for the artist, so it is not
           // carried; each row's image renders the placeholder.
@@ -845,6 +859,7 @@ const M11_CHAPTER_3: ChapterContent = {
           items: [
             {
               subtitle: 'Green – Coping Well',
+              image: 'm11-ch3-s19-green-light',
               body:
                 'When they are in the green zone, they may want to plan to keep doing what they are doing – and make the most of the moment!\n\n' +
                 'Prompts for dyads to think about:\n\n' +
@@ -854,6 +869,7 @@ const M11_CHAPTER_3: ChapterContent = {
             },
             {
               subtitle: 'Amber – Early Warning Signs',
+              image: 'm11-ch3-s19-amber-light',
               body:
                 'When they’re in the amber zone, they may wish to go back to the strategies they know have worked previously. They could also reach out to friends and family, or more formal support.\n\n' +
                 'Amber light prompts:\n\n' +
@@ -864,6 +880,7 @@ const M11_CHAPTER_3: ChapterContent = {
             },
             {
               subtitle: 'Red – Significant Difficulty',
+              image: 'm11-ch3-s19-red-light',
               body:
                 'When in the **red zone**, aim to dial things back to the fundamentals. This might mean focusing on the basics: getting some rest, accepting help, reducing expectations, maintaining safety, and doing what is needed for today rather than trying to solve everything at once.\n\n' +
                 'Prompts to ask:\n\n' +
@@ -1174,7 +1191,7 @@ export const CONTENT_FLAGS: string[] = [
   'Slide 7\'s Know how tag is written "Know how block>", with no opening "<". Built as the Know how block its table is.',
   'Slide 5 has two Text block _Style 2 blocks with the same sub-heading, "Tuning into Personal Signs", one above and one below the image.',
   'Slide 11 (Chapter 2 intro) says "We\'ll look at parts of the SIPTEA framework:" with no count, then lists four (S, T, E, A).',
-  'The outro\'s Coming up next is "Module 12", and its copy names it "Sleep Assessment" and "the final module". The app\'s curriculum has no Module 12, so the card shows "Module 12" with no name, the shared fallback pillow art, and the inert "Continue with next module" button.',
+  'The outro\'s Coming up next is "Module 12", and its copy names it "Sleep Assessment" and "the final module". The app\'s curriculum has no Module 12, so by direct instruction (2026-12-09: "module 11 will not have any next module") the row is left out and Module 11 shows no Coming up next card.',
   'Slide 18\'s key topics bold their lead-ins ("Green:", "Amber:", "Red:") in the .docx but not in the .md; the .docx wins and the markers are kept. Key topics are rendered as plain text, not through `InlineText`, so the asterisks show until `topic.text` is routed through it (BlockRenderer.tsx).',
   'Slide 22, Case scenario block_2 case 2: the options are actions ("Encourage the care partner to…"), not lines the coach would say, but block_2 renders its options as the coach\'s chat bubbles.',
   'Slide 22 spells the speakers "Care Partner" and "Person with Lived Experience" (capitalised); slides 7 and the rest of the module write "Care partner" / "Person with lived experience". The conversation strings keep the source\'s spelling.',
