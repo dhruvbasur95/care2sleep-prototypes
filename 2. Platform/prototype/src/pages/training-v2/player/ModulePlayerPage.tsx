@@ -31,12 +31,14 @@ const ROW_PADDING_PX = 24
  *  read, so the outline rail can jump to any of them without completing the
  *  ones before. Review aid only — empty this set before shipping. Module 8
  *  joined 2026-11-30 for its image review, Module 5 on 2026-12-02 for its,
- *  Module 10 (`managing-fatigue`) on 2026-12-08 for its. */
+ *  Module 10 (`managing-fatigue`) on 2026-12-08 for its, Module 11
+ *  (`keeping-sleep-on-track`) on 2026-12-09 for its. */
 const REVIEW_ALL_SLIDES_READ = new Set<string>([
   'retraining-brain-sleep',
   'resetting-body-clock',
   'understanding-sleep',
   'managing-fatigue',
+  'keeping-sleep-on-track',
 ])
 /** Frame `2065:1877`, as ratios of the rail's right edge — see the note at the
  *  call site for why they are ratios and not the frame's own percentages. */
