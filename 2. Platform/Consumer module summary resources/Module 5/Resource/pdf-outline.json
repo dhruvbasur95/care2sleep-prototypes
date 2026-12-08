@@ -1,0 +1,72 @@
+[
+ {
+  "title": "What You Will Learn",
+  "page": 2
+ },
+ {
+  "title": "Looking back at last week",
+  "page": 3,
+  "children": [
+   {
+    "title": "Previous Module Recap: Setting the Stage for Sleep",
+    "page": 3
+   }
+  ]
+ },
+ {
+  "title": "Chapter 1: When Your Energy Starts to Run Low",
+  "page": 5,
+  "children": [
+   {
+    "title": "What is Fatigue?",
+    "page": 6
+   },
+   {
+    "title": "Recognising Your Fatigue Signals",
+    "page": 9
+   }
+  ]
+ },
+ {
+  "title": "Chapter 2: Managing Your Energy",
+  "page": 12,
+  "children": [
+   {
+    "title": "Strategies to Manage and Reduce Fatigue",
+    "page": 13
+   },
+   {
+    "title": "Pace, Plan, and Prioritise",
+    "page": 13
+   },
+   {
+    "title": "Taking Breaks",
+    "page": 15
+   }
+  ]
+ },
+ {
+  "title": "Chapter 3: Letting Good Enough Be Enough",
+  "page": 17,
+  "children": [
+   {
+    "title": "Keep Realistic Expectations",
+    "page": 18
+   }
+  ]
+ },
+ {
+  "title": "Chapter 4: Making Time for a Daily Joy",
+  "page": 20,
+  "children": [
+   {
+    "title": "A Daily Joy",
+    "page": 21
+   }
+  ]
+ },
+ {
+  "title": "Bringing it all together",
+  "page": 23
+ }
+]

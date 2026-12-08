@@ -132,6 +132,11 @@ with their words and the date.
 | **Zig-zag steps whose titles drift from their icons.** A list of steps or ways is a vertical path: icon discs in one column, each title level with its disc, joined by a straight dotted line, no arrows | *"the titles dont align properly with icons. we can change to vertical layout with no arrows"* · 2026-12-08 |
 | **A long list of pictures where icons would do.** Short lists (four items or fewer of plain advice) use painted spot icons: one object, white ground, the same square size | *"change to just simple icons (not outline style but image icons)"* · 2026-12-08 |
 | **A hard-edged painted shape against the page** (cover curtains). Large shapes dissolve into the wash and paper, painted into the art, not faded in code | *"can the curtains subtle fade away / mix with background?"* · 2026-12-08 |
+| **A cover pillow that differs from the other covers.** The painted pillow is always the Modules 1–3 pillow: soft butter-yellow, deep purple ink outline, face in thin purple outline strokes only (closed curved eyes, small brows, dot nose, smile), **no pink cheeks**, no cream/white body. Generate with an earlier cover's pillow as the reference | *"pillow face not consistent"* (Module 5 cover) · 2026-12-08 |
+| **Dull, washed-out pictures.** Never run the paper-whitening step on art whose ground is already clean (a storyboard circle portrait): it lightens the painting itself. Cut a round portrait out on its own circle edge (transparent outside), original colours | *"fix images, looks dull"* · 2026-12-08 |
+| **Scene thumbnails as list markers.** A short list of quotes or signs gets painted spot icons (one object each, same square), not small scene pictures | *"change to picture based icons (not outline style)"* · 2026-12-08 |
+| **Faint painted connector lines and stray dots** in a diagram. Paint them out and draw clean dotted curved arrows (`purple-400`, solid head) over the art, with a short live label under each outer picture | *"fix the arrows / lines coming out, and add some small text below the images"* · 2026-12-08 |
+| **A small figure with empty page below it.** When a page has room, grow the figure into it (Module 5's energy scale) | *"utilise the space below for the image"* · 2026-12-08 |
 
 ## 3. Brand
 
@@ -306,6 +311,10 @@ Each is designed once and reused identically in every module:
 | **Word cards with arrows** | A picture beside a column of `purple-50` word cards, each with its own icon; curved dotted arrows (solid arrowhead) run from the person in the picture to each card. Module 4 self-talk |
 | **Spot-icon rows** | Advice rows (Module 4 sleep hygiene): a 60 pt painted spot icon, then the source-bold lead in Atkinson purple and the text |
 | **Organisation card** | Support services: numbered name (Atkinson 16/24 purple), dot list, phone numbers highlighted (source bold), website as a link; hairlines between cards only. Module 4 |
+| **Two-column comparison table** | Module 5 fatigue vs sleepiness: a real `<table>`, each column its own tint panel (`purple-50` / `yellow-50`, 8 pt radius), a round painted portrait (transparent outside) and the column title (Atkinson 18/24 purple) on top, hairlines between rows only |
+| **Person cards** | Module 5: one `purple-50` card per person (living with dementia / care partner), round portrait on top, then the source sentence set as a lead plus a dot list, words unchanged |
+| **Rating scale** | Module 5 energy 1–10: rising stepped bars in the purple ramp (1 is white so it shows on the lilac panel), numbers at the bar foot, a typeable "Today" box beside it |
+| **Picture with arrows to words** | Module 5's 3P's: the picture and the words centred in a `yellow-50` panel, curved dotted `purple-400` arrows (solid head) from the picture to each word, drawn by script from real positions |
 | **Closing** | "Bringing it all together" recap and its reflection prompts |
 
 ## 8. Icons
