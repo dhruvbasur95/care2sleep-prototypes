@@ -204,9 +204,9 @@ export const PATHWAY_MODULES_V2: TrainingModuleV2[] = [
     // instruction: "add them after module 9"). It takes the next placeholder
     // card, card 6, the first card of the Sleep tier (user, the same day: "move
     // them to sleep modules"). Title from its Module
-    // name row; description is its Core message, verbatim. The cover is the
-    // curriculum's own `managing-fatigue` card's, reused rather than
-    // generated. The id stays (code, keyed by position and the research seed);
+    // name row; description is its Core message, verbatim. The cover file is
+    // the curriculum's own `managing-fatigue` card's, redrawn 2026-12-08.
+    // The id stays (code, keyed by position and the research seed);
     // it is also Module 6's CONTENT id, which `curriculumCardFor()` handles.
     id: 'building-blocks-good-sleep',
     title: 'Understanding and Managing Fatigue (Module 10)',
@@ -219,7 +219,12 @@ export const PATHWAY_MODULES_V2: TrainingModuleV2[] = [
       // placeholder read their colours from this card (`MODULE_PLAYER_ID`),
       // so changing them would repaint every module's placeholders.
       colors: ['#f2e6c8', '#e0a458', '#6b5b45'],
+      // Redrawn 2026-12-08 with Module 10's cast, the mother and her son,
+      // resting on the sofa with a cup of tea (the file is shared with the
+      // Sleep-group `managing-fatigue` card).
       image: `${import.meta.env.BASE_URL}illustrations/modules/managing-fatigue-cover.webp`,
+      // The son's hair top sits at row 61 of 893; keep the hero near the top.
+      heroPosition: 'center 5%',
     },
     estimatedMinutes: 35,
   },

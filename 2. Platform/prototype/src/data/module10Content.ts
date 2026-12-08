@@ -12,10 +12,10 @@
  *   python3 "06. verify-slides.py" "05. Modules/Module 10/Module 10.md" "../2. Platform/prototype/src/data/module10Content.ts"
  *   python3 "09. verify-transcription.py" "05. Modules/Module 10/Module 10.md" "../2. Platform/prototype/src/data/module10Content.ts"
  *
- * Text-only build: the knowledge video is a placeholder (the scenario video was
- * embedded 2026-12-08 from an id the user supplied) and every
- * image is a placeholder (no chapter covers, image blocks, accordion art or
- * summary banner yet). There is no `brief`/`script` — a `<Video block>` is only
+ * The knowledge video is a placeholder (the scenario video was embedded
+ * 2026-12-08 from an id the user supplied). Art (cast: mother + son): the
+ * module cover and the three chapter covers were drawn 2026-12-08; the image
+ * blocks, accordion art and summary banner are still placeholders. There is no `brief`/`script` — a `<Video block>` is only
  * its id, and an `<Image block>`'s description is a brief for the artist.
  *
  * Inline emphasis is kept as the source's own markdown and rendered by
@@ -81,6 +81,7 @@ const M10_OUTRO_SLIDE: Slide = {
   blocks: [
     {
       tag: 'chapter-outro',
+      bannerArt: 'm10-s24-summary-banner',
       moduleSummary:
         'In this module, you have explored what fatigue is, how to recognise its signs, and practical strategies to manage energy, reduce exhaustion and support overall wellbeing.',
       comingUpNext: 'Module 11',
@@ -109,6 +110,7 @@ const M10_CHAPTER_1: ChapterContent = {
           tag: 'chapter-intro',
           chapterNumber: 'Chapter 1',
           chapterTitle: 'Understanding Fatigue',
+          heroArt: 'm10-ch1-cover',
           whatYouWillLearn:
             'In this chapter, you will learn what fatigue is, how it differs from sleepiness, and how to recognise its signs and impact on everyday life.',
           coreSkillsIntro: 'We\'ll look at four parts of the SIPTEA framework:',
@@ -183,7 +185,7 @@ const M10_CHAPTER_1: ChapterContent = {
           title: 'Getting to Know Fatigue',
           subtitle: 'More than just feeling tired: Understanding fatigue and its impact',
         },
-        { tag: 'image' },
+        { tag: 'image', image: 'm10-ch1-s04-drained-low-energy' },
         {
           tag: 'style-1',
           heading: 'Getting to Know Fatigue',
@@ -195,22 +197,26 @@ const M10_CHAPTER_1: ChapterContent = {
           items: [
             {
               subtitle: 'Fatigue is more than simply feeling tired',
+              image: 'm10-ch1-s04-more-than-tired',
               body: 'It is a state of complete **physical, mental or emotional exhaustion** that can leave someone feeling drained, overwhelmed or as though they have little energy left.',
             },
             {
               subtitle: 'Fatigue can look and feel different for everyone',
+              image: 'm10-ch1-s04-different-for-everyone',
               body:
                 'For people living with dementia, everyday activities that were once straightforward may require extra effort and concentration. Changes in thinking, memory and communication, managing symptoms, and adapting to changes over time can all contribute to feeling fatigued.\n\n' +
                 'For care partners, fatigue can arise from the ongoing demands of supporting someone with dementia. This may include the physical and emotional demands of providing care, as well as the mental effort involved in planning, problem-solving, managing appointments and constantly being alert to another person\'s needs.',
             },
             {
               subtitle: 'Fatigue can also change over time',
+              image: 'm10-ch1-s04-changes-over-time',
               body:
                 'Some people may notice that their energy levels fluctuate throughout the day, or vary day to day, or from one week to another. Fatigue can be **acute (short-term) or chronic (long-term)** and may build up over time.\n\n' +
                 'Worries, stress and changes associated with dementia, such as restlessness, distress, changes in mood or disrupted routines, can also contribute to fatigue. For example, nighttime wandering may leave care partners feeling particularly exhausted, while the uncertainty and unpredictability of dementia can be emotionally draining for both the person living with dementia and their care partner.',
             },
             {
               subtitle: 'The relationship between fatigue and sleep',
+              image: 'm10-ch1-s04-tired-after-sleep',
               body: 'Poor sleep is a common contributor to fatigue. When someone begins sleeping better, they may naturally start to feel less fatigued. However, fatigue does not always disappear simply because someone has had a good night\'s sleep. This is because fatigue can have several contributing factors and may take time to improve.',
             },
           ],
@@ -258,7 +264,7 @@ const M10_CHAPTER_1: ChapterContent = {
             '- *"I feel heavy in my body, like my limbs weigh a tonne. My muscles feel sore too."*\n' +
             '- *"I lose the motivation to do anything. Everything takes more effort."*',
         },
-        { tag: 'image' },
+        { tag: 'image', image: 'm10-ch1-s06-energy-battery' },
         {
           tag: 'text-3',
           subtitle: 'Monitoring Personal Signs of Fatigue',
@@ -368,7 +374,7 @@ const M10_CHAPTER_1: ChapterContent = {
             },
           ],
         },
-        { tag: 'image' },
+        { tag: 'image', image: 'm10-ch1-s08-coach-and-dyad-chat' },
         {
           tag: 'style-1',
           heading: 'How might these conversations play out in practice?',
@@ -524,6 +530,7 @@ const M10_CHAPTER_2: ChapterContent = {
           tag: 'chapter-intro',
           chapterNumber: 'Chapter 2',
           chapterTitle: 'Managing Fatigue',
+          heroArt: 'm10-ch2-cover',
           whatYouWillLearn:
             'In this chapter, you will explore practical strategies, such as pacing, planning, and prioritising, to conserve and manage energy.',
           coreSkillsIntro: 'We\'ll look at five parts of the SIPTEA framework:',
@@ -616,18 +623,21 @@ const M10_CHAPTER_2: ChapterContent = {
             terms: [
               {
                 term: 'Pace',
+                art: 'm10-ch2-s13-flip-pace',
                 icon: 'battery-charging',
                 definition:
                   'Break activities into smaller steps and take regular breaks to avoid becoming exhausted.',
               },
               {
                 term: 'Plan',
+                art: 'm10-ch2-s13-flip-plan',
                 icon: 'clock',
                 definition:
                   'Spread activities throughout the day or week, scheduling more demanding tasks when energy levels are highest.',
               },
               {
                 term: 'Prioritise',
+                art: 'm10-ch2-s13-flip-prioritise',
                 icon: 'star',
                 definition:
                   'Focus on what matters most, identify what can wait and consider what can be delegated or shared with others.',
@@ -644,7 +654,7 @@ const M10_CHAPTER_2: ChapterContent = {
             'For people living with dementia, tasks that once felt easy may sometimes require more concentration or effort. Building in extra time, reducing distractions, and allowing breaks can help prevent energy from running too low.\n\n' +
             'A useful reminder for care partners and people living with dementia is that **even overwhelming tasks become more manageable when approached one step at a time**.',
         },
-        { tag: 'image' },
+        { tag: 'image', image: 'm10-ch2-s13-pace-stepping-stones' },
         {
           tag: 'text-3',
           subtitle: 'Plan: Make time for what matters',
@@ -653,7 +663,7 @@ const M10_CHAPTER_2: ChapterContent = {
             'Encourage dyads to think about when they generally have the most energy. Where possible, they may choose to schedule more physically or mentally demanding tasks during these times. It can also be helpful to consider the energy levels of the person they support. Some activities may be easier or more enjoyable at certain times of the day when both of them have more energy available.\n\n' +
             'Some people also find it helpful to plan their day as though they are functioning at around 70% of their available energy, rather than filling every part of the day. This can leave room for unexpected events or additional caregiving demands without becoming completely depleted. Routines can be adjusted as needs, energy levels, and circumstances change.',
         },
-        { tag: 'image' },
+        { tag: 'image', image: 'm10-ch2-s13-plan-weekly-planner' },
         {
           tag: 'text-3',
           subtitle: 'Prioritise: Focus on what\'s important',
@@ -666,7 +676,7 @@ const M10_CHAPTER_2: ChapterContent = {
             '- *“Am I the only person who can do this?”*\n' +
             '- *“Who else can help me?”*',
         },
-        { tag: 'image' },
+        { tag: 'image', image: 'm10-ch2-s13-prioritise-to-do-list' },
       ],
     },
     {
@@ -815,6 +825,7 @@ const M10_CHAPTER_3: ChapterContent = {
           tag: 'chapter-intro',
           chapterNumber: 'Chapter 3',
           chapterTitle: 'Caring for Yourself Along the Way',
+          heroArt: 'm10-ch3-cover',
           whatYouWillLearn:
             'In this chapter, you will discover the importance of self-care, seeking support, and making time for meaningful activities and everyday joys to support overall wellbeing.',
           coreSkillsIntro: 'We\'ll look at five parts of the SIPTEA framework:',
@@ -936,7 +947,7 @@ const M10_CHAPTER_3: ChapterContent = {
             'Personal time can sometimes feel difficult to prioritise, but maintaining activities and relationships that bring meaning and enjoyment can help protect against exhaustion. Additionally, for people living with dementia, continuing to engage in enjoyable activities can support identity, confidence, and quality of life.\n\n' +
             'Encourage dyads to think about one small thing they could make time for each day, just for the enjoyment it brings.',
         },
-        { tag: 'image' },
+        { tag: 'image', image: 'm10-ch3-s20-wellbeing-strategies' },
       ],
     },
     {

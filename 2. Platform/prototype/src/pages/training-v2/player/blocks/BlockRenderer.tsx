@@ -1484,7 +1484,8 @@ export function nextModuleFromOutro(block: Extract<Block, { tag: 'chapter-outro'
  * art and Module 8's is Module 7's (both 2026-11-30, the new flat icon style).
  * Module 9's (calm mind and body) is Module 8's summary art, same day.
  * Module 10's (fatigue and energy, a recharging battery) is Module 9's
- * summary art, 2026-12-03.
+ * summary art, 2026-12-03. Module 11's (the Traffic Light of Wellbeing) is
+ * Module 10's summary art, 2026-12-09.
  */
 const COMING_UP_NEXT_ART: Record<number, string> = {
   6: 'coming-up-next-m06',
@@ -1492,6 +1493,7 @@ const COMING_UP_NEXT_ART: Record<number, string> = {
   8: 'coming-up-next-m08',
   9: 'coming-up-next-m09',
   10: 'coming-up-next-m10',
+  11: 'coming-up-next-m11',
 }
 
 export function ComingUpNextCard({ block }: { block: Extract<Block, { tag: 'chapter-outro' }> }) {
