@@ -17,7 +17,8 @@
  * but no `<Slide start block>`. Slide 20 is built as its own slide, as Module
  * 5's slide 14 was — see `CONTENT_FLAGS`.
  *
- * Text-only build: both videos are placeholders (no YouTube ids yet) and every
+ * Text-only build: the knowledge video is a placeholder (the scenario video was
+ * embedded 2026-12-09 from an id the user supplied) and every
  * image is a placeholder (no chapter covers, image blocks, accordion art or
  * summary banner yet). There is no `brief`/`script` — a `<Video block>` is only
  * its id, and an `<Image block>`'s description is a brief for the artist, as
@@ -895,9 +896,9 @@ const M11_CHAPTER_3: ChapterContent = {
           subtitle:
             'In this video, the sleep coach talks about the Traffic Light of Wellbeing and supports the dyad to start planning for beyond the program.',
         },
-        // Scenario video. No YouTube id yet, so the placeholder renders; its
-        // dialogue script stays in module.md.
-        { tag: 'video', variant: 'scenario' },
+        // Scenario video (embedded 2026-12-09); its dialogue script stays in
+        // module.md.
+        { tag: 'video', variant: 'scenario', youtubeId: 'rQr7dvhFkwM' },
       ],
     },
     {
@@ -1180,5 +1181,5 @@ export const CONTENT_FLAGS: string[] = [
   'Slide 22, Case scenario block_1 case 2: the coach\'s line opens with a straight quote and closes with a curly one ("…overwhelming?”). Not visible: quote marks are not carried into the chat turns.',
   'Slide 19\'s accordion: the Green and Amber prompts are first person ("What helps me…", "What small changes can I make?"), the Red prompts third person ("What do they need to do right now?"), and the last mixes both ("…things you can realistically stick to today/tonight to get them through?").',
   'The Click to reveal blocks (slides 14 and 21) name the speaker in their Topic / concept column ("Dyad might say…"), and slide 13\'s Flip cards row has a Topic / concept cell ("Revision"). The blocks do not render that column.',
-  'The source gives neither video block a YouTube id. Slide 13 (knowledge) and slide 20 (scenario) render as placeholders. The Image blocks\' Reference links (slides 4, 5, 19) are blank too; images render as placeholders.',
+  'The source gives neither video block a YouTube id. Slide 20 (scenario) was embedded from an id the user supplied (2026-12-09); slide 13 (knowledge) still renders as a placeholder. The Image blocks\' Reference links (slides 4, 5, 19) are blank too; images render as placeholders.',
 ]
