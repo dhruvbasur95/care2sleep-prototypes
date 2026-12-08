@@ -6,6 +6,7 @@ import { MODULE_GROUPS, type TrainingModuleV2 } from '@/data/trainingPathwayV2'
 import {
   PATHWAY_MODULES,
   completedModulesCount,
+  isReviewHostingCard,
   livePlayerStatus,
   moduleState,
 } from '@/pages/training-v2/pathway'
@@ -313,8 +314,11 @@ function TierSection({
               const flatIndex = PATHWAY_MODULES.findIndex((m) => m.id === id)
               // Part B is gated as a whole: even its first module is not
               // reachable while Part A is unfinished, so the tier gate wins
-              // over the per-module state.
-              const state: CardState = unlocked ? moduleState(flatIndex) : 'upcoming'
+              // over the per-module state — except on a card hosting a real
+              // module for review, which is always open (all seven are in
+              // Part B since 2026-12-08).
+              const state: CardState =
+                unlocked || isReviewHostingCard(id) ? moduleState(flatIndex) : 'upcoming'
               return <ModuleCard key={id} module={module} number={i + 1} state={state} />
             })}
           </div>

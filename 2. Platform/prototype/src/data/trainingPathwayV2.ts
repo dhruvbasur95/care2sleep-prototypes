@@ -202,8 +202,8 @@ export const PATHWAY_MODULES_V2: TrainingModuleV2[] = [
   {
     // Module 10 (`05. Modules/Module 10/`), from 2026-12-08 (direct
     // instruction: "add them after module 9"). It takes the next placeholder
-    // card, card 6, and `MODULE_GROUPS` moves this card into the Foundational
-    // tier as its sixth card, as Module 9's card 5 was. Title from its Module
+    // card, card 6, the first card of the Sleep tier (user, the same day: "move
+    // them to sleep modules"). Title from its Module
     // name row; description is its Core message, verbatim. The cover is the
     // curriculum's own `managing-fatigue` card's, reused rather than
     // generated. The id stays (code, keyed by position and the research seed);
@@ -226,8 +226,7 @@ export const PATHWAY_MODULES_V2: TrainingModuleV2[] = [
   {
     // Module 11 (`05. Modules/Module 11/`), from 2026-12-08 (direct
     // instruction: "add them after module 9"). It takes card 7, the next
-    // placeholder after Module 10, and `MODULE_GROUPS` moves this card into the
-    // Foundational tier as its seventh card. Title from its Module name row;
+    // placeholder after Module 10, second in the Sleep tier. Title from its Module name row;
     // description is its Core message, verbatim. The cover is the curriculum's
     // own `keeping-sleep-on-track` card's, reused rather than generated. The id
     // stays (code, keyed by position and the research seed); it is also
@@ -340,7 +339,8 @@ export const PATHWAY_MODULES_V2: TrainingModuleV2[] = [
  * tiers are now the *whole* curriculum — the Practice tier and its single
  * module were removed on direct instruction, so 4 + 7 = 11 modules total
  * (5 + 6 since 2026-12-03, when card 5 moved into Foundational to host Module 9;
- * 7 + 4 since 2026-12-08, when cards 6 and 7 followed it to host Modules 10 and 11).
+ * 4 + 7 again since 2026-12-08: the seven real modules, cards 1-7, are the
+ * Sleep tier, and Foundational holds the four placeholder cards as dummies).
  */
 export interface ModuleGroup {
   key: string
@@ -373,20 +373,15 @@ export const MODULE_GROUPS: ModuleGroup[] = [
     // "...module by module" kept verbatim, still the shared phrase tying
     // both subtitles together as one sequence.
     subtitle: "The orientation and shared language you'll need before you start coaching, module by module.",
+    // 2026-12-08 (direct instruction: "foundational modules become dummy",
+    // "move all 11 to sleep"): every real coaching module (Modules 5-11,
+    // cards 1-7) is in the Sleep tier, and this tier holds the four
+    // remaining placeholder cards as dummies. Still 4 + 7 = 11.
     moduleIds: [
-      'portal-orientation',
-      'population-understanding',
-      'program-structure-onboarding',
-      'siptea-framework-v2',
-      // Card 5, hosting Module 9 (direct instruction, 2026-12-03: "module 9
-      // not showing after module 8 ... under foundational modules"). Moved
-      // from the Sleep tier, so Part A is 5 and Part B 6; still 11 in all.
-      'understanding-sleep',
-      // Card 6, hosting Module 10 (direct instruction, 2026-12-08: "add them
-      // after module 9"), moved from the Sleep tier the same way as card 5.
-      'building-blocks-good-sleep',
-      // Card 7, hosting Module 11 (same instruction), moved the same way.
-      'retraining-brain-sleep',
+      'resetting-body-clock',
+      'setting-stage-sleep',
+      'managing-fatigue',
+      'keeping-sleep-on-track',
     ],
   },
   {
@@ -409,11 +404,16 @@ export const MODULE_GROUPS: ModuleGroup[] = [
     // applied) whether Foundational's own subtitle should get a matching
     // tone pass now that the two no longer share a register, just a phrase.
     subtitle: "The science and techniques you'll use to help consumers sleep better, module by module.",
+    // Cards 1-7, hosting Modules 5-11 in module order (2026-12-08: "move all
+    // 11 to sleep"). Their flat order in `PATHWAY_MODULES_V2` is unchanged.
     moduleIds: [
-      'resetting-body-clock',
-      'setting-stage-sleep',
-      'managing-fatigue',
-      'keeping-sleep-on-track',
+      'portal-orientation',
+      'population-understanding',
+      'program-structure-onboarding',
+      'siptea-framework-v2',
+      'understanding-sleep',
+      'building-blocks-good-sleep',
+      'retraining-brain-sleep',
     ],
   },
 ]

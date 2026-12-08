@@ -107,11 +107,11 @@ const DEMO_PLAYER_REDIRECTS: Record<string, string> = {
   // and the player keys on the content id it is handed, never redirecting.
   'understanding-sleep': 'setting-stage-sleep',
   // 2026-12-08 (direct instruction: "add them after module 9"): Module 10
-  // takes card 6, which `MODULE_GROUPS` now lists sixth in Part A. Card 6's id
+  // takes card 6, the first card of Part B ("move them to sleep modules"). Card 6's id
   // is Module 6's content id — the same shape as card 5, and
   // `curriculumCardFor()` already keeps Module 6's player titled as Module 6.
   'building-blocks-good-sleep': 'managing-fatigue',
-  // Same day and instruction: Module 11 takes card 7, seventh in Part A. Card
+  // Same day and instruction: Module 11 takes card 7, second in Part B. Card
   // 7's id is Module 7's content id, handled the same way.
   'retraining-brain-sleep': 'keeping-sleep-on-track',
 }
@@ -133,6 +133,13 @@ export function curriculumCardFor(contentId: string): TrainingModuleV2 | undefin
   return name ? { ...card, title: name } : card
 }
 
+
+/** Whether a card hosts a real coaching module for review — those cards are
+ *  always open (CLAUDE.md: "All sample cards are always unlocked"), including
+ *  past a tier gate, since all seven sit in the Sleep tier (2026-12-08). */
+export function isReviewHostingCard(moduleId: string): boolean {
+  return moduleId in DEMO_PLAYER_REDIRECTS
+}
 
 /** Resolves a home-timeline module id to the id its real content/progress
  *  actually lives under — itself, unless redirected above. */
