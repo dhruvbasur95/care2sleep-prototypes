@@ -1,0 +1,731 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Resetting Your Body Clock</title>
+<style>
+/* ==========================================================================
+   MODULE 3 RESOURCE — built on the Module 2 resource (Module 2/Resource/index.html)
+   and the Module 3 source text. Pictures: the Dyads Figma storyboard shots the source names.
+   Design direction: ../../Design direction/design direction.md
+
+   GRID (pt)  A4 595.28 x 841.89 · margins 54 · text area from 72pt, 487.28 x 702
+              12 cols, 12 gutter (col 29.607) · baseline 6 · body 13/18
+   Page numbers and contents numbers are generated from page order (script at end).
+   ========================================================================== */
+
+@font-face { font-family: "Atkinson"; src: url(assets/atkinson.woff2) format("woff2"); font-weight: 200 800; }
+@font-face { font-family: "Inter"; src: url(assets/inter.woff2) format("woff2"); font-weight: 100 900; }
+@font-face { font-family: "Inter"; src: url(assets/inter-italic.woff2) format("woff2"); font-weight: 100 900; font-style: italic; }
+
+:root {
+  --purple-50: #f3efff; --purple-200: #e4d6ff; --purple-300: #c2a3ff; --purple-400: #a070ff;
+  --purple-500: #3a00ad; --purple-900: #200061;
+  --yellow-50: #fff8e5; --yellow-100: #fff0cc; --yellow-200: #ffe299; --yellow-400: #ffcc4d;
+  --canvas: #ffffff; --ink: #1a1a1a; --ink-muted: #333333; --hairline: #e0e0e0; --ink-faint: #6d6d6d;
+  --highlight: #ffdd75; --radius: 8pt;
+  --m: 54pt; --top: 72pt; --area-h: 702pt; --col: 29.607pt; --gut: 12pt;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+/* viewer (not part of the document) */
+html, body { background: #d9d6d2; }
+body { font-family: "Inter", system-ui, sans-serif; color: var(--ink); padding: 40px 16px 96px; }
+.sheet-wrap { width: 595.28pt; margin: 0 auto 40px; }
+
+/* the page */
+.page { position: relative; width: 595.28pt; height: 841.89pt; overflow: hidden; background: var(--canvas);
+  box-shadow: 0 2px 4px rgba(0,0,0,.08), 0 12px 32px rgba(0,0,0,.14); }
+.area { position: absolute; left: var(--m); top: var(--top); width: 487.28pt; height: var(--area-h);
+  display: grid; grid-template-columns: repeat(12, var(--col)); column-gap: var(--gut); align-content: start; }
+.area > * { grid-column: 1 / 13; }
+
+/* running head + page-number tab */
+.running { position: absolute; left: var(--m); right: var(--m); top: 24pt; height: 12pt;
+  font: 500 10pt/12pt Inter, sans-serif; color: var(--ink-faint); }
+.running::after { content: ""; position: absolute; left: 0; right: 42pt; top: 18pt; height: .75pt; background: var(--hairline); }
+.running .pno { position: absolute; right: 0; top: -24pt; width: 30pt; height: 46pt; padding-bottom: 9pt;
+  display: flex; align-items: flex-end; justify-content: center; background: var(--purple-500); color: #fff;
+  border-radius: 0 0 15pt 15pt; font: 600 11pt/12pt Inter, sans-serif; font-variant-numeric: tabular-nums; }
+
+/* running foot: mirrors the head. Grey hairline, then "Care2Sleep" left and "Module 1" right under it;
+   the text sits 24pt from the page bottom, as the head's sits 24pt from the top */
+.foot { position: absolute; left: var(--m); right: var(--m); bottom: 24pt; padding-top: 6pt; border-top: .75pt solid var(--hairline);
+  display: flex; justify-content: space-between;
+  font: 500 10pt/12pt Inter, sans-serif; color: var(--ink-faint); }
+
+/* type scale */
+.display { font: 700 48pt/54pt Atkinson, sans-serif; color: var(--purple-500); letter-spacing: -.01em; text-wrap: balance; }
+.h1 { font: 700 36pt/42pt Atkinson, sans-serif; color: var(--purple-500); letter-spacing: -.01em; text-wrap: balance; }
+.h2 { font: 700 22pt/30pt Atkinson, sans-serif; color: var(--purple-500); text-wrap: balance; margin-bottom: 6pt; }
+.h2 + .lead { margin-top: -6pt; }
+.lead { font: 400 15pt/24pt Inter, sans-serif; color: var(--purple-900); text-wrap: pretty; margin-bottom: 12pt; }
+p, li { font: 400 13pt/18pt Inter, sans-serif; color: var(--ink); text-wrap: pretty; hyphens: manual; orphans: 2; widows: 2; }
+p + p { margin-top: 12pt; }
+.eyebrow { font: 700 12pt/18pt Atkinson, sans-serif; color: var(--purple-500); letter-spacing: .02em; }
+mark { background: var(--highlight); color: inherit; font-weight: inherit; padding: .06em .22em; margin: 0 -.06em;
+  border-radius: .17em; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
+
+.s6 { margin-top: 6pt; } .s12 { margin-top: 12pt; } .s18 { margin-top: 18pt; } .s24 { margin-top: 24pt; }
+.s36 { margin-top: 36pt; } .s48 { margin-top: 48pt; } .s72 { margin-top: 72pt; }
+
+/* lists */
+ul.dots { list-style: none; }
+ul.dots li { position: relative; padding-left: 18pt; }
+ul.dots li + li { margin-top: 6pt; }
+ul.dots li::before { content: ""; position: absolute; left: 2pt; top: 6pt; width: 6pt; height: 6pt; border-radius: 50%; background: var(--purple-500); }
+ul.dots.roomy li + li { margin-top: 12pt; }
+.dots.two-col { display: grid; grid-template-columns: 1fr 1fr; column-gap: 24pt; row-gap: 12pt; align-items: start; }
+.dots.two-col li + li { margin-top: 0; }
+.list-lead { font: 700 13pt/18pt Atkinson, sans-serif; color: var(--purple-500); margin-bottom: 6pt; }
+
+/* panels */
+.panel { padding: 18pt 24pt; border-radius: var(--radius); }
+.panel p { font: 600 14pt/24pt Atkinson, sans-serif; }
+.panel .list-lead { font: 700 13pt/18pt Atkinson, sans-serif; }
+.panel.deep { background: var(--purple-500); }
+.panel.deep p { color: #fff; }
+.panel.deep mark { color: var(--purple-900); }
+.panel.pale { background: var(--yellow-100); }
+.panel.pale p, .panel.pale li { color: var(--purple-900); }
+.panel.lilac { background: var(--purple-50); }
+.panel-row { display: grid; grid-template-columns: 24pt 1fr; column-gap: 12pt; align-items: start; }
+.panel p + p { margin-top: 6pt; }
+.panel .dots { margin-top: 6pt; }
+
+.ico { width: 24pt; height: 24pt; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
+/* figures */
+figure { margin: 0; }
+figure img { display: block; width: 100%; height: auto; }
+figure.fig-panel { background: var(--purple-50); border-radius: var(--radius); padding: 18pt; display: flex; justify-content: center; }
+figure.fig-panel img { width: auto; height: 100%; object-fit: contain; }
+figure.trio { display: grid; grid-template-columns: repeat(3, 1fr); column-gap: 12pt; }
+
+/* NREM stages: zig-zag pictures joined by a dotted curve with arrows */
+.stage-flow { position: relative; height: 492pt; }
+.stage-flow .flow-line { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.stage-flow .flow-line path.dots { fill: none; stroke: var(--purple-400); stroke-width: 2.5; stroke-linecap: round; stroke-dasharray: 0 7; }
+.stage-flow .flow-line marker path { fill: var(--purple-400); stroke: none; }
+.stage-flow ol { list-style: none; display: grid; grid-template-rows: repeat(3, 144pt); row-gap: 30pt; }
+.stage-flow li { display: grid; column-gap: 24pt; align-items: center; }
+.stage-flow li.pic-left { grid-template-columns: 132pt 1fr; }
+.stage-flow li.pic-right { grid-template-columns: 1fr 132pt; }
+.stage-flow li.pic-right img { order: 2; }
+.stage-flow .stage-title { font: 700 16pt/24pt Atkinson, sans-serif; color: var(--purple-500); margin-bottom: 6pt; }
+.stage-flow img { width: 132pt; height: 132pt; object-fit: contain; position: relative; }
+
+/* the three ingredients: titled rows, each with its own icon */
+.ingr { display: grid; grid-template-columns: 24pt 1fr; column-gap: 18pt; padding: 18pt 0 17.25pt; border-bottom: .75pt solid var(--purple-200); }
+.ingr:first-of-type { border-top: .75pt solid var(--purple-200); }
+.ingr:not(:has(+ .ingr)) { border-bottom: 0; }  /* last row: no bottom stroke */
+.ingr .ico { color: var(--purple-500); }
+.ingr .ttl { font: 700 16pt/24pt Atkinson, sans-serif; color: var(--purple-500); }
+.ingr p { margin-top: 0; }
+
+/* grid overlay (press G) */
+.grid-overlay { position: absolute; inset: 0; pointer-events: none; display: none; z-index: 5; }
+body.show-grid .grid-overlay { display: block; }
+.grid-overlay .cols { position: absolute; left: var(--m); top: var(--top); width: 487.28pt; height: var(--area-h);
+  display: grid; grid-template-columns: repeat(12, var(--col)); column-gap: var(--gut); }
+.grid-overlay .cols i { background: rgba(255,80,120,.09); border-left: .5pt solid rgba(255,80,120,.35); border-right: .5pt solid rgba(255,80,120,.35); }
+.grid-overlay .base { position: absolute; left: 0; right: 0; top: var(--top); height: var(--area-h);
+  background-image: repeating-linear-gradient(to bottom, transparent 0, transparent 17.5pt, rgba(0,150,255,.45) 17.5pt, rgba(0,150,255,.45) 18pt),
+    repeating-linear-gradient(to bottom, transparent 0, transparent 5.6pt, rgba(0,150,255,.14) 5.6pt, rgba(0,150,255,.14) 6pt); }
+
+/* COVER */
+.cover .logo { position: absolute; left: var(--m); top: var(--m); width: 120pt; height: auto; }
+/* COVER (ref-12): one frame. The painting's white paper IS the page: it fills the page bottom edge to
+   edge, no wave, no border, and the logos, "Module N" and title are laid over its open white top. */
+.cover.divider { --tint: var(--canvas); }
+.cover .title { margin-top: 18pt; font-size: 54pt; line-height: 60pt; }
+.cover .head { top: 150pt; z-index: 2; }   /* left-aligned, laid over the painting's open white paper */
+.cover .logo { z-index: 2; }
+
+/* CONTENTS */
+.toc-title { font: 700 36pt/42pt Atkinson, sans-serif; color: var(--purple-500); padding-bottom: 18pt; border-bottom: 1.5pt solid var(--purple-500); }
+.toc-row { align-items: start;  /* no min-height: every row ends 12pt below its title, label or not */ display: grid; grid-template-columns: 36pt 1fr; column-gap: 12pt; padding: 24pt 0 23.25pt; border-bottom: .75pt solid var(--purple-200); color: inherit; text-decoration: none; }
+.toc-row:last-child { border-bottom: 0; }  /* the last row of a ruled list never has a bottom stroke */
+.toc-row .t { grid-column: 2; font: 600 16pt/24pt Atkinson, sans-serif; color: var(--purple-500); }
+.toc-row .t small { display: block; font: 600 11pt/18pt Inter, sans-serif; color: var(--purple-900); opacity: .75; letter-spacing: .02em; }
+.toc-row .n { grid-row: 1; grid-column: 1; font: 600 16pt/24pt Atkinson, sans-serif; color: var(--purple-500); font-variant-numeric: tabular-nums; }
+
+/* OPENING */
+.learn-panel { position: relative; padding: 30pt 30pt 36pt; }
+.learn-panel .h2 { color: #fff; }
+.learn-panel ul.dots li { color: #fff; font: 500 13pt/24pt Inter, sans-serif; }
+.learn-panel ul.dots li::before { background: var(--yellow-400); top: 9pt; }
+.learn-panel ul.dots li + li { margin-top: 12pt; }
+.peek { position: absolute; width: 108pt; }
+
+/* CHAPTER OPENER: tint page, title just above the painting's wave edge */
+.divider { --tint: var(--purple-50); background: var(--tint); }
+.divider.warm { --tint: var(--yellow-50); }
+.divider .head { position: absolute; left: var(--m); width: 487.28pt; }   /* bottom set per page: painting height + 64pt */
+.divider .chapno { font: 700 18pt/24pt Atkinson, sans-serif; color: var(--purple-500); }
+.divider .h1 { margin-top: 18pt; font-size: 60pt; line-height: 66pt; }
+.divider .scene { position: absolute; left: 0; right: 0; bottom: 0; }
+.divider .scene .art { display: block; width: 100%; height: auto; }
+.divider .scene .wave { position: absolute; z-index: 1; top: -1pt; left: 0; width: 100%; height: 20pt; }
+.divider .scene .wave path { fill: var(--tint); }
+
+/* REFLECTION: pillow + bubble, full-width write-in lines */
+.reflect { display: grid; grid-template-columns: repeat(12, var(--col)); column-gap: var(--gut); }
+.bubble { position: relative; grid-column: 4 / 13; background: var(--purple-50); padding: 18pt 24pt 18pt 66pt; border-radius: var(--radius); }
+.bubble.tail::before { content: ""; position: absolute; left: -14pt; bottom: 18pt; width: 30pt; height: 24pt; background: var(--purple-50);
+  clip-path: polygon(100% 0, 0 70%, 100% 100%); }
+.bubble.wide { grid-column: 1 / 13; }
+.bubble .ico { position: absolute; left: 24pt; top: 18pt; color: var(--purple-500); }
+.bubble p { font: 700 15pt/24pt Atkinson, sans-serif; color: var(--purple-500); }
+.reflect .who { grid-column: 1 / 4; align-self: end; width: 100%; }
+.lines { grid-column: 1 / 13; margin-top: 12pt; }
+.lines i { display: block; height: 30pt; border-bottom: 1pt solid var(--purple-300); }
+
+/* BACK PAGE: Care2Sleep logo centred; partners bottom left, QR bottom right */
+.page.back { background: var(--yellow-50); }
+.back .logo-c { position: absolute; left: 50%; top: calc(50% - 96pt); width: 240pt; transform: translate(-50%, -50%); }  /* centred, lifted 96pt */
+.back .bottom { position: absolute; left: var(--m); right: var(--m); bottom: var(--m); display: flex; justify-content: space-between; align-items: stretch; gap: 24pt; }
+.back .left { display: flex; flex-direction: column; justify-content: space-between; }  /* Contact us on the QR's top line, partners on its bottom line */
+.back .contact { font: 400 13pt/18pt Inter, sans-serif; color: var(--ink); margin-top: 0 !important; }  /* directly under its label */
+.back .partners-label { font: 700 12pt/18pt Atkinson, sans-serif; color: var(--purple-500); margin-bottom: 12pt; }
+.back .contact-label { margin-bottom: 0; }
+.back .partners { display: flex; align-items: center; gap: 24pt; }
+.back .partners img { display: block; height: auto; }
+.back .qr { width: 96pt; }
+.back .qr img { display: block; width: 96pt; height: 96pt; }
+.back .qr p { margin-top: 6pt; font: 500 10pt/12pt Inter, sans-serif; color: var(--ink-muted); text-wrap: balance; text-align: center; }  /* centred under the code: user's exception to left-align */
+
+.nobr { white-space: nowrap; }
+.page.overflow { outline: 4px solid red; }
+
+/* ---------- PRINT / PDF: one A4 sheet per .page, nothing from the screen viewer ---------- */
+@page { size: 595.28pt 841.89pt; margin: 0; }
+@media print {
+  html, body { background: none !important; padding: 0 !important; margin: 0 !important; zoom: 1 !important; }
+  .sheet-wrap { width: auto; margin: 0; }
+  .page { box-shadow: none; outline: none !important; break-after: page; page-break-after: always; }
+  .sheet-wrap:last-of-type .page { break-after: auto; page-break-after: auto; }
+  .grid-overlay { display: none !important; }
+  * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+}
+
+/* ---------- MODULE 2 additions (same grid, same scale) ---------- */
+
+/* formula line: the source's "Bed + sleep = strong sleep connection" lines, words unchanged */
+.formula { padding: 12pt 24pt; border-radius: var(--radius); font: 700 15pt/24pt Atkinson, sans-serif; color: var(--purple-500); }
+.formula.lilac { background: var(--purple-50); }
+.formula.pale { background: var(--yellow-100); color: var(--purple-900); }
+
+/* the "BED = … VS. BED = …" key point: the two sides as white cards facing each other across a "VS." disc,
+   inside the usual pale-yellow key-point box. Words and order exactly as the source */
+.vs { display: grid; grid-template-columns: 1fr 36pt 1fr; column-gap: 12pt; align-items: stretch; padding: 18pt; }
+.vs > p + p { margin-top: 0; }
+.vs .side { background: #fff; border-radius: var(--radius); padding: 18pt 18pt 18pt; }
+.vs .side .bed { display: block; font: 700 12pt/18pt Atkinson, sans-serif; letter-spacing: .04em; color: var(--purple-500); }
+.vs .side .what { display: block; margin-top: 6pt; font: 700 16pt/24pt Atkinson, sans-serif; color: var(--purple-900); text-wrap: balance; }
+.panel.vs .vs-word { align-self: center; width: 36pt; height: 36pt; border-radius: 50%; background: var(--purple-500); color: #fff;
+  display: flex; align-items: center; justify-content: center; font: 700 11pt/12pt Atkinson, sans-serif; letter-spacing: .02em; }
+
+/* bed habits: each list item beside its own picture, hairlines between rows only */
+.habits { list-style: none; }
+.habits li { display: grid; grid-template-columns: 108pt 1fr; column-gap: 24pt; align-items: center;
+  padding: 12pt 0 11.25pt; border-bottom: .75pt solid var(--purple-200); }
+.habits li:first-child { padding-top: 0; }
+.habits li:last-child { border-bottom: 0; padding-bottom: 0; }
+.habits img { display: block; width: 108pt; height: auto; border-radius: 4pt; }
+.habits p { font: 500 14pt/24pt Inter, sans-serif; color: var(--ink); }
+
+/* strategy heading: the strategy's picture beside its title */
+.strategy { display: grid; grid-template-columns: 84pt 1fr; column-gap: 24pt; align-items: center; margin-bottom: 18pt; }
+.strategy img { display: block; width: 84pt; height: auto; }
+.strategy .h2 { margin-bottom: 0; }
+
+/* ---------- MODULE 3 additions (same grid, same scale) ---------- */
+
+/* picture list at a fixed picture height: the pictures keep their own proportions (never cropped),
+   so a list mixing landscape and portrait art still reads as one even column */
+.habits.fixed li { grid-template-columns: var(--picw, 96pt) 1fr; }
+.habits.fixed img { width: auto; height: var(--pich, 100pt); max-width: var(--picw, 96pt); }
+.habits.fixed.wide { --picw: 116pt; --pich: 87pt; }
+
+/* the clock and the four functions it controls: the clock cut out (transparent circle) on a lilac panel,
+   each function an icon in an identical white disc, so every icon reads the same size */
+.clock-fig { display: grid; grid-template-columns: 168pt 1fr; column-gap: 30pt; align-items: center;
+  background: var(--purple-50); border-radius: var(--radius); padding: 18pt 24pt; }
+.clock-fig img { width: 168pt; height: auto; display: block; }
+.clock-fig ul { list-style: none; display: grid; row-gap: 12pt; }
+.clock-fig li { display: grid; grid-template-columns: 40pt 1fr; column-gap: 12pt; align-items: center;
+  font: 700 15pt/24pt Atkinson, sans-serif; color: var(--purple-500); }
+.clock-fig .disc { width: 40pt; height: 40pt; border-radius: 50%; background: #fff; display: flex; align-items: center; justify-content: center; }
+.clock-fig .ico { width: 22pt; height: 22pt; color: var(--purple-500); }
+
+/* drawn charts (alertness across the day; the same light pattern every day) */
+.chart { background: var(--purple-50); border-radius: var(--radius); padding: 18pt; }
+.chart svg { display: block; width: 100%; height: auto; overflow: visible; }
+.chart text { font-family: Inter, sans-serif; }
+.chart .lbl { font: 500 10pt Inter, sans-serif; fill: var(--ink-muted); }
+.chart .lbl-strong { font: 700 11pt Atkinson, sans-serif; fill: var(--purple-500); }
+
+
+/* path: list items as icon stops in one vertical column, each title beside its own stop,
+   the stops joined by a dotted line (Module 1's dots, purple-400), no arrows */
+.path { position: relative; }
+.path::before { content: ""; position: absolute; left: 35pt; top: 36pt; bottom: 36pt; width: 2.5pt;
+  background-image: radial-gradient(circle, var(--purple-400) 1.25pt, transparent 1.5pt); background-size: 2.5pt 7pt; background-repeat: repeat-y; }
+.path ul { list-style: none; position: relative; display: grid; row-gap: 24pt; }
+.path li { display: grid; grid-template-columns: 72pt 1fr; column-gap: 24pt; align-items: center; }
+.path .stop { width: 72pt; height: 72pt; border-radius: 50%; background: var(--purple-50); display: flex; align-items: center; justify-content: center; }
+.path .stop .ico { width: 32pt; height: 32pt; color: var(--purple-500); }
+.path li p { font: 700 16pt/24pt Atkinson, sans-serif; color: var(--purple-500); }
+
+/* painted charts: watercolour art, labels laid over it as live text (never painted in) */
+.painted-chart .pc-art, .painted-week .pw-art { position: relative; }
+.painted-chart img, .painted-week img { display: block; width: 100%; height: auto; }
+/* the three labels share one row at the top; each points down to its part of the curve */
+.pc-lbl { position: absolute; top: 5%; transform: translateX(-50%); font: 700 12pt/18pt Atkinson, sans-serif; color: var(--purple-500); white-space: nowrap; }
+.pc-ptr { position: absolute; top: 17%; width: 1.5pt; margin-left: -.75pt; background: var(--purple-500); }
+.pc-ptr::after { content: ""; position: absolute; left: 50%; bottom: -3pt; width: 6pt; height: 6pt; margin-left: -3pt; border-radius: 50%; background: inherit; }
+.pc-lbl.pc-night { color: #fff; }
+.pc-ptr.pc-night { background: #fff; }
+.pc-axis { position: relative; height: 18pt; margin-top: 6pt; }
+.pc-axis span { position: absolute; transform: translateX(-50%); font: 500 11pt/18pt Inter, sans-serif; color: var(--ink-muted); white-space: nowrap; }
+.painted-week .pw-row { display: grid; grid-template-columns: 36pt 1fr; column-gap: 6pt; }
+.painted-week .pw-days { position: relative; height: calc(100% - 24pt); }
+.painted-week .pw-days span { position: absolute; left: 0; transform: translateY(-50%); font: 700 12pt/18pt Atkinson, sans-serif; color: var(--purple-500); }
+.painted-week { background: var(--purple-50); border-radius: var(--radius); padding: 18pt 24pt 18pt 18pt; }
+.painted-week figcaption { margin-top: 12pt; font: 700 15pt/24pt Atkinson, sans-serif; color: var(--purple-500); text-align: center; }  /* centred: the user's exception to left-align */
+
+/* full-scene pictures: painted edge to edge, so they carry the 8pt radius */
+figure.scene img { border-radius: var(--radius); }
+figure.trio img { display: block; width: 100%; height: auto; }
+</style>
+</head>
+<body>
+
+<!-- lucide icons (from the app's own lucide-react package). Each used once, except the question icon, which marks every question. -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-question" viewBox="0 0 24 24"><path d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></symbol>
+  <symbol id="i-sun-moon" viewBox="0 0 24 24"><path d="M12 2v2"/><path d="M14.837 16.385a6 6 0 1 1-7.223-7.222c.624-.147.97.66.715 1.248a4 4 0 0 0 5.26 5.259c.589-.255 1.396.09 1.248.715"/><path d="M16 12a4 4 0 0 0-4-4"/><path d="m19 5-1.256 1.256"/><path d="M20 12h2"/></symbol>
+  <symbol id="i-flask-conical" viewBox="0 0 24 24"><path d="M14 2v6a2 2 0 0 0 .245.96l5.51 10.08A2 2 0 0 1 18 22H6a2 2 0 0 1-1.755-2.96l5.51-10.08A2 2 0 0 0 10 8V2"/><path d="M6.453 15h11.094"/><path d="M8.5 2h7"/></symbol>
+  <symbol id="i-utensils" viewBox="0 0 24 24"><path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"/><path d="M7 2v20"/><path d="M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"/></symbol>
+  <symbol id="i-thermometer" viewBox="0 0 24 24"><path d="M14 4v10.54a4 4 0 1 1-4 0V4a2 2 0 0 1 4 0Z"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></symbol>
+  <symbol id="i-sunrise" viewBox="0 0 24 24"><path d="M12 2v8"/><path d="m4.93 10.93 1.41 1.41"/><path d="M2 18h2"/><path d="M20 18h2"/><path d="m19.07 10.93-1.41 1.41"/><path d="M22 22H2"/><path d="m8 6 4-4 4 4"/><path d="M16 18a4 4 0 0 0-8 0"/></symbol>
+  <symbol id="i-footprints" viewBox="0 0 24 24"><path d="M4 16v-2.38C4 11.5 2.97 10.5 3 8c.03-2.72 1.49-6 4.5-6C9.37 2 10 3.8 10 5.5c0 3.11-2 5.66-2 8.68V16a2 2 0 1 1-4 0Z"/><path d="M20 20v-2.38c0-2.12 1.03-3.12 1-5.62-.03-2.720-1.490-6-4.500-6C14.63 6 14 7.8 14 9.5c0 3.11 2 5.66 2 8.68V20a2 2 0 1 0 4 0Z"/><path d="M16 17h4"/><path d="M4 13h4"/></symbol>
+  <symbol id="i-timer-off" viewBox="0 0 24 24"><path d="M10 2h4"/><path d="M4.6 11a8 8 0 0 0 1.7 8.7 8 8 0 0 0 8.7 1.7"/><path d="M7.4 7.4a8 8 0 0 1 10.3 1 8 8 0 0 1 .9 10.2"/><path d="m2 2 20 20"/><path d="M12 12v-2"/></symbol>
+  <symbol id="i-smartphone" viewBox="0 0 24 24"><rect width="14" height="20" x="5" y="2" rx="2" ry="2"/><path d="M12 18h.01"/></symbol>
+  <symbol id="i-lamp-ceiling" viewBox="0 0 24 24"><path d="M12 2v5"/><path d="M14.829 15.998a3 3 0 1 1-5.658 0"/><path d="M20.92 14.606A1 1 0 0 1 20 16H4a1 1 0 0 1-.92-1.394l3-7A1 1 0 0 1 7 7h10a1 1 0 0 1 .92.606z"/></symbol>
+  <symbol id="i-blinds" viewBox="0 0 24 24"><path d="M3 3h18"/><path d="M20 7H8"/><path d="M20 11H8"/><path d="M10 19h10"/><path d="M8 15h12"/><path d="M4 3v14"/><circle cx="4" cy="19" r="2"/></symbol>
+  <symbol id="i-egg-fried" viewBox="0 0 24 24"><circle cx="11.5" cy="12.5" r="3.5"/><path d="M3 8c0-3.5 2.5-6 6.5-6 5 0 4.83 3 7.5 5s5 2 5 6c0 4.5-2.5 6.5-7 6.5-2.5 0-2.5 2.5-6 2.5s-7-2-7-5.5c0-3 1.5-3 1.5-5C3.5 10 3 9 3 8Z"/></symbol>
+  <symbol id="i-heart-pulse" viewBox="0 0 24 24"><path d="M2 9.5a5.5 5.5 0 0 1 9.591-3.676.56.56 0 0 0 .818 0A5.49 5.49 0 0 1 22 9.5c0 2.29-1.5 4-3 5.5l-5.492 5.313a2 2 0 0 1-3 .019L5 15c-1.5-1.5-3-3.2-3-5.5"/><path d="M3.22 13H9.5l.5-1 2 4.5 2-7 1.5 3.5h5.27"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"/></symbol>
+</svg>
+
+<!-- COVER -->
+<div class="sheet-wrap"><section class="page cover divider">
+  <img class="logo" src="assets/care2sleep-logo.svg" alt="Care2Sleep">
+  <div class="head"><div class="chapno">Module 3</div><h1 class="display title">Resetting Your Body Clock</h1></div>
+  <div class="scene">
+    <img class="art" src="assets/cover.jpg" alt="A golden sun rising over soft hills on the left, a crescent moon and stars over purple hills on the right, and between them a round clock face, half day and half night, with a smiling pillow resting at its foot."></div>
+</section></div>
+
+<!-- CONTENTS (running foot, no running head) -->
+<div class="sheet-wrap"><section class="page" data-foot>
+  <div class="area">
+    <h2 class="toc-title">Contents</h2>
+    <a class="toc-row s12" href="#p-learn"><div class="t">What You Will Learn</div><div class="n"></div></a>
+    <a class="toc-row" href="#p-recap"><div class="t">Looking back at last week</div><div class="n"></div></a>
+    <a class="toc-row" href="#p-ch1"><div class="t"><small>Chapter 1</small>How the Sun Sets the Rhythm</div><div class="n"></div></a>
+    <a class="toc-row" href="#p-ch2"><div class="t"><small>Chapter 2</small>Sunrise: Starting the Day with Light</div><div class="n"></div></a>
+    <a class="toc-row" href="#p-ch3"><div class="t"><small>Chapter 3</small>The Day: Moving Through It</div><div class="n"></div></a>
+    <a class="toc-row" href="#p-ch4"><div class="t"><small>Chapter 4</small>Sunset: Turning the Lights Down at Night</div><div class="n"></div></a>
+    <a class="toc-row" href="#p-close"><div class="t">Bringing it all together</div><div class="n"></div></a>
+  </div>
+</section></div>
+
+<!-- MODULE OPENING -->
+<div class="sheet-wrap"><section class="page" id="p-learn" data-head="What You Will Learn" data-first-numbered>
+  <div class="area">
+    <h1 class="h1">Resetting Your Body Clock</h1>
+    <div class="panel deep learn-panel s72">
+      <h2 class="h2">What You Will Learn</h2>
+      <ul class="dots">
+        <li>What your body clock is, and how it shapes your energy across the day.</li>
+        <li>How light and movement keep it running on time.</li>
+        <li>Simple things you can do, from morning to night, to keep it on track.</li>
+      </ul>
+      <img class="peek" src="assets/pillow-awake-on-dark.svg" alt="" aria-hidden="true" style="right: 24pt; top: -64pt;">
+    </div>
+  </div>
+</section></div>
+
+<!-- LOOKING BACK AT LAST WEEK -->
+<div class="sheet-wrap"><section class="page" id="p-recap" data-head="Looking back at last week">
+  <div class="area">
+    <h2 class="h1">Looking back at last week</h2>
+    <h3 class="h2 s24">Previous Module Recap: Retraining Your Brain Where to Sleep</h3>
+    <p>Last week was all about associations! In particular, our brains learn sleep associations. <mark>Spending long periods awake in bed can teach the brain to link the bed with wakefulness, worry, or frustration, rather than sleep.</mark></p>
+    <figure class="s18"><img src="assets/recap-bed-sleep.jpg" alt="An empty bed, an arrow, then a woman sleeping peacefully, both inside the outline of a brain."></figure>
+    <p class="s18">The last module provided strategies to help strengthen the bed–sleep connection. These strategies included: <mark>Using the bed only for sleep, going to bed only when sleepy, and getting out of bed if you cannot sleep</mark>.</p>
+    <p>We also revisited night-time awakenings. Waking throughout the night can be normal. If sleep doesn’t come easily, <mark>focus on resting</mark> and <mark>use calm, supportive strategies</mark>, especially when supporting someone living with dementia who wakes at night.</p>
+  </div>
+</section></div>
+<div class="sheet-wrap"><section class="page" data-head="Looking back at last week">
+  <div class="area">
+    <div class="reflect">
+      <img class="who" src="assets/pillow-awake.svg" alt="" aria-hidden="true">
+      <div class="bubble tail"><svg class="ico" aria-hidden="true"><use href="#i-question"/></svg>
+        <p>What strategies worked well for you last week?</p></div>
+      <div class="lines" data-field="recap-1-worked-well" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    </div>
+    <div class="reflect s36">
+      <div class="bubble wide"><svg class="ico" aria-hidden="true"><use href="#i-question"/></svg>
+        <p>What challenges came up for you last week (big or small!)?</p></div>
+      <div class="lines" data-field="recap-2-challenges" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    </div>
+  </div>
+</section></div>
+
+<!-- CHAPTER 1 -->
+<div class="sheet-wrap"><section class="page divider" id="p-ch1">
+  <div class="head"><div class="chapno">Chapter 1</div><h2 class="h1">How the Sun Sets the Rhythm</h2></div>
+  <div class="scene"><svg class="wave" viewBox="0 -1 595.28 20" preserveAspectRatio="none" aria-hidden="true"><path/></svg>
+    <img class="art" src="assets/ch1-opener.jpg" alt="At sunrise, an older woman and her care partner stand together at a large window, the older woman pointing at the golden sun rising over soft hills."></div>
+</section></div>
+<div class="sheet-wrap"><section class="page" data-head="Chapter 1: How the Sun Sets the Rhythm">
+  <div class="area">
+    <h3 class="h2">What is the Clock?</h3>
+    <p>In the first module we introduced you to your Body Clock. Also known as our circadian rhythms, our internal body clock controls a range of bodily functions, including sleep-wake cycles, hormone production, appetite, and body temperature.</p>
+    <figure class="clock-fig s18">
+      <img src="assets/body-clock.jpg" alt="A round clock face, half bright blue sky with a sun and half night sky with a crescent moon and stars.">
+      <ul aria-label="Some of the functions the body clock controls">
+        <li><span class="disc"><svg class="ico" aria-hidden="true"><use href="#i-sun-moon"/></svg></span>sleep-wake cycles</li>
+        <li><span class="disc"><svg class="ico" aria-hidden="true"><use href="#i-flask-conical"/></svg></span>hormone production</li>
+        <li><span class="disc"><svg class="ico" aria-hidden="true"><use href="#i-utensils"/></svg></span>appetite</li>
+        <li><span class="disc"><svg class="ico" aria-hidden="true"><use href="#i-thermometer"/></svg></span>body temperature</li>
+      </ul>
+    </figure>
+    <p class="s18">Your body clock’s role is to keep you in tune with the environment by sending out signals that vary in strength across the <span class="nobr">24-hour</span> period. This means sending out signals to help you be awake during the day and sleep at night.</p>
+    <p>Typically, alerting signals build when we wake up, dip in the afternoon (more commonly the post-lunch slump), and gradually decline in the evening as the body prepares for sleep. Alertness is usually lowest during the night when we are asleep, because who wants to be up then! Having a consistent body clock will mean your energy levels may feel more predictable across the day.</p>
+  </div>
+</section></div>
+<div class="sheet-wrap"><section class="page" data-head="Chapter 1: How the Sun Sets the Rhythm">
+  <div class="area">
+    <figure class="painted-chart" role="img" aria-label="A painted line showing alertness across the day: it builds in the morning, dips in the afternoon at the post-lunch slump, gradually declines in the evening, and is lowest at night during sleep.">
+      <div class="pc-art"><img src="assets/alertness.jpg" alt="">
+        <span class="pc-ptr" style="left: 30%; height: 10.5%;"></span><span class="pc-lbl" style="left: 30%;">Alertness</span><span class="pc-ptr" style="left: 50.5%; height: 50.2%;"></span><span class="pc-lbl" style="left: 50.5%;">post-lunch slump</span><span class="pc-ptr pc-night" style="left: 84%; height: 61.7%;"></span><span class="pc-lbl pc-night" style="left: 84%;">sleep</span></div>
+      <div class="pc-axis" aria-hidden="true"><span style="left: 20%;">morning</span><span style="left: 50.5%;">afternoon</span><span style="left: 72%;">evening</span><span style="left: 89%;">night</span></div>
+    </figure>
+    <p class="s24">The strength of signals produced by the body clock can also change when someone has dementia, making sleep and wakefulness less predictable. This may contribute to irregular sleep-wake patterns or to confusion, restlessness or disorientation in the late afternoon or early evening, sometimes referred to as ‘sundowning’.Changes to the body clock can make it harder for the body to tell the difference between day and night. As a result, people may feel sleepy during the day, nap more often, or find themselves awake for longer periods during the night.</p>
+  </div>
+</section></div>
+<div class="sheet-wrap"><section class="page" data-head="Chapter 1: How the Sun Sets the Rhythm">
+  <div class="area">
+    <h3 class="h2">Resetting Your Clock</h3>
+    <p>Our body clock is mainly regulated by <mark>light</mark>. When our eyes sense light, it sends a powerful message to your brain to “wake up”. A consistent body clock can make you feel more alert and less tired.</p>
+    <figure class="scene s18"><img src="assets/day-night.jpg" alt="One home seen by day and by night: on the left a sunny kitchen with a man sitting at the table by the window, on the right the bedroom at night, with him asleep in bed under the moon."></figure>
+    <div class="panel deep s18"><div class="panel-row"><svg class="ico" style="color: var(--yellow-400)" aria-hidden="true"><use href="#i-sun"/></svg>
+      <p>The body clock is affected by light. Light tells us to “wake up”!</p></div></div>
+    <p class="s18">When our bodies are out of sync with the <span class="nobr">24-hour</span> clock we can feel physically and mentally exhausted, and a general sense of being “out of sorts”! A number of things can get us out of sync, such as shift work, jet lag, inconsistent sleep schedules, or exposure to bright light before bed. When our rhythms are disrupted this can lead to poorer overall health and potentially sleep disorders.</p>
+  </div>
+</section></div>
+<div class="sheet-wrap"><section class="page" data-head="Chapter 1: How the Sun Sets the Rhythm">
+  <div class="area">
+    <h3 class="h2">Light and Night Strategies</h3>
+    <p>A lot of the tools you’ll be learning about in this module come from a treatment approach called “light therapy”. Light therapy involves getting light at certain times of the day, usually through natural light or a specialised light box, and has been shown to improve mood in older adults and people living with dementia.</p>
+    <p>Light sends a powerful message to the body clock to “wake up” no matter what time of day or night you get it. One thing to note is that inconsistent light exposure equals inconsistent body clock signals. So, consistency is key, as best as you can!</p>
+    <figure class="painted-week s24" role="img" aria-label="A painted grid of seven rows, Monday to Sunday, each with four blocks: pale yellow morning, golden afternoon, dusky lilac evening and deep purple night, at the same times every day.">
+      <div class="pw-row"><div class="pw-days" aria-hidden="true"><span style="top: 8.8%;">Mon</span><span style="top: 22.6%;">Tue</span><span style="top: 36.4%;">Wed</span><span style="top: 50.2%;">Thu</span><span style="top: 63.9%;">Fri</span><span style="top: 77.6%;">Sat</span><span style="top: 91.4%;">Sun</span></div>
+        <div class="pw-art"><img src="assets/weekly.jpg" alt="">
+          <div class="pc-axis" aria-hidden="true"><span style="left: 14.4%;">morning</span><span style="left: 38.2%;">afternoon</span><span style="left: 61.9%;">evening</span><span style="left: 85.5%;">night</span></div></div></div>
+      <figcaption>Consistent light, consistent body clock signals</figcaption>
+    </figure>
+  </div>
+</section></div>
+
+<!-- CHAPTER 2 -->
+<div class="sheet-wrap"><section class="page divider" id="p-ch2">
+  <div class="head"><div class="chapno">Chapter 2</div><h2 class="h1">Sunrise: Starting the Day with Light</h2></div>
+  <div class="scene"><svg class="wave" viewBox="0 -1 595.28 20" preserveAspectRatio="none" aria-hidden="true"><path/></svg>
+    <img class="art" src="assets/ch2-opener.jpg" alt="Early in the morning, a care partner opens the bedroom curtains and sunlight floods in over an older woman, who sits on the edge of her bed smiling and stretching."></div>
+</section></div>
+<div class="sheet-wrap"><section class="page" data-head="Chapter 2: Sunrise: Starting the Day with Light">
+  <div class="area">
+    <h3 class="h2">Mornings and Daytime</h3>
+    <p>Light is the strongest signal your body clock gets. Here is why morning light works, and what you can do. As the most important external signal for our body clock is light, we can use this to help us reset the clock each day.</p>
+    <p>Bright light as soon as you wake up <mark>in the morning</mark> can help make you feel less groggy.</p>
+    <p class="list-lead s18">Some of the ways people get light are by:</p>
+    <div class="path s18">
+      
+      <ul>
+        <li><span class="stop"><svg class="ico" aria-hidden="true"><use href="#i-lamp-ceiling"/></svg></span><p>Turning on bright ceiling lights</p></li>
+        <li><span class="stop"><svg class="ico" aria-hidden="true"><use href="#i-blinds"/></svg></span><p>Opening the blinds</p></li>
+        <li><span class="stop"><svg class="ico" aria-hidden="true"><use href="#i-footprints"/></svg></span><p>Heading outside for a walk</p></li>
+        <li><span class="stop"><svg class="ico" aria-hidden="true"><use href="#i-egg-fried"/></svg></span><p>Sitting by a window to eat breakfast</p></li>
+      </ul>
+    </div>
+  </div>
+</section></div>
+<div class="sheet-wrap"><section class="page" data-head="Chapter 2: Sunrise: Starting the Day with Light">
+  <div class="area">
+    <p>But what if the problem is waking too early? If you get light <mark>too early</mark> in the morning (more than 2 hours before your usual wake-up time), this could make you get up earlier the next day. So, if getting up too early is a problem for you, you could avoid getting bright light until the time you’d like to get up.</p>
+    <div class="reflect s48">
+      <img class="who" src="assets/pillow-awake.svg" alt="" aria-hidden="true">
+      <div class="bubble tail"><svg class="ico" aria-hidden="true"><use href="#i-question"/></svg>
+        <p>What are some ways that light strategies could fit into your day-to-day life?</p></div>
+      <div class="lines" data-field="ch2-light-strategies-fit" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    </div>
+  </div>
+</section></div>
+
+<!-- CHAPTER 3 -->
+<div class="sheet-wrap"><section class="page divider" id="p-ch3">
+  <div class="head"><div class="chapno">Chapter 3</div><h2 class="h1">The Day: Moving Through It</h2></div>
+  <div class="scene"><svg class="wave" viewBox="0 -1 595.28 20" preserveAspectRatio="none" aria-hidden="true"><path/></svg>
+    <img class="art" src="assets/ch3-opener.jpg" alt="On a sunny day, an older woman and her care partner walk arm in arm along a garden path, the older woman carrying a small watering can."></div>
+</section></div>
+<div class="sheet-wrap"><section class="page" data-head="Chapter 3: The Day: Moving Through It">
+  <div class="area">
+    <p>Bright light <mark>during the day</mark> can also help to boost your body clock, mood, and alertness. Aim to get <mark>natural light</mark> during the day by stepping outside or just being in a <mark>light-filled area</mark>, particularly if you are feeling drowsy or groggy. Going outside isn't always possible, so sitting near a bright window or spending time in the brightest room of the house can also help.</p>
+    <p>Gaining light exposure when you’re feeling groggy during the day may boost your alertness.</p>
+    <div class="panel pale s18"><div class="panel-row"><svg class="ico" style="color: var(--purple-500)" aria-hidden="true"><use href="#i-sunrise"/></svg>
+      <p>Having bright light in the mornings and consistent natural light throughout the day can help our brains know to be alert during the day. It will also help you get to sleep earlier in the evenings.</p></div></div>
+    <p class="s18">For people living with dementia, making daytime and night-time feel more distinct through regular light exposure can help reinforce the difference between being awake during the day and sleeping at night.</p>
+    <h3 class="h2 s36">Staying Active</h3>
+    <p>Movement works on the body clock too, and it does not take much. Here is why it helps, and what you can do.</p>
+    <p>Physical activity is related to a range of physical and mental health benefits in all people, including for people living with dementia. And it is known to impact the body clock and sleep!</p>
+    <p>Physical activity can help provide structure to the day, support mood, and reduce long periods of sitting or sleeping during the day, all of which can help strengthen the body's sleep-wake rhythm.</p>
+  </div>
+</section></div>
+<div class="sheet-wrap"><section class="page" data-head="Chapter 3: The Day: Moving Through It">
+  <div class="area">
+    <p><mark>Exercise of around 30 minutes a day</mark> has been associated with <mark>better sleep quality</mark> in people living with dementia, among other benefits such as <mark>better heart health</mark>. Some people get a little intimidated by the word “exercise”, but this really can be any type of activity that gets you moving! The best activity is one that is enjoyable, safe, and suited to the person's abilities.</p>
+    <p>Physical activity also doesn't need to happen all at once. Break movement into several short sessions throughout the day and build it into existing routines (walking during appointments, housework, gardening).</p>
+    <figure class="trio s18">
+      <img src="assets/move-walking.jpg" alt="An older woman in a golden cardigan walking briskly along a path with her handbag.">
+      <img src="assets/move-housework.jpg" alt="The same woman hanging a towel on a washing line, a laundry basket at her feet.">
+      <img src="assets/move-gardening.jpg" alt="The same woman watering seedlings in a small garden bed.">
+    </figure>
+    <p class="s18">The focus should be on consistency rather than intensity. Exercise can be any form of movement! This includes walking, swimming, cycling, gardening and dancing.</p>
+    <ul class="dots s12">
+      <li>Aim to get around 30 minutes a day</li>
+      <li>You might like to pair exercise and natural light, like walking outdoors or doing gardening when the sun is up</li>
+    </ul>
+    <div class="panel deep s24"><div class="panel-row"><svg class="ico" style="color: var(--yellow-400)" aria-hidden="true"><use href="#i-heart-pulse"/></svg>
+      <p>30 minutes of exercise a day is associated with better sleep, mood and health outcomes. A morning walk could be a great way to get light and exercise at the same time.</p></div></div>
+  </div>
+</section></div>
+<div class="sheet-wrap"><section class="page" data-head="Chapter 3: The Day: Moving Through It">
+  <div class="area">
+    <div class="reflect">
+      <img class="who" src="assets/pillow-awake.svg" alt="" aria-hidden="true">
+      <div class="bubble tail"><svg class="ico" aria-hidden="true"><use href="#i-question"/></svg>
+        <p>What are some of the things that you enjoy to keep your body active?</p></div>
+      <div class="lines" data-field="ch3-enjoy-active" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    </div>
+    <div class="reflect s36">
+      <div class="bubble wide"><svg class="ico" aria-hidden="true"><use href="#i-question"/></svg>
+        <p>What are some of the benefits you notice, such as your mood, energy levels or overall health, when you are active?</p></div>
+      <div class="lines" data-field="ch3-benefits-active" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    </div>
+  </div>
+</section></div>
+<div class="sheet-wrap"><section class="page" data-head="Chapter 3: The Day: Moving Through It">
+  <div class="area">
+    <p>Just like bright light at night can interfere with your clock, so can exercise close to bedtime. Try to <mark>avoid intense exercise within 2 hours of bedtime</mark> to reduce any impact on sleep. Gentle stretching, slow walking, or other relaxing movement is usually fine if it feels comfortable and helps you unwind before bed.</p>
+    <div class="panel pale s18"><div class="panel-row"><svg class="ico" style="color: var(--purple-500)" aria-hidden="true"><use href="#i-timer-off"/></svg>
+      <p>Avoid intense exercise within 2 hours of bedtime.</p></div></div>
+    <p class="s18">Additionally, regular daily routines, such as eating meals at similar times, spending time with others, and engagement in enjoyable activities, can also help reinforce your body's natural sleep-wake rhythm.</p>
+  </div>
+</section></div>
+
+<!-- CHAPTER 4 -->
+<div class="sheet-wrap"><section class="page divider" id="p-ch4">
+  <div class="head"><div class="chapno">Chapter 4</div><h2 class="h1">Sunset: Turning the Lights Down at Night</h2></div>
+  <div class="scene"><svg class="wave" viewBox="0 -1 595.28 20" preserveAspectRatio="none" aria-hidden="true"><path/></svg>
+    <img class="art" src="assets/ch4-opener.jpg" alt="In the evening, an older woman and her care partner sit together on a sofa by the warm light of a lamp, a crescent moon in the window behind them, as the care partner reads aloud."></div>
+</section></div>
+<div class="sheet-wrap"><section class="page" data-head="Chapter 4: Sunset: Turning the Lights Down at Night">
+  <div class="area">
+    <h3 class="h2">Night Light</h3>
+    <p>The same signal that wakes you in the morning can keep you awake at night. Here is why, and what you can do. Bright light within <span class="nobr">2 to 3 hours</span> of bedtime can make it harder to get to sleep at night. This is because the light signals to our brain that it should stay awake.</p>
+    <p>Electronic devices (e.g., phones, laptops, etc.) emit blue light which interferes with our body clock and sleep. It suppresses the sleep hormone melatonin, which can make it harder to get to sleep.</p>
+    <figure class="scene s18"><img src="assets/room-or-screens.jpg" alt="Two evening scenes side by side: a table lamp glowing softly beside an armchair, and a television screen glowing bright blue."></figure>
+  </div>
+</section></div>
+<div class="sheet-wrap"><section class="page" data-head="Chapter 4: Sunset: Turning the Lights Down at Night">
+  <div class="area">
+        <div class="reflect">
+      <img class="who" src="assets/pillow-awake.svg" alt="" aria-hidden="true">
+      <div class="bubble tail"><svg class="ico" aria-hidden="true"><use href="#i-question"/></svg>
+        <p>How does light affect you, including device use at bedtime?</p></div>
+      <div class="lines" data-field="ch4-light-affects-you" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+    </div>
+    <p class="list-lead s24">What can you do in the evenings to help boost your body clock?</p>
+    <ul class="habits fixed wide s6">
+      <li><img src="assets/evening-dim-lights.jpg" alt="A table lamp glowing softly on a small table in the evening."><p>Dim the lights or use softer lighting/lamps instead of harsh ceiling lights</p></li>
+      <li><img src="assets/evening-devices.jpg" alt="A phone and a tablet glowing blue, crossed out."><p>Avoid electronic device use <span class="nobr">1 to 2 hours</span> before bedtime</p></li>
+      <li><img src="assets/evening-night-mode.jpg" alt="Hands holding a phone whose screen glows a warm orange night-mode colour."><p>If you need to use devices, use night mode or blue-light blocking apps (like “flux”)</p></li>
+      <li><img src="assets/evening-relax.jpg" alt="An older woman relaxing in an armchair, listening to music playing from a phone on the side table."><p>Opt for relaxing activities that don’t rely on strong artificial lights. You might like to read or listen to music or a podcast instead.</p></li>
+    </ul>
+  </div>
+</section></div>
+<div class="sheet-wrap"><section class="page" data-head="Chapter 4: Sunset: Turning the Lights Down at Night">
+  <div class="area">
+    <p>If the person you care for experiences ‘sundowning’, paying attention to individual patterns can help you work out what is most helpful. For some, it could help to minimise bright lights or noise during this period too. Alternatively, if ‘sundowning’ is triggered by low light, you could make adjustments and make sure that there is sufficient lighting to reduce any trip hazards.</p>
+    <p class="list-lead s18">If people experience sundowning, the following could also help:</p>
+    <ul class="dots">
+      <li>Having a short nap in the early afternoon (if they are fatigued)</li>
+      <li>Familiar activities like an outdoors walk in the evening</li>
+    </ul>
+    <div class="panel deep s24"><div class="panel-row"><svg class="ico" style="color: var(--yellow-400)" aria-hidden="true"><use href="#i-smartphone"/></svg>
+      <p>Avoid using devices at least 2 hours before bedtime as this can interfere with your sleep. If you must use them, use the night mode filter. Instead of harsh, bright lights at night-time, aim for dim lights, lamps, or a nightlight.</p></div></div>
+    <p class="s24">If you are trying to delay your bedtime or get up later in the morning, bright light closer to bedtime can be helpful. However, if you don’t want to delay your sleep/wake times (or want to go to sleep earlier), avoid light close to bedtime.</p>
+    <div class="panel pale s18"><div class="panel-row"><svg class="ico" style="color: var(--purple-500)" aria-hidden="true"><use href="#i-moon"/></svg>
+      <p>Aim for natural light in the morning and daytime. Avoid bright lights at night to reduce body clock interference.</p></div></div>
+  </div>
+</section></div>
+<div class="sheet-wrap"><section class="page" data-head="Chapter 4: Sunset: Turning the Lights Down at Night">
+  <div class="area">
+    <div class="reflect">
+      <img class="who" src="assets/pillow-awake.svg" alt="" aria-hidden="true">
+      <div class="bubble tail"><svg class="ico" aria-hidden="true"><use href="#i-question"/></svg>
+        <p>Do you have any other ideas of how you might make use of light and night strategies?</p></div>
+      <div class="lines" data-field="ch4-other-ideas" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    </div>
+  </div>
+</section></div>
+
+<!-- BRINGING IT ALL TOGETHER -->
+<div class="sheet-wrap"><section class="page" id="p-close" data-head="Bringing it all together">
+  <div class="area">
+    <h2 class="h1">Bringing it all together</h2>
+    <div class="panel lilac s24">
+      <p class="list-lead">In this module we discussed the following key strategies:</p>
+      <ul class="dots">
+        <li>Aim to get bright light in the mornings and consistent natural light throughout the day.</li>
+        <li>Avoid bright light within <span class="nobr">2 to 3 hours</span> of bedtime.</li>
+        <li>Dim the lights or use softer lighting/lamps instead of harsh ceiling lights.</li>
+        <li>Avoid electronic device use <span class="nobr">1 to 2 hours</span> before bedtime.</li>
+        <li>If you need to use devices, use night mode or blue-light blocking apps (like “f.lux”).</li>
+        <li>Opt for relaxing activities that don’t rely on strong artificial lights.</li>
+        <li>Exercise around 30 minutes a day.</li>
+        <li>Avoid intense exercise within 2 hours of bedtime.</li>
+      </ul>
+    </div>
+    <div class="reflect s24">
+      <div class="bubble wide"><svg class="ico" aria-hidden="true"><use href="#i-question"/></svg><p>Thinking about all of the tips you’ve learned today with light, night and activity, what changes are you going to make this week?</p></div>
+      <div class="lines" data-field="close-1-changes-this-week" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+    </div>
+  </div>
+</section></div>
+<div class="sheet-wrap"><section class="page" data-head="Bringing it all together">
+  <div class="area">
+    <div class="reflect">
+      <div class="bubble wide"><svg class="ico" aria-hidden="true"><use href="#i-question"/></svg><p>How might you use some of the strategies discussed in today’s module to support the person you’re caring for?</p></div>
+      <div class="lines" data-field="close-2-support-person" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    </div>
+    <div class="reflect s36">
+      <div class="bubble wide"><svg class="ico" aria-hidden="true"><use href="#i-question"/></svg><p>Can you think of any obstacles that might come up in making these changes, and what could be done if they arise?</p></div>
+      <div class="lines" data-field="close-3-obstacles" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    </div>
+  </div>
+</section></div>
+<div class="sheet-wrap"><section class="page" data-head="Bringing it all together">
+  <div class="area">
+    <div class="reflect">
+      <div class="bubble wide"><svg class="ico" aria-hidden="true"><use href="#i-question"/></svg><p>Do you have any questions about the things you have learnt?</p></div>
+      <div class="lines" data-field="close-4-questions-learnt" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    </div>
+    <div class="reflect s36">
+      <div class="bubble wide"><svg class="ico" aria-hidden="true"><use href="#i-question"/></svg><p>Do you have any questions for your coach?</p></div>
+      <div class="lines" data-field="close-5-questions-coach" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    </div>
+  </div>
+</section></div>
+
+<!-- BACK PAGE -->
+<div class="sheet-wrap"><section class="page back">  <!-- no running head, foot or number -->
+  <img class="logo-c" src="assets/care2sleep-logo.svg" alt="Care2Sleep">
+  <div class="bottom">
+    <div class="left">
+      <div>
+        <p class="partners-label contact-label">Contact us:</p>
+        <p class="contact">research.team@care2sleep.example.au</p>  <!-- PLACEHOLDER email: the user will supply the real one -->
+      </div>
+      <div>
+      <p class="partners-label">Project Partners:</p>
+      <div class="partners">
+        <img src="../../Resource shell/monash-university-black.svg" alt="Monash University" style="width: 84pt;">
+        <img src="../../Resource shell/dementia-australia-logo.svg" alt="Dementia Australia" style="width: 98pt;">
+      </div>
+      </div>
+    </div>
+    <div class="qr">
+      <img class="qr-code" src="../../Resource shell/qr-project-website.svg" alt="QR code linking to the project website">  <!-- PLACEHOLDER: encodes https://example.com/care2sleep -->
+      <p>Scan to visit the project website</p>
+    </div>
+  </div>
+</section></div>
+
+<script>
+  const PAGE_W = 595.28;
+  const pages = [...document.querySelectorAll('.page')];
+  // page 1 is "What You Will Learn": cover and contents are front matter, unnumbered
+  const first = pages.indexOf(document.querySelector('[data-first-numbered]'));
+  const pageNo = pg => pages.indexOf(pg) - first + 1;
+  pages.forEach((pg, i) => {
+    // running head + page-number tab on text pages
+    if (pg.dataset.head) {
+      const r = document.createElement('div'); r.className = 'running';
+      r.innerHTML = `<span></span><span class="pno">${pageNo(pg)}</span>`;
+      r.firstChild.textContent = pg.dataset.head;
+      pg.prepend(r);
+    }
+    // running foot on every text page, plus the contents
+    if (pg.dataset.head || pg.hasAttribute('data-foot')) {
+      const f = document.createElement('div'); f.className = 'foot';
+      f.innerHTML = '<span>Care2Sleep</span><span>Module 3</span>';
+      pg.append(f);
+    }
+    // grid overlay (G)
+    const g = document.createElement('div'); g.className = 'grid-overlay';
+    g.innerHTML = '<div class="cols">' + '<i></i>'.repeat(12) + '</div><div class="base"></div>';
+    pg.append(g);
+  });
+  // contents numbers come from the real page order
+  document.querySelectorAll('.toc-row').forEach(a => {
+    const t = document.querySelector(a.getAttribute('href'));
+    a.querySelector('.n').textContent = pageNo(t);
+  });
+  // chapter opener wave: 3.5 even crests, 18pt crest to trough (the cover has none)
+  const wave = (P, A) => { let d = 'M0,-1';
+    for (let x = 0; x <= PAGE_W + 2; x += 2) d += ` L${x.toFixed(1)},${(A / 2 * (1 - Math.cos(2 * Math.PI * x / P))).toFixed(2)}`;
+    return d + ` L${(PAGE_W + 4).toFixed(1)},-1 Z`; };
+  document.querySelectorAll('.divider:not(.cover) .wave path').forEach(p => p.setAttribute('d', wave(170, 18)));
+  // dotted flow: one dot exactly on each end
+  document.querySelectorAll('.flow-line path.dots').forEach(pth => {
+    const len = pth.getTotalLength(), n = Math.max(1, Math.round(len / 7));
+    pth.style.strokeDasharray = `0 ${len / n}`;
+  });
+  document.addEventListener('keydown', e => { if (e.key === 'g' || e.key === 'G') document.body.classList.toggle('show-grid'); });
+  // opener title sits 64pt above the painting's wave; overflow check on text pages
+  const settle = () => {
+    document.querySelectorAll('.divider:not(.cover)').forEach(pg => {
+      const art = pg.querySelector('.art'), head = pg.querySelector('.head');
+      const pt = pg.getBoundingClientRect().width / PAGE_W;
+      head.style.bottom = (art.getBoundingClientRect().height / pt + 64) + 'pt';
+    });
+    document.querySelectorAll('.page .area').forEach(a => {
+      const last = a.lastElementChild; if (!last) return;
+      const over = last.getBoundingClientRect().bottom - a.getBoundingClientRect().bottom;
+      const pg = a.closest('.page'); pg.dataset.over = Math.round(over);
+      pg.classList.toggle('overflow', over > 1);
+    });
+  };
+  Promise.all([document.fonts.ready, ...[...document.images].map(im => im.complete ? 0 : new Promise(r => { im.onload = im.onerror = r; }))]).then(settle);
+</script>
+</body>
+</html>

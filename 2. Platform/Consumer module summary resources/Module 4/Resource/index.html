@@ -1,0 +1,927 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Setting the Stage for Sleep</title>
+<style>
+/* ==========================================================================
+   MODULE 4 RESOURCE — built on the Module 3 resource (Module 3/Resource/index.html)
+   and the Module 4 source text. Pictures: Dyads Figma storyboard shots the source names, the rest painted to match.
+   Design direction: ../../Design direction/design direction.md
+
+   GRID (pt)  A4 595.28 x 841.89 · margins 54 · text area from 72pt, 487.28 x 702
+              12 cols, 12 gutter (col 29.607) · baseline 6 · body 13/18
+   Page numbers and contents numbers are generated from page order (script at end).
+   ========================================================================== */
+
+@font-face { font-family: "Atkinson"; src: url(assets/atkinson.woff2) format("woff2"); font-weight: 200 800; }
+@font-face { font-family: "Inter"; src: url(assets/inter.woff2) format("woff2"); font-weight: 100 900; }
+@font-face { font-family: "Inter"; src: url(assets/inter-italic.woff2) format("woff2"); font-weight: 100 900; font-style: italic; }
+
+:root {
+  --purple-50: #f3efff; --purple-200: #e4d6ff; --purple-300: #c2a3ff; --purple-400: #a070ff;
+  --purple-500: #3a00ad; --purple-900: #200061;
+  --yellow-50: #fff8e5; --yellow-100: #fff0cc; --yellow-200: #ffe299; --yellow-400: #ffcc4d;
+  --canvas: #ffffff; --ink: #1a1a1a; --ink-muted: #333333; --hairline: #e0e0e0; --ink-faint: #6d6d6d;
+  --highlight: #ffdd75; --radius: 8pt;
+  --m: 54pt; --top: 72pt; --area-h: 702pt; --col: 29.607pt; --gut: 12pt;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+/* viewer (not part of the document) */
+html, body { background: #d9d6d2; }
+body { font-family: "Inter", system-ui, sans-serif; color: var(--ink); padding: 40px 16px 96px; }
+.sheet-wrap { width: 595.28pt; margin: 0 auto 40px; }
+
+/* the page */
+.page { position: relative; width: 595.28pt; height: 841.89pt; overflow: hidden; background: var(--canvas);
+  box-shadow: 0 2px 4px rgba(0,0,0,.08), 0 12px 32px rgba(0,0,0,.14); }
+.area { position: absolute; left: var(--m); top: var(--top); width: 487.28pt; height: var(--area-h);
+  display: grid; grid-template-columns: repeat(12, var(--col)); column-gap: var(--gut); align-content: start; }
+.area > * { grid-column: 1 / 13; }
+
+/* running head + page-number tab */
+.running { position: absolute; left: var(--m); right: var(--m); top: 24pt; height: 12pt;
+  font: 500 10pt/12pt Inter, sans-serif; color: var(--ink-faint); }
+.running::after { content: ""; position: absolute; left: 0; right: 42pt; top: 18pt; height: .75pt; background: var(--hairline); }
+.running .pno { position: absolute; right: 0; top: -24pt; width: 30pt; height: 46pt; padding-bottom: 9pt;
+  display: flex; align-items: flex-end; justify-content: center; background: var(--purple-500); color: #fff;
+  border-radius: 0 0 15pt 15pt; font: 600 11pt/12pt Inter, sans-serif; font-variant-numeric: tabular-nums; }
+
+/* running foot: mirrors the head. Grey hairline, then "Care2Sleep" left and "Module 1" right under it;
+   the text sits 24pt from the page bottom, as the head's sits 24pt from the top */
+.foot { position: absolute; left: var(--m); right: var(--m); bottom: 24pt; padding-top: 6pt; border-top: .75pt solid var(--hairline);
+  display: flex; justify-content: space-between;
+  font: 500 10pt/12pt Inter, sans-serif; color: var(--ink-faint); }
+
+/* type scale */
+.display { font: 700 48pt/54pt Atkinson, sans-serif; color: var(--purple-500); letter-spacing: -.01em; text-wrap: balance; }
+.h1 { font: 700 36pt/42pt Atkinson, sans-serif; color: var(--purple-500); letter-spacing: -.01em; text-wrap: balance; }
+.h2 { font: 700 22pt/30pt Atkinson, sans-serif; color: var(--purple-500); text-wrap: balance; margin-bottom: 6pt; }
+.h2 + .lead { margin-top: -6pt; }
+.lead { font: 400 15pt/24pt Inter, sans-serif; color: var(--purple-900); text-wrap: pretty; margin-bottom: 12pt; }
+p, li { font: 400 13pt/18pt Inter, sans-serif; color: var(--ink); text-wrap: pretty; hyphens: manual; orphans: 2; widows: 2; }
+p + p { margin-top: 12pt; }
+.eyebrow { font: 700 12pt/18pt Atkinson, sans-serif; color: var(--purple-500); letter-spacing: .02em; }
+mark { background: var(--highlight); color: inherit; font-weight: inherit; padding: .06em .22em; margin: 0 -.06em;
+  border-radius: .17em; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
+
+.s6 { margin-top: 6pt; } .s12 { margin-top: 12pt; } .s18 { margin-top: 18pt; } .s24 { margin-top: 24pt; }
+.s36 { margin-top: 36pt; } .s48 { margin-top: 48pt; } .s72 { margin-top: 72pt; }
+
+/* lists */
+ul.dots { list-style: none; }
+ul.dots li { position: relative; padding-left: 18pt; }
+ul.dots li + li { margin-top: 6pt; }
+ul.dots li::before { content: ""; position: absolute; left: 2pt; top: 6pt; width: 6pt; height: 6pt; border-radius: 50%; background: var(--purple-500); }
+ul.dots.roomy li + li { margin-top: 12pt; }
+.dots.two-col { display: grid; grid-template-columns: 1fr 1fr; column-gap: 24pt; row-gap: 12pt; align-items: start; }
+.dots.two-col li + li { margin-top: 0; }
+.list-lead { font: 700 13pt/18pt Atkinson, sans-serif; color: var(--purple-500); margin-bottom: 6pt; }
+
+/* panels */
+.panel { padding: 18pt 24pt; border-radius: var(--radius); }
+.panel p { font: 600 14pt/24pt Atkinson, sans-serif; }
+.panel .list-lead { font: 700 13pt/18pt Atkinson, sans-serif; }
+.panel.deep { background: var(--purple-500); }
+.panel.deep p { color: #fff; }
+.panel.deep mark { color: var(--purple-900); }
+.panel.pale { background: var(--yellow-100); }
+.panel.pale p, .panel.pale li { color: var(--purple-900); }
+.panel.lilac { background: var(--purple-50); }
+.panel-row { display: grid; grid-template-columns: 24pt 1fr; column-gap: 12pt; align-items: start; }
+.panel p + p { margin-top: 6pt; }
+.panel .dots { margin-top: 6pt; }
+
+.ico { width: 24pt; height: 24pt; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
+/* figures */
+figure { margin: 0; }
+figure img { display: block; width: 100%; height: auto; }
+figure.fig-panel { background: var(--purple-50); border-radius: var(--radius); padding: 18pt; display: flex; justify-content: center; }
+figure.fig-panel img { width: auto; height: 100%; object-fit: contain; }
+figure.trio { display: grid; grid-template-columns: repeat(3, 1fr); column-gap: 12pt; }
+
+/* NREM stages: zig-zag pictures joined by a dotted curve with arrows */
+.stage-flow { position: relative; height: 492pt; }
+.stage-flow .flow-line { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.stage-flow .flow-line path.dots { fill: none; stroke: var(--purple-400); stroke-width: 2.5; stroke-linecap: round; stroke-dasharray: 0 7; }
+.stage-flow .flow-line marker path { fill: var(--purple-400); stroke: none; }
+.stage-flow ol { list-style: none; display: grid; grid-template-rows: repeat(3, 144pt); row-gap: 30pt; }
+.stage-flow li { display: grid; column-gap: 24pt; align-items: center; }
+.stage-flow li.pic-left { grid-template-columns: 132pt 1fr; }
+.stage-flow li.pic-right { grid-template-columns: 1fr 132pt; }
+.stage-flow li.pic-right img { order: 2; }
+.stage-flow .stage-title { font: 700 16pt/24pt Atkinson, sans-serif; color: var(--purple-500); margin-bottom: 6pt; }
+.stage-flow img { width: 132pt; height: 132pt; object-fit: contain; position: relative; }
+
+/* the three ingredients: titled rows, each with its own icon */
+.ingr { display: grid; grid-template-columns: 24pt 1fr; column-gap: 18pt; padding: 18pt 0 17.25pt; border-bottom: .75pt solid var(--purple-200); }
+.ingr:first-of-type { border-top: .75pt solid var(--purple-200); }
+.ingr:not(:has(+ .ingr)) { border-bottom: 0; }  /* last row: no bottom stroke */
+.ingr .ico { color: var(--purple-500); }
+.ingr .ttl { font: 700 16pt/24pt Atkinson, sans-serif; color: var(--purple-500); }
+.ingr p { margin-top: 0; }
+
+/* grid overlay (press G) */
+.grid-overlay { position: absolute; inset: 0; pointer-events: none; display: none; z-index: 5; }
+body.show-grid .grid-overlay { display: block; }
+.grid-overlay .cols { position: absolute; left: var(--m); top: var(--top); width: 487.28pt; height: var(--area-h);
+  display: grid; grid-template-columns: repeat(12, var(--col)); column-gap: var(--gut); }
+.grid-overlay .cols i { background: rgba(255,80,120,.09); border-left: .5pt solid rgba(255,80,120,.35); border-right: .5pt solid rgba(255,80,120,.35); }
+.grid-overlay .base { position: absolute; left: 0; right: 0; top: var(--top); height: var(--area-h);
+  background-image: repeating-linear-gradient(to bottom, transparent 0, transparent 17.5pt, rgba(0,150,255,.45) 17.5pt, rgba(0,150,255,.45) 18pt),
+    repeating-linear-gradient(to bottom, transparent 0, transparent 5.6pt, rgba(0,150,255,.14) 5.6pt, rgba(0,150,255,.14) 6pt); }
+
+/* COVER */
+.cover .logo { position: absolute; left: var(--m); top: var(--m); width: 120pt; height: auto; }
+/* COVER (ref-12): one frame. The painting's white paper IS the page: it fills the page bottom edge to
+   edge, no wave, no border, and the logos, "Module N" and title are laid over its open white top. */
+.cover.divider { --tint: var(--canvas); }
+.cover .title { margin-top: 18pt; font-size: 54pt; line-height: 60pt; }
+.cover .head { top: 150pt; z-index: 2; }   /* left-aligned, laid over the painting's open white paper */
+.cover .logo { z-index: 2; }
+
+/* CONTENTS */
+.toc-title { font: 700 36pt/42pt Atkinson, sans-serif; color: var(--purple-500); padding-bottom: 18pt; border-bottom: 1.5pt solid var(--purple-500); }
+.toc-row { align-items: start;  /* no min-height: every row ends 12pt below its title, label or not */ display: grid; grid-template-columns: 36pt 1fr; column-gap: 12pt; padding: 24pt 0 23.25pt; border-bottom: .75pt solid var(--purple-200); color: inherit; text-decoration: none; }
+.toc-row:last-child { border-bottom: 0; }  /* the last row of a ruled list never has a bottom stroke */
+.toc-row .t { grid-column: 2; font: 600 16pt/24pt Atkinson, sans-serif; color: var(--purple-500); }
+.toc-row .t small { display: block; font: 600 11pt/18pt Inter, sans-serif; color: var(--purple-900); opacity: .75; letter-spacing: .02em; }
+.toc-row .n { grid-row: 1; grid-column: 1; font: 600 16pt/24pt Atkinson, sans-serif; color: var(--purple-500); font-variant-numeric: tabular-nums; }
+
+/* OPENING */
+.learn-panel { position: relative; padding: 30pt 30pt 36pt; }
+.learn-panel .h2 { color: #fff; }
+.learn-panel ul.dots li { color: #fff; font: 500 13pt/24pt Inter, sans-serif; }
+.learn-panel ul.dots li::before { background: var(--yellow-400); top: 9pt; }
+.learn-panel ul.dots li + li { margin-top: 12pt; }
+.peek { position: absolute; width: 108pt; }
+
+/* CHAPTER OPENER: tint page, title just above the painting's wave edge */
+.divider { --tint: var(--purple-50); background: var(--tint); }
+.divider.warm { --tint: var(--yellow-50); }
+.divider .head { position: absolute; left: var(--m); width: 487.28pt; }   /* bottom set per page: painting height + 64pt */
+.divider .chapno { font: 700 18pt/24pt Atkinson, sans-serif; color: var(--purple-500); }
+.divider .h1 { margin-top: 18pt; font-size: 60pt; line-height: 66pt; }
+.divider .scene { position: absolute; left: 0; right: 0; bottom: 0; }
+.divider .scene .art { display: block; width: 100%; height: auto; }
+.divider .scene .wave { position: absolute; z-index: 1; top: -1pt; left: 0; width: 100%; height: 20pt; }
+.divider .scene .wave path { fill: var(--tint); }
+
+/* REFLECTION: pillow + bubble, full-width write-in lines */
+.reflect { display: grid; grid-template-columns: repeat(12, var(--col)); column-gap: var(--gut); }
+.bubble { position: relative; grid-column: 4 / 13; background: var(--purple-50); padding: 18pt 24pt 18pt 66pt; border-radius: var(--radius); }
+.bubble.tail::before { content: ""; position: absolute; left: -14pt; bottom: 18pt; width: 30pt; height: 24pt; background: var(--purple-50);
+  clip-path: polygon(100% 0, 0 70%, 100% 100%); }
+.bubble.wide { grid-column: 1 / 13; }
+.bubble .ico { position: absolute; left: 24pt; top: 18pt; color: var(--purple-500); }
+.bubble p { font: 700 15pt/24pt Atkinson, sans-serif; color: var(--purple-500); }
+.reflect .who { grid-column: 1 / 4; align-self: end; width: 100%; }
+.lines { grid-column: 1 / 13; margin-top: 12pt; }
+.lines i { display: block; height: 30pt; border-bottom: 1pt solid var(--purple-300); }
+
+/* BACK PAGE: Care2Sleep logo centred; partners bottom left, QR bottom right */
+.page.back { background: var(--yellow-50); }
+.back .logo-c { position: absolute; left: 50%; top: calc(50% - 96pt); width: 240pt; transform: translate(-50%, -50%); }  /* centred, lifted 96pt */
+.back .bottom { position: absolute; left: var(--m); right: var(--m); bottom: var(--m); display: flex; justify-content: space-between; align-items: stretch; gap: 24pt; }
+.back .left { display: flex; flex-direction: column; justify-content: space-between; }  /* Contact us on the QR's top line, partners on its bottom line */
+.back .contact { font: 400 13pt/18pt Inter, sans-serif; color: var(--ink); margin-top: 0 !important; }  /* directly under its label */
+.back .partners-label { font: 700 12pt/18pt Atkinson, sans-serif; color: var(--purple-500); margin-bottom: 12pt; }
+.back .contact-label { margin-bottom: 0; }
+.back .partners { display: flex; align-items: center; gap: 24pt; }
+.back .partners img { display: block; height: auto; }
+.back .qr { width: 96pt; }
+.back .qr img { display: block; width: 96pt; height: 96pt; }
+.back .qr p { margin-top: 6pt; font: 500 10pt/12pt Inter, sans-serif; color: var(--ink-muted); text-wrap: balance; text-align: center; }  /* centred under the code: user's exception to left-align */
+
+.nobr { white-space: nowrap; }
+.page.overflow { outline: 4px solid red; }
+
+/* ---------- PRINT / PDF: one A4 sheet per .page, nothing from the screen viewer ---------- */
+@page { size: 595.28pt 841.89pt; margin: 0; }
+@media print {
+  html, body { background: none !important; padding: 0 !important; margin: 0 !important; zoom: 1 !important; }
+  .sheet-wrap { width: auto; margin: 0; }
+  .page { box-shadow: none; outline: none !important; break-after: page; page-break-after: always; }
+  .sheet-wrap:last-of-type .page { break-after: auto; page-break-after: auto; }
+  .grid-overlay { display: none !important; }
+  * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+}
+
+/* ---------- MODULE 2 additions (same grid, same scale) ---------- */
+
+/* formula line: the source's "Bed + sleep = strong sleep connection" lines, words unchanged */
+.formula { padding: 12pt 24pt; border-radius: var(--radius); font: 700 15pt/24pt Atkinson, sans-serif; color: var(--purple-500); }
+.formula.lilac { background: var(--purple-50); }
+.formula.pale { background: var(--yellow-100); color: var(--purple-900); }
+
+/* the "BED = … VS. BED = …" key point: the two sides as white cards facing each other across a "VS." disc,
+   inside the usual pale-yellow key-point box. Words and order exactly as the source */
+.vs { display: grid; grid-template-columns: 1fr 36pt 1fr; column-gap: 12pt; align-items: stretch; padding: 18pt; }
+.vs > p + p { margin-top: 0; }
+.vs .side { background: #fff; border-radius: var(--radius); padding: 18pt 18pt 18pt; }
+.vs .side .bed { display: block; font: 700 12pt/18pt Atkinson, sans-serif; letter-spacing: .04em; color: var(--purple-500); }
+.vs .side .what { display: block; margin-top: 6pt; font: 700 16pt/24pt Atkinson, sans-serif; color: var(--purple-900); text-wrap: balance; }
+.panel.vs .vs-word { align-self: center; width: 36pt; height: 36pt; border-radius: 50%; background: var(--purple-500); color: #fff;
+  display: flex; align-items: center; justify-content: center; font: 700 11pt/12pt Atkinson, sans-serif; letter-spacing: .02em; }
+
+/* bed habits: each list item beside its own picture, hairlines between rows only */
+.habits { list-style: none; }
+.habits li { display: grid; grid-template-columns: 108pt 1fr; column-gap: 24pt; align-items: center;
+  padding: 12pt 0 11.25pt; border-bottom: .75pt solid var(--purple-200); }
+.habits li:first-child { padding-top: 0; }
+.habits li:last-child { border-bottom: 0; padding-bottom: 0; }
+.habits img { display: block; width: 108pt; height: auto; border-radius: 4pt; }
+.habits p { font: 500 14pt/24pt Inter, sans-serif; color: var(--ink); }
+
+/* strategy heading: the strategy's picture beside its title */
+.strategy { display: grid; grid-template-columns: 84pt 1fr; column-gap: 24pt; align-items: center; margin-bottom: 18pt; }
+.strategy img { display: block; width: 84pt; height: auto; }
+.strategy .h2 { margin-bottom: 0; }
+
+/* ---------- MODULE 3 additions (same grid, same scale) ---------- */
+
+/* picture list at a fixed picture height: the pictures keep their own proportions (never cropped),
+   so a list mixing landscape and portrait art still reads as one even column */
+.habits.fixed li { grid-template-columns: var(--picw, 96pt) 1fr; }
+.habits.fixed img { width: auto; height: var(--pich, 100pt); max-width: var(--picw, 96pt); }
+.habits.fixed.wide { --picw: 116pt; --pich: 87pt; }
+
+/* the clock and the four functions it controls: the clock cut out (transparent circle) on a lilac panel,
+   each function an icon in an identical white disc, so every icon reads the same size */
+.clock-fig { display: grid; grid-template-columns: 168pt 1fr; column-gap: 30pt; align-items: center;
+  background: var(--purple-50); border-radius: var(--radius); padding: 18pt 24pt; }
+.clock-fig img { width: 168pt; height: auto; display: block; }
+.clock-fig ul { list-style: none; display: grid; row-gap: 12pt; }
+.clock-fig li { display: grid; grid-template-columns: 40pt 1fr; column-gap: 12pt; align-items: center;
+  font: 700 15pt/24pt Atkinson, sans-serif; color: var(--purple-500); }
+.clock-fig .disc { width: 40pt; height: 40pt; border-radius: 50%; background: #fff; display: flex; align-items: center; justify-content: center; }
+.clock-fig .ico { width: 22pt; height: 22pt; color: var(--purple-500); }
+
+/* drawn charts (alertness across the day; the same light pattern every day) */
+.chart { background: var(--purple-50); border-radius: var(--radius); padding: 18pt; }
+.chart svg { display: block; width: 100%; height: auto; overflow: visible; }
+.chart text { font-family: Inter, sans-serif; }
+.chart .lbl { font: 500 10pt Inter, sans-serif; fill: var(--ink-muted); }
+.chart .lbl-strong { font: 700 11pt Atkinson, sans-serif; fill: var(--purple-500); }
+
+
+/* path: list items as icon stops in one vertical column, each title beside its own stop,
+   the stops joined by a dotted line (Module 1's dots, purple-400), no arrows */
+.path { position: relative; }
+.path::before { content: ""; position: absolute; left: 35pt; top: 36pt; bottom: 36pt; width: 2.5pt;
+  background-image: radial-gradient(circle, var(--purple-400) 1.25pt, transparent 1.5pt); background-size: 2.5pt 7pt; background-repeat: repeat-y; }
+.path ul { list-style: none; position: relative; display: grid; row-gap: 24pt; }
+.path li { display: grid; grid-template-columns: 72pt 1fr; column-gap: 24pt; align-items: center; }
+.path .stop { width: 72pt; height: 72pt; border-radius: 50%; background: var(--purple-50); display: flex; align-items: center; justify-content: center; }
+.path .stop .ico { width: 32pt; height: 32pt; color: var(--purple-500); }
+.path li p { font: 700 16pt/24pt Atkinson, sans-serif; color: var(--purple-500); }
+
+/* painted charts: watercolour art, labels laid over it as live text (never painted in) */
+.painted-chart .pc-art, .painted-week .pw-art { position: relative; }
+.painted-chart img, .painted-week img { display: block; width: 100%; height: auto; }
+/* the three labels share one row at the top; each points down to its part of the curve */
+.pc-lbl { position: absolute; top: 5%; transform: translateX(-50%); font: 700 12pt/18pt Atkinson, sans-serif; color: var(--purple-500); white-space: nowrap; }
+.pc-ptr { position: absolute; top: 17%; width: 1.5pt; margin-left: -.75pt; background: var(--purple-500); }
+.pc-ptr::after { content: ""; position: absolute; left: 50%; bottom: -3pt; width: 6pt; height: 6pt; margin-left: -3pt; border-radius: 50%; background: inherit; }
+.pc-lbl.pc-night { color: #fff; }
+.pc-ptr.pc-night { background: #fff; }
+.pc-axis { position: relative; height: 18pt; margin-top: 6pt; }
+.pc-axis span { position: absolute; transform: translateX(-50%); font: 500 11pt/18pt Inter, sans-serif; color: var(--ink-muted); white-space: nowrap; }
+.painted-week .pw-row { display: grid; grid-template-columns: 36pt 1fr; column-gap: 6pt; }
+.painted-week .pw-days { position: relative; height: calc(100% - 24pt); }
+.painted-week .pw-days span { position: absolute; left: 0; transform: translateY(-50%); font: 700 12pt/18pt Atkinson, sans-serif; color: var(--purple-500); }
+.painted-week { background: var(--purple-50); border-radius: var(--radius); padding: 18pt 24pt 18pt 18pt; }
+.painted-week figcaption { margin-top: 12pt; font: 700 15pt/24pt Atkinson, sans-serif; color: var(--purple-500); text-align: center; }  /* centred: the user's exception to left-align */
+
+/* full-scene pictures: painted edge to edge, so they carry the 8pt radius */
+figure.scene img { border-radius: var(--radius); }
+figure.trio img { display: block; width: 100%; height: auto; }
+
+/* ---------- MODULE 4 additions (same grid, same scale) ---------- */
+
+/* a chain of icon stops in one row, joined by a dotted line (no arrows): the stress -> sleep chain */
+.chain { position: relative; display: grid; grid-template-columns: repeat(4, 1fr); column-gap: 12pt; }
+.chain::before { content: ""; position: absolute; left: 12.5%; right: 12.5%; top: 27pt; height: 2.5pt;
+  background-image: radial-gradient(circle, var(--purple-400) 1.25pt, transparent 1.5pt); background-size: 7pt 2.5pt; background-repeat: repeat-x; }
+.chain li { list-style: none; position: relative; display: flex; flex-direction: column; align-items: center; text-align: center; }  /* centred under its stop */
+.chain .stop { width: 56pt; height: 56pt; border-radius: 50%; background: var(--purple-50); display: flex; align-items: center; justify-content: center; }
+.chain .stop .ico { width: 26pt; height: 26pt; color: var(--purple-500); }
+.chain p { margin-top: 6pt; font: 700 13pt/18pt Atkinson, sans-serif; color: var(--purple-500); text-wrap: balance; }
+
+/* a painted figure with its own live labels: Stress / Sleep over the loop */
+.loop { position: relative; }
+.loop img { display: block; width: 100%; height: auto; }
+.loop .pc-lbl { top: auto; }
+
+/* three pictures in a row, each with a short label under it */
+.trio-l { display: grid; grid-template-columns: repeat(3, 1fr); column-gap: 12pt; }
+.trio-l figure img { display: block; width: 100%; height: auto; }
+.trio-l figcaption { margin-top: 6pt; font: 700 13pt/18pt Atkinson, sans-serif; color: var(--purple-500); text-align: center; }
+
+/* picture beside a column of word cards (self-talk): each card has its own icon, and a curved dotted
+   arrow runs from the woman to each card (drawn by script from the real positions) */
+.chips-fig { position: relative; display: grid; grid-template-columns: 1.25fr 1fr; column-gap: 48pt; align-items: center; }
+.chips-fig img { display: block; width: 100%; height: auto; }
+.chips-fig ul { list-style: none; display: grid; row-gap: 12pt; position: relative; z-index: 1; }
+.chips-fig li { display: grid; grid-template-columns: 24pt 1fr; column-gap: 12pt; align-items: center; background: var(--purple-50); border-radius: var(--radius); padding: 12pt 18pt; font: 700 15pt/24pt Atkinson, sans-serif; color: var(--purple-500); }
+.chips-fig li .ico { color: var(--purple-500); }
+.chips-fig svg.arrows { position: absolute; left: 0; top: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+.chips-fig svg.arrows path.dots { fill: none; stroke: var(--purple-400); stroke-width: 2.5; stroke-linecap: round; }
+.chips-fig svg.arrows marker path { fill: var(--purple-400); }
+
+/* icon list: short items in two columns, each with its own icon */
+.icon-list { list-style: none; display: grid; grid-template-columns: 1fr 1fr; column-gap: 24pt; row-gap: 12pt; }
+.icon-list li { display: grid; grid-template-columns: 36pt 1fr; column-gap: 12pt; align-items: center; font: 500 14pt/18pt Inter, sans-serif; color: var(--ink); }
+.icon-list .disc { width: 36pt; height: 36pt; border-radius: 50%; background: #fff; display: flex; align-items: center; justify-content: center; }
+.icon-list .ico { width: 20pt; height: 20pt; color: var(--purple-500); }
+
+/* sleep-hygiene rows: a bold lead sentence, then its text */
+.habits.rich p { font: 400 13pt/18pt Inter, sans-serif; }
+.habits.fixed.wide.hy { --picw: 60pt; --pich: 60pt; }
+.habits.fixed.wide.hy li { padding: 6pt 0 5.25pt; }
+.habits.fixed.wide.hy li:first-child { padding-top: 0; }
+.habits.fixed.wide.hy li:last-child { padding-bottom: 0; }  /* painted spot icons: one square size for all four */
+.habits.hy img { border-radius: 0; }
+.habits.rich li { padding: 9pt 0 8.25pt; }
+.habits.rich li:first-child { padding-top: 0; }
+.habits.rich li:last-child { padding-bottom: 0; }
+.habits.rich p strong { font: 700 13pt/18pt Atkinson, sans-serif; color: var(--purple-500); }
+
+/* support services: one card per organisation */
+.org { padding: 18pt 0 17.25pt; border-bottom: .75pt solid var(--purple-200); break-inside: avoid; }
+.org:last-child { border-bottom: 0; }
+.org .org-name { font: 700 16pt/24pt Atkinson, sans-serif; color: var(--purple-500); margin-bottom: 6pt; }
+.org a { color: var(--purple-500); text-decoration: underline; text-underline-offset: 2pt; }
+.h3 { font: 700 18pt/24pt Atkinson, sans-serif; color: var(--purple-900); }
+</style>
+</head>
+<body>
+
+<!-- lucide icons (from the app's own lucide-react package). Each used once, except the question icon, which marks every question. -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-question" viewBox="0 0 24 24"><path d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></symbol>
+  <symbol id="i-sun-moon" viewBox="0 0 24 24"><path d="M12 2v2"/><path d="M14.837 16.385a6 6 0 1 1-7.223-7.222c.624-.147.97.66.715 1.248a4 4 0 0 0 5.26 5.259c.589-.255 1.396.09 1.248.715"/><path d="M16 12a4 4 0 0 0-4-4"/><path d="m19 5-1.256 1.256"/><path d="M20 12h2"/></symbol>
+  <symbol id="i-flask-conical" viewBox="0 0 24 24"><path d="M14 2v6a2 2 0 0 0 .245.96l5.51 10.08A2 2 0 0 1 18 22H6a2 2 0 0 1-1.755-2.96l5.51-10.08A2 2 0 0 0 10 8V2"/><path d="M6.453 15h11.094"/><path d="M8.5 2h7"/></symbol>
+  <symbol id="i-utensils" viewBox="0 0 24 24"><path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"/><path d="M7 2v20"/><path d="M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"/></symbol>
+  <symbol id="i-thermometer" viewBox="0 0 24 24"><path d="M14 4v10.54a4 4 0 1 1-4 0V4a2 2 0 0 1 4 0Z"/></symbol>
+  <symbol id="i-zap" viewBox="0 0 24 24"><path d="M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z"/></symbol>
+  <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0"/><circle cx="12" cy="12" r="3"/></symbol>
+  <symbol id="i-cloud-lightning" viewBox="0 0 24 24"><path d="M6 16.326A7 7 0 1 1 15.71 8h1.79a4.5 4.5 0 0 1 .5 8.973"/><path d="m13 12-3 5h4l-3 5"/></symbol>
+  <symbol id="i-bed" viewBox="0 0 24 24"><path d="M2 4v16"/><path d="M2 8h18a2 2 0 0 1 2 2v10"/><path d="M2 17h20"/><path d="M6 8v9"/></symbol>
+  <symbol id="i-music" viewBox="0 0 24 24"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></symbol>
+  <symbol id="i-footprints" viewBox="0 0 24 24"><path d="M4 16v-2.38C4 11.5 2.97 10.5 3 8c.03-2.72 1.49-6 4.5-6C9.37 2 10 3.8 10 5.5c0 3.11-2 5.66-2 8.68V16a2 2 0 1 1-4 0Z"/><path d="M20 20v-2.38c0-2.12 1.03-3.12 1-5.62-.03-2.72-1.49-6-4.5-6C14.63 6 14 7.8 14 9.5c0 3.11 2 5.66 2 8.68V20a2 2 0 1 0 4 0Z"/><path d="M16 17h4"/><path d="M4 13h4"/></symbol>
+  <symbol id="i-book-open" viewBox="0 0 24 24"><path d="M12 7v14"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/></symbol>
+  <symbol id="i-flower-2" viewBox="0 0 24 24"><path d="M12 5a3 3 0 1 1 3 3m-3-3a3 3 0 1 0-3 3m3-3v1M9 8a3 3 0 1 0 3 3M9 8h1m5 0a3 3 0 1 1-3 3m3-3h-1m-2 3v-1"/><circle cx="12" cy="8" r="2"/><path d="M12 10v12"/><path d="M12 22c4.2 0 7-1.667 7-5-4.2 0-7 1.667-7 5Z"/><path d="M12 22c-4.2 0-7-1.667-7-5 4.2 0 7 1.667 7 5Z"/></symbol>
+  <symbol id="i-paw-print" viewBox="0 0 24 24"><circle cx="11" cy="4" r="2"/><circle cx="18" cy="8" r="2"/><circle cx="20" cy="16" r="2"/><path d="M9 10a5 5 0 0 1 5 5v3.5a3.5 3.5 0 0 1-6.84 1.045Q6.52 17.48 4.46 16.84A3.5 3.5 0 0 1 5.5 10Z"/></symbol>
+  <symbol id="i-mic-vocal" viewBox="0 0 24 24"><path d="m11 7.601-5.994 8.19a1 1 0 0 0 .1 1.298l.817.818a1 1 0 0 0 1.314.087L15.09 12"/><path d="M16.5 21.174C15.5 20.5 14.372 20 13 20c-2.058 0-3.928 2.356-6 2-2.072-.356-2.775-3.369-1.5-4.5"/><circle cx="16" cy="7" r="5"/></symbol>
+  <symbol id="i-cooking-pot" viewBox="0 0 24 24"><path d="M2 12h20"/><path d="M20 12v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-8"/><path d="m4 8 16-4"/><path d="m8.86 6.78-.45-1.81a2 2 0 0 1 1.45-2.43l1.94-.48a2 2 0 0 1 2.43 1.46l.45 1.8"/></symbol>
+  <symbol id="i-images" viewBox="0 0 24 24"><path d="m22 11-1.296-1.296a2.4 2.4 0 0 0-3.408 0L11 16"/><path d="M4 8a2 2 0 0 0-2 2v10a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2"/><circle cx="13" cy="7" r="1" fill="currentColor"/><rect x="8" y="2" width="14" height="14" rx="2"/></symbol>
+  <symbol id="i-sprout" viewBox="0 0 24 24"><path d="M14 9.536V7a4 4 0 0 1 4-4h1.5a.5.5 0 0 1 .5.5V5a4 4 0 0 1-4 4 4 4 0 0 0-4 4c0 2 1 3 1 5a5 5 0 0 1-1 3"/><path d="M4 9a5 5 0 0 1 8 4 5 5 0 0 1-8-4"/><path d="M5 21h14"/></symbol>
+  <symbol id="i-users" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><path d="M16 3.128a4 4 0 0 1 0 7.744"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><circle cx="9" cy="7" r="4"/></symbol>
+  <symbol id="i-spool" viewBox="0 0 24 24"><path d="M17 13.44 4.442 17.082A2 2 0 0 0 4.982 21H19a2 2 0 0 0 .558-3.921l-1.115-.32A2 2 0 0 1 17 14.837V7.66"/><path d="m7 10.56 12.558-3.642A2 2 0 0 0 19.018 3H5a2 2 0 0 0-.558 3.921l1.115.32A2 2 0 0 1 7 9.163v7.178"/></symbol>
+  <symbol id="i-palette" viewBox="0 0 24 24"><path d="M12 22a1 1 0 0 1 0-20 10 9 0 0 1 10 9 5 5 0 0 1-5 5h-2.25a1.75 1.75 0 0 0-1.4 2.8l.3.4a1.75 1.75 0 0 1-1.4 2.8z"/><circle cx="13.5" cy="6.5" r=".5" fill="currentColor"/><circle cx="17.5" cy="10.5" r=".5" fill="currentColor"/><circle cx="6.5" cy="12.5" r=".5" fill="currentColor"/><circle cx="8.5" cy="7.5" r=".5" fill="currentColor"/></symbol>
+  <symbol id="i-pen-line" viewBox="0 0 24 24"><path d="M13 21h8"/><path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"/></symbol>
+  <symbol id="i-person-standing" viewBox="0 0 24 24"><circle cx="12" cy="5" r="1"/><path d="m9 20 3-6 3 6"/><path d="m6 8 6 2 6-2"/><path d="M12 10v4"/></symbol>
+  <symbol id="i-hand-fist" viewBox="0 0 24 24"><path d="M12.035 17.012a3 3 0 0 0-3-3l-.311-.002a.72.72 0 0 1-.505-1.229l1.195-1.195A2 2 0 0 1 10.828 11H12a2 2 0 0 0 0-4H9.243a3 3 0 0 0-2.122.879l-2.707 2.707A4.83 4.83 0 0 0 3 14a8 8 0 0 0 8 8h2a8 8 0 0 0 8-8V7a2 2 0 1 0-4 0v2a2 2 0 1 0 4 0"/><path d="M13.888 9.662A2 2 0 0 0 17 8V5A2 2 0 1 0 13 5"/><path d="M9 5A2 2 0 1 0 5 5V10"/><path d="M9 7V4A2 2 0 1 1 13 4V7.268"/></symbol>
+  <symbol id="i-hand" viewBox="0 0 24 24"><path d="M18 11V6a2 2 0 0 0-2-2a2 2 0 0 0-2 2"/><path d="M14 10V4a2 2 0 0 0-2-2a2 2 0 0 0-2 2v2"/><path d="M10 10.5V6a2 2 0 0 0-2-2a2 2 0 0 0-2 2v8"/><path d="M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15"/></symbol>
+  <symbol id="i-repeat" viewBox="0 0 24 24"><path d="m17 2 4 4-4 4"/><path d="M3 11v-1a4 4 0 0 1 4-4h14"/><path d="m7 22-4-4 4-4"/><path d="M21 13v1a4 4 0 0 1-4 4H3"/></symbol>
+  <symbol id="i-wind" viewBox="0 0 24 24"><path d="M12.8 19.6A2 2 0 1 0 14 16H2"/><path d="M17.5 8a2.5 2.5 0 1 1 2 4H2"/><path d="M9.8 4.4A2 2 0 1 1 11 8H2"/></symbol>
+  <symbol id="i-heart" viewBox="0 0 24 24"><path d="M2 9.5a5.5 5.5 0 0 1 9.591-3.676.56.56 0 0 0 .818 0A5.49 5.49 0 0 1 22 9.5c0 2.29-1.5 4-3 5.5l-5.492 5.313a2 2 0 0 1-3 .019L5 15c-1.5-1.5-3-3.2-3-5.5"/></symbol>
+  <symbol id="i-feather" viewBox="0 0 24 24"><path d="M12.67 19a2 2 0 0 0 1.416-.588l6.154-6.172a6 6 0 0 0-8.49-8.49L5.586 9.914A2 2 0 0 0 5 11.328V18a1 1 0 0 0 1 1z"/><path d="M16 8 2 22"/><path d="M17.5 15H9"/></symbol>
+  <symbol id="i-puzzle" viewBox="0 0 24 24"><path d="M15.39 4.39a1 1 0 0 0 1.68-.474 2.5 2.5 0 1 1 3.014 3.015 1 1 0 0 0-.474 1.68l1.683 1.682a2.414 2.414 0 0 1 0 3.414L19.61 15.39a1 1 0 0 1-1.68-.474 2.5 2.5 0 1 0-3.014 3.015 1 1 0 0 1 .474 1.68l-1.683 1.682a2.414 2.414 0 0 1-3.414 0L8.61 19.61a1 1 0 0 0-1.68.474 2.5 2.5 0 1 1-3.014-3.015 1 1 0 0 0 .474-1.68l-1.683-1.682a2.414 2.414 0 0 1 0-3.414L4.39 8.61a1 1 0 0 1 1.68.474 2.5 2.5 0 1 0 3.014-3.015 1 1 0 0 1-.474-1.68l1.683-1.682a2.414 2.414 0 0 1 3.414 0z"/></symbol>
+  <symbol id="i-life-buoy" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="m4.93 4.93 4.24 4.24"/><path d="m14.83 9.17 4.24-4.24"/><path d="m14.83 14.83 4.24 4.24"/><path d="m9.17 14.83-4.24 4.24"/><circle cx="12" cy="12" r="4"/></symbol>
+  <symbol id="i-lightbulb" viewBox="0 0 24 24"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/><path d="M9 18h6"/><path d="M10 22h4"/></symbol>
+  <symbol id="i-heart-handshake" viewBox="0 0 24 24"><path d="M19.414 14.414C21 12.828 22 11.5 22 9.5a5.5 5.5 0 0 0-9.591-3.676.6.6 0 0 1-.818.001A5.5 5.5 0 0 0 2 9.5c0 2.3 1.5 4 3 5.5l5.535 5.362a2 2 0 0 0 2.879.052 2.12 2.12 0 0 0-.004-3 2.124 2.124 0 1 0 3-3 2.124 2.124 0 0 0 3.004 0 2 2 0 0 0 0-2.828l-1.881-1.882a2.41 2.41 0 0 0-3.409 0l-1.71 1.71a2 2 0 0 1-2.828 0 2 2 0 0 1 0-2.828l2.823-2.762"/></symbol>
+  <symbol id="i-thumbs-up" viewBox="0 0 24 24"><path d="M15 5.88 14 10h5.83a2 2 0 0 1 1.92 2.56l-2.33 8A2 2 0 0 1 17.5 22H4a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2h2.76a2 2 0 0 0 1.79-1.11L12 2a3.13 3.13 0 0 1 3 3.88Z"/><path d="M7 10v12"/></symbol>
+</svg>
+
+<!-- COVER -->
+<div class="sheet-wrap"><section class="page cover divider">
+  <img class="logo" src="assets/care2sleep-logo.svg" alt="Care2Sleep">
+  <div class="head"><div class="chapno">Module 4</div><h1 class="display title">Setting the Stage for Sleep</h1></div>
+  <div class="scene">
+    <img class="art" src="assets/cover.jpg" alt="A small cosy stage with purple curtains drawn open on a bed with golden blankets, a glowing lamp, a crescent moon and a smiling pillow."></div>
+</section></div>
+
+<!-- CONTENTS -->
+<div class="sheet-wrap"><section class="page" data-foot>
+  <div class="area">
+    <h2 class="toc-title">Contents</h2>
+    <a class="toc-row s12" href="#p-learn"><div class="t">What You Will Learn</div><div class="n"></div></a>
+    <a class="toc-row" href="#p-recap"><div class="t">Looking back at last week</div><div class="n"></div></a>
+    <a class="toc-row" href="#p-ch1"><div class="t"><small>Chapter 1</small>When Stress and Sleep Get Tangled</div><div class="n"></div></a>
+    <a class="toc-row" href="#p-ch2"><div class="t"><small>Chapter 2</small>Calming the Mind and Body Before Bed</div><div class="n"></div></a>
+    <a class="toc-row" href="#p-ch3"><div class="t"><small>Chapter 3</small>Setting Up the Room and the Routine</div><div class="n"></div></a>
+    <a class="toc-row" href="#p-ch4"><div class="t"><small>Chapter 4</small>Reaching Out for Support</div><div class="n"></div></a>
+    <a class="toc-row" href="#p-close"><div class="t">Bringing it all together</div><div class="n"></div></a>
+  </div>
+</section></div>
+
+<!-- MODULE OPENING -->
+<div class="sheet-wrap"><section class="page" id="p-learn" data-head="What You Will Learn" data-first-numbered>
+  <div class="area">
+    <h1 class="h1">Setting the Stage for Sleep</h1>
+    <div class="panel deep learn-panel s72">
+      <h2 class="h2">What You Will Learn</h2>
+      <ul class="dots">
+        <li>How stress and sleep feed into each other.</li>
+        <li>Ways to calm a busy mind and a tense body.</li>
+        <li>How to make your bedroom and your evening more restful.</li>
+        <li>When and how to ask for support, for yourself or someone else.</li>
+      </ul>
+      <img class="peek" src="assets/pillow-awake-on-dark.svg" alt="" aria-hidden="true" style="right: 24pt; top: -64pt;">
+    </div>
+  </div>
+</section></div>
+
+<!-- LOOKING BACK AT LAST WEEK -->
+<div class="sheet-wrap"><section class="page" id="p-recap" data-head="Looking back at last week">
+  <div class="area">
+    <h2 class="h1">Looking back at last week</h2>
+    <h3 class="h2 s24">Previous Module Recap: Resetting Your Body Clock</h3>
+    <p>Your internal <mark>body clock (circadian rhythm) helps regulate sleep</mark>, sending signals that <mark>help you stay awake during the day and sleep at night</mark>. However, these signals can change in people living with dementia.</p>
+    <figure class="clock-fig s18">
+      <img src="assets/body-clock.jpg" alt="A round clock face, half bright blue sky with a sun and half night sky with a crescent moon and stars.">
+      <ul aria-label="Some of the functions the body clock controls">
+        <li><span class="disc"><svg class="ico" aria-hidden="true"><use href="#i-sun-moon"/></svg></span>sleep-wake cycles</li>
+        <li><span class="disc"><svg class="ico" aria-hidden="true"><use href="#i-flask-conical"/></svg></span>hormone production</li>
+        <li><span class="disc"><svg class="ico" aria-hidden="true"><use href="#i-utensils"/></svg></span>appetite</li>
+        <li><span class="disc"><svg class="ico" aria-hidden="true"><use href="#i-thermometer"/></svg></span>body temperature</li>
+      </ul>
+    </figure>
+    <p class="s18">Last week we learnt about the strongest signal for the body clock: Light! <mark>Getting bright light in the morning and natural light during the day</mark> helps keep the clock in sync, <mark>while bright light and electronic devices in the evening can delay sleep</mark> by suppressing melatonin.</p>
+    <p>We also introduced the <mark>benefits of 30 minutes of physical activity</mark> to support the body clock and sleep. <mark>Daily movement (such as walking, gardening, or cycling) can improve sleep quality, mood, and overall health.</mark></p>
+    <p>But most of all, last week taught us that timing matters. <mark>Avoid bright light and intense exercise close to bedtime,</mark> as these can stimulate the body and make it harder to fall asleep.</p>
+  </div>
+</section></div>
+<div class="sheet-wrap"><section class="page" data-head="Looking back at last week">
+  <div class="area">
+    <div class="reflect">
+      <img class="who" src="assets/pillow-awake.svg" alt="" aria-hidden="true">
+      <div class="bubble tail"><svg class="ico" aria-hidden="true"><use href="#i-question"/></svg>
+        <p>What strategies worked well for you last week?</p></div>
+      <div class="lines" data-field="recap-1-worked-well" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    </div>
+    <div class="reflect s24">
+      <div class="bubble wide"><svg class="ico" aria-hidden="true"><use href="#i-question"/></svg>
+        <p>What challenges came up for you last week (big or small!)?</p></div>
+      <div class="lines" data-field="recap-2-challenges" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    </div>
+  </div>
+</section></div>
+
+<!-- CHAPTER 1 -->
+<div class="sheet-wrap"><section class="page divider" id="p-ch1">
+  <div class="head"><div class="chapno">Chapter 1</div><h2 class="h1">When Stress and Sleep Get Tangled</h2></div>
+  <div class="scene"><svg class="wave" viewBox="0 -1 595.28 20" preserveAspectRatio="none" aria-hidden="true"><path/></svg>
+    <img class="art" src="assets/ch1-opener.jpg" alt="At night, a care partner sits up in bed, awake and worried, her hand at her forehead, beside a glowing lamp and a moonlit window."></div>
+</section></div>
+<div class="sheet-wrap"><section class="page" data-head="Chapter 1: When Stress and Sleep Get Tangled">
+  <div class="area">
+    <h3 class="h2">Sleep and Stress</h3>
+    <p>Many people experience a strong connection between their sleep and their stress levels. Learning more about this connection can help improve your sleep and reduce your stress during the day.</p>
+    <p>The relationship between stress and sleep is bidirectional, meaning they influence each other. High stress can disrupt sleep by keeping the mind and body alert, increasing worry or rumination, and making it harder to relax and wind down at night. Poor sleep can, in turn, increase your vulnerability to stress, impairing your ability to manage emotions, lowering energy and motivation, and reducing your ability to cope with challenges.</p>
+    <figure class="loop s18" role="img" aria-label="Stress and sleep joined by two curved arrows in a loop: each one feeds the other.">
+      <img src="assets/stress-sleep-loop.jpg" alt="">
+      <span class="pc-lbl" style="left: 18%; bottom: 4%;">Stress</span>
+      <span class="pc-lbl" style="left: 82%; bottom: 4%;">Sleep</span>
+    </figure>
+    <ul class="chain s18" aria-label="How high stress can disrupt sleep">
+      <li><span class="stop"><svg class="ico" aria-hidden="true"><use href="#i-zap"/></svg></span><p>high stress</p></li>
+      <li><span class="stop"><svg class="ico" aria-hidden="true"><use href="#i-eye"/></svg></span><p>mind and body alert</p></li>
+      <li><span class="stop"><svg class="ico" aria-hidden="true"><use href="#i-cloud-lightning"/></svg></span><p>increasing worry</p></li>
+      <li><span class="stop"><svg class="ico" aria-hidden="true"><use href="#i-bed"/></svg></span><p>disrupt sleep</p></li>
+    </ul>
+  </div>
+</section></div>
+<div class="sheet-wrap"><section class="page" data-head="Chapter 1: When Stress and Sleep Get Tangled">
+  <div class="area">
+    <p>Poor sleep can also be like a gauge of your physical and mental health. Poor sleep may be a sign that other things in your life are challenging at the moment. We also know that poor sleep puts people at risk for physical and emotional problems.</p>
+    <div class="reflect s36">
+      <img class="who" src="assets/pillow-awake.svg" alt="" aria-hidden="true">
+      <div class="bubble tail"><svg class="ico" aria-hidden="true"><use href="#i-question"/></svg>
+        <p>How does stress interfere with your sleep or the sleep of the person you are caring for?</p></div>
+      <div class="lines" data-field="ch1-stress-interferes" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+    </div>
+    <div class="reflect s24">
+      <div class="bubble wide"><svg class="ico" aria-hidden="true"><use href="#i-question"/></svg>
+        <p>How does poor sleep make your stress worse or make you less able to handle stress effectively?</p></div>
+      <div class="lines" data-field="ch1-poor-sleep-stress" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+    </div>
+  </div>
+</section></div>
+<div class="sheet-wrap"><section class="page" data-head="Chapter 1: When Stress and Sleep Get Tangled">
+  <div class="area">
+    <h3 class="h2">Stress in the Dementia Context</h3>
+    <p>Stress in carers and people living with dementia is common and there are a range of factors that can contribute, such as family, relationships and financial factors. Worries are often based on real life circumstances that come with living with, or supporting someone living with, dementia. Self-care and relaxation don’t mean pushing these things aside but giving you a way of compassionately acknowledging your experiences. Everybody gets tense at times: this is a normal response to challenging circumstances. However, prolonged periods of stress and tension can impact our mental and physical health.</p>
+    <p>Mental and physical tension can go hand-in-hand. Think about when you are stressed, what happens in your body? Do your shoulders creep up? Do you frown? Do you hold your breath? Now if you were to tense shoulders, furrow your brow and hold your breath, what happens mentally?</p>
+    <div class="trio-l s18">
+      <figure><img src="assets/tense-shoulders.jpg" alt="An older woman with her shoulders tensed up towards her ears."><figcaption>shoulders creep up</figcaption></figure>
+      <figure><img src="assets/tense-frown.jpg" alt="The same woman frowning, her brow furrowed."><figcaption>frown</figcaption></figure>
+      <figure><img src="assets/tense-breath.jpg" alt="The same woman holding her breath, her lips pressed together."><figcaption>hold your breath</figcaption></figure>
+    </div>
+    <p class="s18">Recognising these <mark>early signs of physical and emotional tension</mark> is the first step in developing <mark>awareness</mark> and <mark>learning</mark> when to use relaxation and self-care strategies. These strategies can help reduce stress before it builds up or support you in managing it when it occurs.</p>
+  </div>
+</section></div>
+<div class="sheet-wrap"><section class="page" data-head="Chapter 1: When Stress and Sleep Get Tangled">
+  <div class="area">
+    <div class="reflect">
+      <img class="who" src="assets/pillow-awake.svg" alt="" aria-hidden="true">
+      <div class="bubble tail"><svg class="ico" aria-hidden="true"><use href="#i-question"/></svg>
+        <p>What are your personal signs of stress?</p></div>
+      <div class="lines" data-field="ch1-signs-of-stress" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+    </div>
+    <h3 class="h2 s36">Caring for the Carer</h3>
+    <p>If you feel like you don’t get a chance to focus on yourself while you’re caring for another, you’re not alone. We often hear from carers that their own needs and wellbeing can get sidelined. However, it’s hard to care for another when you don’t care for yourself.</p>
+    <p>You might have heard the quote before <mark>“you can’t pour from an empty jug”</mark>? It can be hard to give when your jug’s running low, so an important element of the sleep and stress discussion is self-care and its role in supporting your wellbeing.</p>
+    <figure class="scene s18"><img src="assets/empty-jug.jpg" alt="A care partner tips an empty jug over a cup, and only one last drop comes out."></figure>
+  </div>
+</section></div>
+<div class="sheet-wrap"><section class="page" data-head="Chapter 1: When Stress and Sleep Get Tangled">
+  <div class="area">
+    <div class="panel deep"><div class="panel-row"><svg class="ico" style="color: var(--yellow-400)" aria-hidden="true"><use href="#i-heart"/></svg>
+      <p>Your wellbeing matters too, and taking small moments for yourself can help support you through caregiving.</p></div></div>
+    <p class="s18">Self-care is the intentional, conscious practice of taking action to preserve, maintain, and improve one’s own physical, mental, and emotional health. But really it's about working out what works well for you. What’s going to give you a sense of meaning, joy, and calm is a personal thing.</p>
+    <h3 class="h2 s36">Finding What is Relaxing</h3>
+    <div class="panel lilac s6">
+      <p class="list-lead">Different people find different things relaxing. Here are just a few ideas:</p>
+      <ul class="icon-list s12">
+        <li><span class="disc"><svg class="ico" aria-hidden="true"><use href="#i-music"/></svg></span>Listening to music</li>
+        <li><span class="disc"><svg class="ico" aria-hidden="true"><use href="#i-footprints"/></svg></span>Walking</li>
+        <li><span class="disc"><svg class="ico" aria-hidden="true"><use href="#i-book-open"/></svg></span>Reading</li>
+        <li><span class="disc"><svg class="ico" aria-hidden="true"><use href="#i-flower-2"/></svg></span>Meditation</li>
+        <li><span class="disc"><svg class="ico" aria-hidden="true"><use href="#i-paw-print"/></svg></span>Pets</li>
+        <li><span class="disc"><svg class="ico" aria-hidden="true"><use href="#i-mic-vocal"/></svg></span>Singing</li>
+        <li><span class="disc"><svg class="ico" aria-hidden="true"><use href="#i-cooking-pot"/></svg></span>Cooking</li>
+        <li><span class="disc"><svg class="ico" aria-hidden="true"><use href="#i-images"/></svg></span>Looking through photos</li>
+        <li><span class="disc"><svg class="ico" aria-hidden="true"><use href="#i-sprout"/></svg></span>Gardening</li>
+        <li><span class="disc"><svg class="ico" aria-hidden="true"><use href="#i-users"/></svg></span>Spending time with loved ones</li>
+        <li><span class="disc"><svg class="ico" aria-hidden="true"><use href="#i-spool"/></svg></span>Knitting</li>
+        <li><span class="disc"><svg class="ico" aria-hidden="true"><use href="#i-palette"/></svg></span>Painting or other arts</li>
+        <li><span class="disc"><svg class="ico" aria-hidden="true"><use href="#i-pen-line"/></svg></span>Writing</li>
+        <li><span class="disc"><svg class="ico" aria-hidden="true"><use href="#i-person-standing"/></svg></span>Tai Chi</li>
+      </ul>
+    </div>
+  </div>
+</section></div>
+<div class="sheet-wrap"><section class="page" data-head="Chapter 1: When Stress and Sleep Get Tangled">
+  <div class="area">
+    <div class="reflect">
+      <div class="bubble wide"><svg class="ico" aria-hidden="true"><use href="#i-question"/></svg>
+        <p>What do you find relaxing? What are some ways in which you care for yourself?</p></div>
+      <div class="lines" data-field="ch1-relaxing-self-care" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    </div>
+    <div class="reflect s36">
+      <div class="bubble wide"><svg class="ico" aria-hidden="true"><use href="#i-question"/></svg>
+        <p>What do you know is relaxing for the person you are caring for?</p></div>
+      <div class="lines" data-field="ch1-relaxing-for-person" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    </div>
+  </div>
+</section></div>
+
+<!-- CHAPTER 2 -->
+<div class="sheet-wrap"><section class="page divider" id="p-ch2">
+  <div class="head"><div class="chapno">Chapter 2</div><h2 class="h1">Calming the Mind and Body Before Bed</h2></div>
+  <div class="scene"><svg class="wave" viewBox="0 -1 595.28 20" preserveAspectRatio="none" aria-hidden="true"><path/></svg>
+    <img class="art" src="assets/ch2-opener.jpg" alt="In the evening, an older woman and her care partner sit side by side on a sofa, eyes closed, hands resting on their stomachs, breathing slowly."></div>
+</section></div>
+<div class="sheet-wrap"><section class="page" data-head="Chapter 2: Calming the Mind and Body Before Bed">
+  <div class="area">
+    <h3 class="h2">Calming the Mind and Body at Night</h3>
+    <p>In the first module of the program we introduced a <mark>Calm Mind and Body</mark> as a fundamental ingredient to good sleep.</p>
+    <p>A busy mind often thinks about many different things, like the past or the future, worries or problems, or even just unrelated topics and thoughts with no rhyme or reason! This can often be made worse at bedtime, as for many of us this is one of the only quiet, alone times we have during the day. All these thoughts can make you feel stressed or anxious, making it harder to get to sleep, which can make you worry about not getting to sleep, making you feel more anxious… and the cycle continues! The same goes for people living with dementia. Changes in thinking and memory can sometimes mean thoughts feel more difficult to settle or organise.</p>
+    <p>A tense body can also make it harder to fall asleep. Physical discomfort, changes in movement, pain, or feeling unsettled can also contribute to tension in the body for care partners and people living with dementia alike. Relaxing the body may help calm the mind. It can also improve concentration and sleep quality. Relaxation strategies have also been used by people with chronic pain.</p>
+    <p>Relaxation strategies can be helpful tools for targeting racing minds and tense bodies. The following strategies are examples of common strategies that have been shown to be helpful to combat stress and help you sleep better. <mark>However, there is no one-size-fits-all approach.</mark> This is particularly important for people living with dementia, as some strategies may need to be <mark>adapted to suit individual abilities, preferences, and experiences</mark>. For example, some people may find guided exercises helpful, while others may prefer familiar activities such as listening to calming music, gentle breathing, or a quiet routine before bed. Try each strategy and see which works best for you and the person you care for!</p>
+    <p>Different people respond to different strategies depending on how they experience stress and relate to their thoughts. Finding the right strategy will be an important step in managing stress in your day-to-day life.</p>
+  </div>
+</section></div>
+<div class="sheet-wrap"><section class="page" data-head="Chapter 2: Calming the Mind and Body Before Bed">
+  <div class="area">
+    <h3 class="h2">Deep Breathing</h3>
+    <p>Slow breathing is the quickest way to tell a tense body that it can settle. Here is why it works, and what you can do.</p>
+    <p>Bringing your awareness to what is happening in the present moment can be a <mark>way of anchoring a busy mind.</mark></p>
+    <figure class="scene s18"><img src="assets/deep-breathing.jpg" alt="An older woman sitting in an armchair with her eyes closed, one hand on her chest and one on her stomach, breathing slowly."></figure>
+    <ul class="dots s18">
+      <li>Find a comfortable position. Place hands on stomach and chest if that helps you pay attention to your breath</li>
+      <li>Scan your body for tension and relax each part. Try to keep your face, jaw, neck and shoulders relaxed as you breathe in and out.</li>
+      <li>Take deep breaths in through the nose and out through the mouth.</li>
+      <li>You might like to imagine a balloon in your belly that inflates and deflates.</li>
+      <li>Let the breath leave your body slowly and comfortably. Try making your out-breath a little longer than your in-breath.</li>
+      <li>Repeat for a few minutes. Continue with slow, comfortable breaths. If your mind wanders, gently bring your attention back to your breathing without judging yourself.</li>
+      <li>There is no need to force your breathing or take very large breaths. The goal is simply to slow down and create a sense of calm.</li>
+      <li>You might like to try this before bed, during periods of stress, or when you notice tension building in your body.</li>
+    </ul>
+  </div>
+</section></div>
+<div class="sheet-wrap"><section class="page" data-head="Chapter 2: Calming the Mind and Body Before Bed">
+  <div class="area">
+    <h3 class="h2">Worry Journal</h3>
+    <p>A busy mind often just needs somewhere to put things down. Here is why it works, and what you can do.</p>
+    <p>Another strategy could be keeping a <mark>worry journal</mark>. This involves writing what’s on your mind and clearing your mental whiteboard and giving your thoughts somewhere to go. Worries can often appear at night, so writing them down could be a way of giving your feelings and thoughts space.</p>
+    <figure class="scene s18"><img src="assets/worry-journal.jpg" alt="An older woman sitting at a table by a bright window, writing in a notebook."></figure>
+    <p class="s18">When journaling, it can be helpful to give yourself a set amount of time to “think”: plan, problem solve, think over the day, whatever thinking you would normally be doing in bed instead of sleeping. Write down your worries, solutions, or plans so you do not forget them. Some people might even like to do a voice recording instead of writing, particularly if writing becomes more difficult over time. Then, if you find yourself thinking in bed, remind yourself you have already done whatever you can do for now.</p>
+  </div>
+</section></div>
+<div class="sheet-wrap"><section class="page" data-head="Chapter 2: Calming the Mind and Body Before Bed">
+  <div class="area">
+    <figure class="trio" style="grid-template-columns: 1fr 1fr;">
+      <img src="assets/writing.jpg" alt="The woman writing her thoughts in a notebook.">
+      <img src="assets/recording.jpg" alt="The woman speaking her thoughts into a phone to record them.">
+    </figure>
+    <p class="s18">Keep in mind that focusing on your worries could be alerting if completed too close to bedtime, particularly for people who experience increased confusion or distress in the evening. Pick a time during the day to journal that won’t interfere with your wind-down time.</p>
+    <h3 class="h2 s36">Self-Talk</h3>
+    <p>The voice in your head at two in the morning is rarely kind, and rarely accurate. Here is why that matters, and what you can do. <mark>Self-talk</mark> is another tool some people use to invoke a sense of understanding, compassion and encouragement.</p>
+    <figure class="chips-fig s18">
+      <img src="assets/self-talk.jpg" alt="A care partner looking kindly at herself in a mirror, her hand on her heart.">
+      <ul aria-label="Self-talk can bring">
+        <li><svg class="ico" aria-hidden="true"><use href="#i-lightbulb"/></svg>understanding</li>
+        <li><svg class="ico" aria-hidden="true"><use href="#i-heart-handshake"/></svg>compassion</li>
+        <li><svg class="ico" aria-hidden="true"><use href="#i-thumbs-up"/></svg>encouragement</li>
+      </ul>
+    </figure>
+    <p class="s18">Supporting someone living with dementia can be emotionally challenging. Care partners may experience feelings of guilt, frustration, sadness, worry, or uncertainty, particularly when facing changes that are outside of their control. Often, carers can blame themselves or not feel good enough, which might not be accurate or helpful.</p>
+  </div>
+</section></div>
+<div class="sheet-wrap"><section class="page" data-head="Chapter 2: Calming the Mind and Body Before Bed">
+  <div class="area">
+    <p>Similarly, living with dementia can bring many changes that may be challenging to adjust to. Some people may feel frustrated, embarrassed, worried, or upset when they notice changes in their memory, thinking, or ability to do things they once found easier.</p>
+    <p class="s12">Instead, try to notice the often harsh, "inner critic" and catch negative thoughts as they happen. Then start to question if your negative thoughts are based on fact or whether they are being influenced by fear, stress, or a difficult moment. You may want to replace self-destructive thoughts with more constructive, encouraging ones (e.g., changing "I can't do this" to "I can learn how to do this"). You might also like to reflect on small things that went well or moments you are grateful for each day.</p>
+    <p>If it’s challenging to think about what you could say to yourself in this moment, you could ask yourself: “What would someone who cares for me say to me right now?”</p>
+    <div class="reflect s36">
+      <img class="who" src="assets/pillow-awake.svg" alt="" aria-hidden="true">
+      <div class="bubble tail"><svg class="ico" aria-hidden="true"><use href="#i-question"/></svg>
+        <p>What would someone who cares for you say to you right now?</p></div>
+      <div class="lines" data-field="ch2-someone-who-cares" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    </div>
+  </div>
+</section></div>
+<div class="sheet-wrap"><section class="page" data-head="Chapter 2: Calming the Mind and Body Before Bed">
+  <div class="area">
+    <h3 class="h2">Progressive Muscle Relaxation</h3>
+    <p>Stress sits in the body as much as in the mind. Here is why this helps, and what you can do.</p>
+    <p>This strategy helps to target muscle tension that is associated with stress and worry. It works by tensing and then relaxing different muscle groups to help the body release stress.</p>
+    <p>Relaxation exercises may work best when they are kept simple, familiar, and adapted to the person’s abilities and preferences. Some people may prefer to focus on just one or two muscle groups, practise with someone they trust, or use a guided recording to follow along.</p>
+    <p class="list-lead s18">Find a comfortable position and take a slow, gentle breath in. Starting at your feet (or head):</p>
+    <div class="path s12">
+      <ul>
+        <li><span class="stop"><svg class="ico" aria-hidden="true"><use href="#i-hand-fist"/></svg></span><p>Tighten one muscle group for about <span class="nobr">5–10</span> seconds</p></li>
+        <li><span class="stop"><svg class="ico" aria-hidden="true"><use href="#i-hand"/></svg></span><p>Release it and notice the feeling of relaxation for <span class="nobr">10–20</span> seconds</p></li>
+        <li><span class="stop"><svg class="ico" aria-hidden="true"><use href="#i-repeat"/></svg></span><p>Move to the next area and repeat the steps.</p></li>
+        <li><span class="stop"><svg class="ico" aria-hidden="true"><use href="#i-wind"/></svg></span><p>Take one more slow breath and notice how your body feels more relaxed.</p></li>
+      </ul>
+    </div>
+  </div>
+</section></div>
+<div class="sheet-wrap"><section class="page" data-head="Chapter 2: Calming the Mind and Body Before Bed">
+  <div class="area">
+    <div class="panel pale"><div class="panel-row"><svg class="ico" style="color: var(--purple-500)" aria-hidden="true"><use href="#i-feather"/></svg>
+      <p>Remember, the goal is not to do the exercise perfectly, but to give your mind and body a chance to slow down and release tension.</p></div></div>
+    <div class="reflect s36">
+      <img class="who" src="assets/pillow-awake.svg" alt="" aria-hidden="true">
+      <div class="bubble tail"><svg class="ico" aria-hidden="true"><use href="#i-question"/></svg>
+        <p>What relaxation strategies will you try this week?</p></div>
+      <div class="lines" data-field="ch2-strategies-this-week" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    </div>
+  </div>
+</section></div>
+
+<!-- CHAPTER 3 -->
+<div class="sheet-wrap"><section class="page divider" id="p-ch3">
+  <div class="head"><div class="chapno">Chapter 3</div><h2 class="h1">Setting Up the Room and the Routine</h2></div>
+  <div class="scene"><svg class="wave" viewBox="0 -1 595.28 20" preserveAspectRatio="none" aria-hidden="true"><path/></svg>
+    <img class="art" src="assets/ch3-opener.jpg" alt="In a calm bedroom in the evening, a care partner turns down the covers of the bed while an older woman stands beside it smiling, a soft lamp glowing."></div>
+</section></div>
+<div class="sheet-wrap"><section class="page" data-head="Chapter 3: Setting Up the Room and the Routine">
+  <div class="area">
+    <h3 class="h2">Optimising Your Sleep Environment</h3>
+    <p>You may or may not have heard of Sleep Hygiene before. It refers to a set of healthy lifestyle and environmental factors that promote the optimal conditions for sleep.</p>
+    <div class="panel deep s12"><div class="panel-row"><svg class="ico" style="color: var(--yellow-400)" aria-hidden="true"><use href="#i-puzzle"/></svg>
+      <p>Sleep hygiene strategies are not a “one-size-fits-all” solution, but they can support better sleep.</p></div></div>
+    <p class="list-lead s18">The kinds of things Sleep Hygiene suggests are:</p>
+    <ul class="habits fixed wide rich hy s6">
+      <li><img src="assets/hygiene-caffeine.jpg" alt="A cup of coffee, a glass of wine and a cigarette, crossed out."><p><strong>Avoid caffeine, alcohol and nicotine 4 to 6 hours before bed.</strong> These things can make it harder to fall or stay asleep.</p></li>
+      <li><img src="assets/hygiene-food.jpg" alt="A small light meal and a glass of water."><p><strong>Do not go to bed hungry or too full. The same for liquids!</strong> This will limit discomfort and the need for excessive interruptions during the night.</p></li>
+    
+      <li><img src="assets/hygiene-room.jpg" alt="A calm, dim bedroom with a soft lamp and a window open to the cool evening."><p><strong>Create a comfortable sleep environment with dim lighting, cool temperature, and minimal noise.</strong> A familiar and calming environment can be particularly helpful for people living with dementia, who may experience increased confusion or sensitivity to changes in their surroundings.</p></li>
+      <li><img src="assets/hygiene-routine.jpg" alt="An older woman in her dressing gown reading quietly in an armchair by a lamp before bed."><p><strong>Use a bedtime routine.</strong> Take some time to relax and wind down before bed. This helps your body and brain know when it is time to go to sleep. Find something relaxing to do before bed, perhaps some of the things you identified earlier in this module. Try and experiment with different activities until you find something that works for you. Repeating familiar routines can provide reassurance and create predictable cues that support sleep.</p></li>
+    </ul>
+  </div>
+</section></div>
+
+<!-- CHAPTER 4 -->
+<div class="sheet-wrap"><section class="page divider" id="p-ch4">
+  <div class="head"><div class="chapno">Chapter 4</div><h2 class="h1">Reaching Out for Support</h2></div>
+  <div class="scene"><svg class="wave" viewBox="0 -1 595.28 20" preserveAspectRatio="none" aria-hidden="true"><path/></svg>
+    <img class="art" src="assets/ch4-opener.jpg" alt="At the kitchen table, a care partner talks on the phone, looking relieved, while an older woman rests a kind hand on her arm."></div>
+</section></div>
+<div class="sheet-wrap"><section class="page" data-head="Chapter 4: Reaching Out for Support">
+  <div class="area">
+    <h3 class="h2">Knowing When to Seek Support</h3>
+    <p>Another way of caring for yourself is knowing when and how to reach out for support. We really want to try and bust the “superhero” stereotype. Getting support, be it from friends, family, or your community, is not only important but necessary to help give you the care you need as you care for another.</p>
+    <p>For people living with dementia, reaching out for support can also be an important part of adapting to changes, maintaining independence, and finding strategies that make everyday life easier. Asking for help is not a sign of failure. Rather, it’s a way of ensuring you have the support and resources you need.</p>
+    <div class="panel pale s18"><div class="panel-row"><svg class="ico" style="color: var(--purple-500)" aria-hidden="true"><use href="#i-life-buoy"/></svg>
+      <p>Sleep difficulties can be complex, and it is okay to seek extra support if problems are ongoing, affecting daily life, or becoming difficult to manage.</p></div></div>
+    <h3 class="h2 s36">Knowing When to Seek Support</h3>
+    <p>There are a range of organisations and services available to support people living with dementia, their care partners, families and friends. These services provide information, counselling, practical assistance and opportunities to connect with others.</p>
+    <h4 class="h3 s24">Dementia-specific support</h4>
+    <div class="org s6"><p class="org-name">1. Dementia Australia</p>
+      <ul class="dots">
+        <li>Information, advice and education about dementia.</li>
+        <li>Free counselling and emotional support.</li>
+        <li>Peer support programs for people living with dementia and care partners.</li>
+        <li>National Dementia Helpline: <mark class="nobr">1800 100 500</mark> (24/7, free and confidential).</li>
+        <li>Website: <a href="https://www.dementia.org.au/">Dementia Australia</a>. Dementia Australia+1</li>
+      </ul></div>
+  </div>
+</section></div>
+<div class="sheet-wrap"><section class="page" data-head="Chapter 4: Reaching Out for Support">
+  <div class="area">
+    <div class="org"><p class="org-name">2. Dementia Support Australia</p>
+      <ul class="dots">
+        <li>Specialist advice and support when changes in behaviour associated with dementia affect care.</li>
+        <li>Practical strategies and assistance for families and care partners.</li>
+        <li>24-hour helpline: <mark class="nobr">1800 699 799</mark>.</li>
+        <li>Website: <a href="https://www.dementia.com.au/">Dementia Support Australia</a>. Better Health Channel+1</li>
+      </ul></div>
+    <div class="org"><p class="org-name">3. Cognitive Dementia and Memory Service (CDAMS)</p>
+      <ul class="dots">
+        <li>Specialist assessment and support for people experiencing changes in memory or thinking.</li>
+        <li>Information about diagnosis, treatment and future planning.</li>
+        <li>Available across metropolitan Melbourne and regional Victoria.</li>
+        <li>Access through a GP referral or by contacting a local service directly.</li>
+        <li>Information: <a href="https://www.betterhealth.vic.gov.au/health/servicesandsupport/dementia-and-memory-loss-services">CDAMS and dementia services in Victoria</a>. Better Health Channel</li>
+      </ul></div>
+    <h4 class="h3 s24">Support for care partners and families</h4>
+    <div class="org s6"><p class="org-name">4. Carer Gateway</p>
+      <ul class="dots">
+        <li>Practical advice, counselling and emotional support for care partners.</li>
+        <li>Peer support and opportunities to connect with other care partners.</li>
+        <li>Assistance accessing respite and other support services.</li>
+        <li>Phone: <mark class="nobr">1800 422 737</mark>.</li>
+        <li>Website: <a href="https://www.carergateway.gov.au/">Carer Gateway</a>. healthdirect</li>
+      </ul></div>
+  </div>
+</section></div>
+<div class="sheet-wrap"><section class="page" data-head="Chapter 4: Reaching Out for Support">
+  <div class="area">
+    <div class="org"><p class="org-name">5. Carers Victoria</p>
+      <ul class="dots">
+        <li>Information, advice and support for people in caring roles.</li>
+        <li>Counselling and assistance navigating available services.</li>
+        <li>Support with accessing respite care.</li>
+        <li>Phone: <mark class="nobr">1800 514 845</mark>.</li>
+        <li>Website: <a href="https://www.carersvictoria.org.au/">Carers Victoria</a>. Better Health Channel</li>
+      </ul></div>
+    <h4 class="h3 s24">Accessing practical and aged care services</h4>
+    <div class="org s6"><p class="org-name">6. My Aged Care</p>
+      <ul class="dots">
+        <li>Information about government-funded aged care services.</li>
+        <li>Help accessing in-home support, respite care and residential aged care.</li>
+        <li>Information about eligibility and assessment processes.</li>
+        <li>Phone: <mark class="nobr">1800 200 422</mark>.</li>
+        <li>Website: <a href="https://www.myagedcare.gov.au/">My Aged Care</a>. healthdirect+1</li>
+      </ul></div>
+    <div class="org"><p class="org-name">7. National Disability Insurance Scheme (NDIS)</p>
+      <ul class="dots">
+        <li>May provide support for eligible people diagnosed with younger-onset dementia (before age 65).</li>
+        <li>Can assist with accessing disability-related supports and services.</li>
+        <li>Website: <a href="https://www.ndis.gov.au/">NDIS</a>. Better Health Channel</li>
+      </ul></div>
+  </div>
+</section></div>
+
+<!-- BRINGING IT ALL TOGETHER -->
+<div class="sheet-wrap"><section class="page" id="p-close" data-head="Bringing it all together">
+  <div class="area">
+    <h2 class="h1">Bringing it all together</h2>
+    <div class="panel lilac s24">
+      <p class="list-lead">In this module we discussed the following key strategies:</p>
+      <ul class="dots">
+        <li>Self-care and finding what is relaxing.</li>
+        <li>Structured relaxation strategies, such as Deep Breathing, Worry Journal, Self-Talk, or Progressive Muscle Relaxation.</li>
+        <li>Avoid caffeine, alcohol and nicotine 4 to 6 hours before bed.</li>
+        <li>Do not go to bed hungry or too full. The same for liquids.</li>
+        <li>Create a comfortable sleep environment with dim lighting, cool temperature, and minimal noise.</li>
+        <li>Use a bedtime routine.</li>
+        <li>Getting support, be it from friends, family, or your community.</li>
+      </ul>
+    </div>
+    <div class="reflect s24">
+      <div class="bubble wide"><svg class="ico" aria-hidden="true"><use href="#i-question"/></svg><p>Do you have any questions about the things you have learnt?</p></div>
+      <div class="lines" data-field="close-1-questions-learnt" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+    </div>
+  </div>
+</section></div>
+<div class="sheet-wrap"><section class="page" data-head="Bringing it all together">
+  <div class="area">
+    <div class="reflect">
+      <div class="bubble wide"><svg class="ico" aria-hidden="true"><use href="#i-question"/></svg><p>Do you have any questions for your coach?</p></div>
+      <div class="lines" data-field="close-2-questions-coach" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    </div>
+  </div>
+</section></div>
+
+<!-- BACK PAGE -->
+<div class="sheet-wrap"><section class="page back">  <!-- no running head, foot or number -->
+  <img class="logo-c" src="assets/care2sleep-logo.svg" alt="Care2Sleep">
+  <div class="bottom">
+    <div class="left">
+      <div>
+        <p class="partners-label contact-label">Contact us:</p>
+        <p class="contact">research.team@care2sleep.example.au</p>  <!-- PLACEHOLDER email: the user will supply the real one -->
+      </div>
+      <div>
+      <p class="partners-label">Project Partners:</p>
+      <div class="partners">
+        <img src="../../Resource shell/monash-university-black.svg" alt="Monash University" style="width: 84pt;">
+        <img src="../../Resource shell/dementia-australia-logo.svg" alt="Dementia Australia" style="width: 98pt;">
+      </div>
+      </div>
+    </div>
+    <div class="qr">
+      <img class="qr-code" src="../../Resource shell/qr-project-website.svg" alt="QR code linking to the project website">  <!-- PLACEHOLDER: encodes https://example.com/care2sleep -->
+      <p>Scan to visit the project website</p>
+    </div>
+  </div>
+</section></div>
+
+<script>
+  const PAGE_W = 595.28;
+  const pages = [...document.querySelectorAll('.page')];
+  // page 1 is "What You Will Learn": cover and contents are front matter, unnumbered
+  const first = pages.indexOf(document.querySelector('[data-first-numbered]'));
+  const pageNo = pg => pages.indexOf(pg) - first + 1;
+  pages.forEach((pg, i) => {
+    // running head + page-number tab on text pages
+    if (pg.dataset.head) {
+      const r = document.createElement('div'); r.className = 'running';
+      r.innerHTML = `<span></span><span class="pno">${pageNo(pg)}</span>`;
+      r.firstChild.textContent = pg.dataset.head;
+      pg.prepend(r);
+    }
+    // running foot on every text page, plus the contents
+    if (pg.dataset.head || pg.hasAttribute('data-foot')) {
+      const f = document.createElement('div'); f.className = 'foot';
+      f.innerHTML = '<span>Care2Sleep</span><span>Module 4</span>';
+      pg.append(f);
+    }
+    // grid overlay (G)
+    const g = document.createElement('div'); g.className = 'grid-overlay';
+    g.innerHTML = '<div class="cols">' + '<i></i>'.repeat(12) + '</div><div class="base"></div>';
+    pg.append(g);
+  });
+  // contents numbers come from the real page order
+  document.querySelectorAll('.toc-row').forEach(a => {
+    const t = document.querySelector(a.getAttribute('href'));
+    a.querySelector('.n').textContent = pageNo(t);
+  });
+  // chapter opener wave: 3.5 even crests, 18pt crest to trough (the cover has none)
+  const wave = (P, A) => { let d = 'M0,-1';
+    for (let x = 0; x <= PAGE_W + 2; x += 2) d += ` L${x.toFixed(1)},${(A / 2 * (1 - Math.cos(2 * Math.PI * x / P))).toFixed(2)}`;
+    return d + ` L${(PAGE_W + 4).toFixed(1)},-1 Z`; };
+  document.querySelectorAll('.divider:not(.cover) .wave path').forEach(p => p.setAttribute('d', wave(170, 18)));
+  // dotted flow: one dot exactly on each end
+  document.querySelectorAll('.flow-line path.dots').forEach(pth => {
+    const len = pth.getTotalLength(), n = Math.max(1, Math.round(len / 7));
+    pth.style.strokeDasharray = `0 ${len / n}`;
+  });
+  document.addEventListener('keydown', e => { if (e.key === 'g' || e.key === 'G') document.body.classList.toggle('show-grid'); });
+  // self-talk: curved dotted arrows from the woman (her head, measured in the picture) to each card
+  const drawChipArrows = () => document.querySelectorAll('.chips-fig').forEach(fig => {
+    fig.querySelector(':scope > svg.arrows')?.remove();
+    const f = fig.getBoundingClientRect(), k = fig.offsetWidth / f.width, img = fig.querySelector('img').getBoundingClientRect();
+    const ox = (img.left - f.left + img.width * 0.80) * k, oy = (img.top - f.top + img.height * 0.40) * k;
+    const NS = 'http://www.w3.org/2000/svg', svg = document.createElementNS(NS, 'svg');
+    svg.setAttribute('class', 'arrows'); svg.setAttribute('aria-hidden', 'true'); svg.setAttribute('viewBox', `0 0 ${fig.offsetWidth} ${fig.offsetHeight}`);
+    svg.innerHTML = '<defs><marker id="chip-arrow" viewBox="0 0 10 10" refX="0" refY="5" markerWidth="9" markerHeight="9" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0.5 L10 5 L0 9.5 Z"/></marker></defs>';
+    fig.querySelectorAll('li').forEach(li => { const r = li.getBoundingClientRect();
+      const ex = (r.left - f.left) * k - 12, ey = (r.top - f.top + r.height / 2) * k;
+      const p = document.createElementNS(NS, 'path'); p.setAttribute('class', 'dots');
+      p.setAttribute('d', `M${ox},${oy} C${ox + (ex - ox) * 0.55},${oy} ${ex - (ex - ox) * 0.45},${ey} ${ex},${ey}`);
+      p.setAttribute('marker-end', 'url(#chip-arrow)'); svg.append(p);
+      const len = p.getTotalLength(), n = Math.max(1, Math.round(len / 7)); p.style.strokeDasharray = `0 ${len / n}`; });
+    fig.prepend(svg);
+  });
+  // opener title sits 64pt above the painting's wave; overflow check on text pages
+  const settle = () => {
+    drawChipArrows();
+    document.querySelectorAll('.divider:not(.cover)').forEach(pg => {
+      const art = pg.querySelector('.art'), head = pg.querySelector('.head');
+      const pt = pg.getBoundingClientRect().width / PAGE_W;
+      head.style.bottom = (art.getBoundingClientRect().height / pt + 64) + 'pt';
+    });
+    document.querySelectorAll('.page .area').forEach(a => {
+      const last = a.lastElementChild; if (!last) return;
+      const over = last.getBoundingClientRect().bottom - a.getBoundingClientRect().bottom;
+      const pg = a.closest('.page'); pg.dataset.over = Math.round(over);
+      pg.classList.toggle('overflow', over > 1);
+    });
+  };
+  Promise.all([document.fonts.ready, ...[...document.images].map(im => im.complete ? 0 : new Promise(r => { im.onload = im.onerror = r; }))]).then(settle);
+</script>
+</body>
+</html>

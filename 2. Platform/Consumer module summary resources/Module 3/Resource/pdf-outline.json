@@ -1,0 +1,68 @@
+[
+ {
+  "title": "What You Will Learn",
+  "page": 2
+ },
+ {
+  "title": "Looking back at last week",
+  "page": 3,
+  "children": [
+   {
+    "title": "Previous Module Recap: Retraining Your Brain Where to Sleep",
+    "page": 3
+   }
+  ]
+ },
+ {
+  "title": "Chapter 1: How the Sun Sets the Rhythm",
+  "page": 5,
+  "children": [
+   {
+    "title": "What is the Clock?",
+    "page": 6
+   },
+   {
+    "title": "Resetting Your Clock",
+    "page": 8
+   },
+   {
+    "title": "Light and Night Strategies",
+    "page": 9
+   }
+  ]
+ },
+ {
+  "title": "Chapter 2: Sunrise: Starting the Day with Light",
+  "page": 10,
+  "children": [
+   {
+    "title": "Mornings and Daytime",
+    "page": 11
+   }
+  ]
+ },
+ {
+  "title": "Chapter 3: The Day: Moving Through It",
+  "page": 13,
+  "children": [
+   {
+    "title": "Staying Active",
+    "page": 14
+   }
+  ]
+ },
+ {
+  "title": "Chapter 4: Sunset: Turning the Lights Down at Night",
+  "page": 18,
+  "children": [
+   {
+    "title": "Night Light",
+    "page": 19
+   }
+  ]
+ },
+ {
+  "title": "Bringing it all together",
+  "page": 23
+ }
+]

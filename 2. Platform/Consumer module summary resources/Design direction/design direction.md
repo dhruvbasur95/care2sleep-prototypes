@@ -123,6 +123,15 @@ with their words and the date.
 | **A cover picture that floats on white**: an object or scene placed in the middle of the page with no ground and no wash. Every cover keeps Module 1's composition: a ground running edge to edge along the bottom and a wash rising from it, fading up into white paper, the picture in the lower part of the page | *"its not on same lines as module 1, i.e. gradual fade/bottom/lower third image"* · 2026-11-26 |
 | **The man from the Module 7 knowledge video** in any resource art | *"dont use the male person from module 7 knowledge video"* · 2026-11-26 |
 | **An icon on every box by reflex.** A key-point box gets no icon when the content right above it already carries icons (the three ingredient rows), and an icon is never placed where it can't share the left edge of the icons above it | *"not necessary a box like this will need icon, as the content above already has so many icons, also this icon in yellow box does not align vertically left to the once above, so best not to add in such instance"* · 2026-11-26 |
+| **Detailed or busy pictures**, and a character who changes from picture to picture. One idea per picture, the main concept only, plain background; the same two people throughout a resource (Modules 3–4: the older woman in the golden cardigan, her care partner in the red-orange jumper) | *"simplify the images, too detailed, and make the character consistent"*, *"simplify the images, focus on main key concept"* · 2026-12-08 |
+| **A picture narrower than the text column** (dead space beside it). Full-width figures fill the text width at their own proportions; if a picture is too tall at full width, paint it wider (21:9), never shrink it into a corner | *"image not full width, make sure it does not gets cropped"*, *"dead space on right"* · 2026-12-08 |
+| **Flat vector charts.** A chart or diagram is painted in the watercolour style, kept as simple as the vector version, with its labels laid over it as live text (never painted in) | *"change to visual style, I like the simplicity though. keep that in mind"* · 2026-12-08 |
+| **Chart labels scattered at different heights.** Labels share one row at the top; each points to its part of the curve with a thin line ending in a dot | *"alertness post lunch … sleep all to be horizontally aligned"* · 2026-12-08 |
+| **Pictures of uneven size in one list.** Every picture in a list is the same size and shape | *"images not consistent dimension"* · 2026-12-08 |
+| **Icons of uneven visual size.** Lucide glyphs differ in weight, so each sits in an identical round disc | *"icons not consistent size"* · 2026-12-08 |
+| **Zig-zag steps whose titles drift from their icons.** A list of steps or ways is a vertical path: icon discs in one column, each title level with its disc, joined by a straight dotted line, no arrows | *"the titles dont align properly with icons. we can change to vertical layout with no arrows"* · 2026-12-08 |
+| **A long list of pictures where icons would do.** Short lists (four items or fewer of plain advice) use painted spot icons: one object, white ground, the same square size | *"change to just simple icons (not outline style but image icons)"* · 2026-12-08 |
+| **A hard-edged painted shape against the page** (cover curtains). Large shapes dissolve into the wash and paper, painted into the art, not faded in code | *"can the curtains subtle fade away / mix with background?"* · 2026-12-08 |
 
 ## 3. Brand
 
@@ -169,6 +178,7 @@ Both are already in the project (`@fontsource-variable/atkinson-hyperlegible-nex
   the knowledge videos and modules. Never stock photography. The paper ground the art
   is painted on is **removed or made transparent** for print (see below); it never
   shows as a cream or grey patch. The pillow mascot is the one flat-vector element.
+- **Look in the Dyads Figma consumer storyboard first** (direct instruction, 2026-12-08: *"check figma file for reference under consumer modules storyboard shots to find resembling images"*): file `lGIneTcS89J0QjwyekDCjc`, one page per consumer module. Every shot a source names is there, plus close matches for the rest; paint only what is missing.
 - **Use clean originals only.** Never a screenshot of a Figma storyboard card (those
   carry titles, "Image pending" and narration text), never an image copied out of a
   Word doc when the original exists. Originals for the coach videos live in
@@ -290,6 +300,12 @@ Each is designed once and reused identically in every module:
 | **Comparison** | Two opposed statements from the source ("BED = AWAKE, WORRY, FRUSTRATION VS. BED = SLEEP, RELAXATION"): inside the pale-yellow key-point box, two white cards side by side (8 pt radius), each a small "BED =" label (Atkinson 12/18 bold purple) over the words (Atkinson 16/24 bold `purple-900`), with "VS." in a 36 pt `purple-500` disc between them (white 11 pt, 11.78:1). Words and order unchanged (direct instruction, 2026-11-26: *"re-imagine how to show same in different way, while still keeping same yellow box"*) |
 | **Formula line** | A source line written as an equation ("Bed + sleep = strong sleep connection"): Atkinson 15/24 bold on a flat lilac or pale-yellow strip, 8 pt radius, after its lead-in sentence (Module 2) |
 | **Picture list** | A short list where each item has its own picture (Module 2's bed habits): one row per item, a 108 pt picture beside the text, hairlines between rows only |
+| **Painted chart** | A watercolour chart (alertness curve, weekly light grid) with live labels: one row of labels at the top, thin pointer lines ending in a dot, axis words under it; an optional centred title under the chart (the user's exception to left-align, 2026-12-08). On a subtle `purple-50` panel when the art has a white ground (tint the art's paper to the panel by multiply, so no white box shows). Module 3 |
+| **Icon path** | Vertical list of steps or ways: 72 pt `purple-50` discs with a 32 pt lucide icon in one column, titles (Atkinson 16/24 bold purple) level with their discs, a straight dotted `purple-400` line between discs, no arrows. Module 3 (morning light), Module 4 (muscle relaxation) |
+| **Icon chain** | A short cause chain in one row (Module 4's high stress → disrupt sleep): four discs on a dotted line, a label centred under each |
+| **Word cards with arrows** | A picture beside a column of `purple-50` word cards, each with its own icon; curved dotted arrows (solid arrowhead) run from the person in the picture to each card. Module 4 self-talk |
+| **Spot-icon rows** | Advice rows (Module 4 sleep hygiene): a 60 pt painted spot icon, then the source-bold lead in Atkinson purple and the text |
+| **Organisation card** | Support services: numbered name (Atkinson 16/24 purple), dot list, phone numbers highlighted (source bold), website as a link; hairlines between cards only. Module 4 |
 | **Closing** | "Bringing it all together" recap and its reflection prompts |
 
 ## 8. Icons
