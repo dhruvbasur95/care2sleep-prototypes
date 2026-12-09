@@ -12,8 +12,8 @@
  *   python3 "06. verify-slides.py" "05. Modules/Module 10/Module 10.md" "../2. Platform/prototype/src/data/module10Content.ts"
  *   python3 "09. verify-transcription.py" "05. Modules/Module 10/Module 10.md" "../2. Platform/prototype/src/data/module10Content.ts"
  *
- * The knowledge video is a placeholder (the scenario video was embedded
- * 2026-12-08 from an id the user supplied). Art (cast: mother + son): the
+ * Both videos are embedded from ids the user supplied: the scenario video
+ * 2026-12-08, the knowledge video 2026-12-09. Art (cast: mother + son): the
  * module cover and the three chapter covers were drawn 2026-12-08; the image
  * blocks, accordion art and summary banner are still placeholders. There is no `brief`/`script` — a `<Video block>` is only
  * its id, and an `<Image block>`'s description is a brief for the artist.
@@ -233,9 +233,9 @@ const M10_CHAPTER_1: ChapterContent = {
           heading: 'Fatigue vs. Sleepiness',
           subheading: 'Fatigue and sleepiness can overlap and may be difficult to separate.',
         },
-        // Knowledge video (fatigue vs. sleepiness). No YouTube id yet, so the
-        // placeholder renders.
-        { tag: 'video', variant: 'knowledge' },
+        // Knowledge video (fatigue vs. sleepiness). Embedded 2026-12-09 from an
+        // id the user supplied.
+        { tag: 'video', variant: 'knowledge', youtubeId: 'P0ijiUmkbT4' },
       ],
     },
     {
@@ -1159,5 +1159,5 @@ export const CONTENT_FLAGS: string[] = [
   'Slide 3, quote 1 opens with a straight quote and closes with a curly one ("Some days I have more energy than others.”). Not visible: quote marks are not carried into the quote text.',
   'Slide 13\'s Flip cards row has a Topic / concept cell, "The 3 Ps: Pace, Plan and Prioritise". The revision block renders the Title row and the terms, not that column.',
   'The Click to reveal blocks (slides 8, 15 and 22) name the speaker in their Topic / concept column ("Dyad might say…"). The block does not render that column.',
-  'The source gives neither video block a YouTube id. Slide 14 (scenario) was embedded from an id the user supplied (2026-12-08); slide 5 (knowledge) still renders as a placeholder.',
+  'The source gives neither video block a YouTube id. Slide 14 (scenario) was embedded from an id the user supplied (2026-12-08); slide 5 (knowledge) was embedded the same way (2026-12-09).',
 ]

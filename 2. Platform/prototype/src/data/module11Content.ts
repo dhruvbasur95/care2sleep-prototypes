@@ -17,8 +17,8 @@
  * but no `<Slide start block>`. Slide 20 is built as its own slide, as Module
  * 5's slide 14 was — see `CONTENT_FLAGS`.
  *
- * The knowledge video is a placeholder (the scenario video was embedded
- * 2026-12-09 from an id the user supplied). Art (cast: the grey-bearded older
+ * Both videos are embedded from ids the user supplied (scenario and
+ * knowledge, both 2026-12-09). Art (cast: the grey-bearded older
  * man living with dementia and the curly-haired woman as his carer, user
  * 2026-12-09: "Male + female carer"; the coach is Module 10's) was drawn
  * 2026-12-09: module cover, three chapter covers, image blocks on slides 4, 5
@@ -612,9 +612,9 @@ const M11_CHAPTER_2: ChapterContent = {
           subtitle: 'The Traffic Light of Wellbeing',
           body: 'The traffic light framework is one tool that can help dyads recognise when they are coping well, beginning to struggle, or may need additional support. Let\'s explore what each zone looks like and how dyads can recognise their own signs of wellbeing and when they may need to take action.',
         },
-        // Knowledge video (the Traffic Light of Wellbeing). No YouTube id yet,
-        // so the placeholder renders; its narration brief stays in module.md.
-        { tag: 'video', variant: 'knowledge' },
+        // Knowledge video (the Traffic Light of Wellbeing), embedded 2026-12-09
+        // from an id the user supplied; its narration brief stays in module.md.
+        { tag: 'video', variant: 'knowledge', youtubeId: 'ebuPCjmwROk' },
         {
           // Flip cards. The source's Topic / concept cell ("Revision") is not
           // rendered by the block.
@@ -1198,5 +1198,5 @@ export const CONTENT_FLAGS: string[] = [
   'Slide 22, Case scenario block_1 case 2: the coach\'s line opens with a straight quote and closes with a curly one ("…overwhelming?”). Not visible: quote marks are not carried into the chat turns.',
   'Slide 19\'s accordion: the Green and Amber prompts are first person ("What helps me…", "What small changes can I make?"), the Red prompts third person ("What do they need to do right now?"), and the last mixes both ("…things you can realistically stick to today/tonight to get them through?").',
   'The Click to reveal blocks (slides 14 and 21) name the speaker in their Topic / concept column ("Dyad might say…"), and slide 13\'s Flip cards row has a Topic / concept cell ("Revision"). The blocks do not render that column.',
-  'The source gives neither video block a YouTube id. Slide 20 (scenario) was embedded from an id the user supplied (2026-12-09); slide 13 (knowledge) still renders as a placeholder. The Image blocks\' Reference links (slides 4, 5, 19) are blank too; images render as placeholders.',
+  'The source gives neither video block a YouTube id. Slide 20 (scenario) was embedded from an id the user supplied (2026-12-09); slide 13 (knowledge) was embedded the same way (2026-12-09). The Image blocks\' Reference links (slides 4, 5, 19) are blank too; images render as placeholders.',
 ]
