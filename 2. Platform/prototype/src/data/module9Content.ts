@@ -13,8 +13,8 @@
  *   python3 "06. verify-slides.py" "05. Modules/Module 9/Module 9.md" "../2. Platform/prototype/src/data/module9Content.ts"
  *   python3 "09. verify-transcription.py" "05. Modules/Module 9/Module 9.md" "../2. Platform/prototype/src/data/module9Content.ts"
  *
- * Slide 7's scenario video is embedded (2026-12-03); slide 12's knowledge
- * video is still a placeholder. There is no `brief`/`script` — a
+ * Both videos are embedded: slide 7's scenario video (2026-12-03) and slide
+ * 12's knowledge video (2026-12-09). There is no `brief`/`script` — a
  * `<Video block>` is only its id, and an `<Image block>`'s description is a brief for the artist.
  *
  * Inline emphasis is kept as the source's own markdown and rendered by
@@ -507,8 +507,8 @@ const M9_CHAPTER_2: ChapterContent = {
             'The aim is to explore different approaches, find what feels comfortable and enjoyable, and identify strategies that can be used in everyday life to support relaxation, wellbeing and better sleep.',
         },
         // Knowledge video (Deep Breathing, Worry Journal, Self-Talk, Progressive
-        // Muscle Relaxation). No YouTube id yet, so the placeholder renders.
-        { tag: 'video', variant: 'knowledge' },
+        // Muscle Relaxation). Embedded 2026-12-09 from an id the user supplied.
+        { tag: 'video', variant: 'knowledge', youtubeId: '2p0l8zUJiq8' },
         {
           tag: 'text-3',
           subtitle: 'Different people find different things relaxing',
@@ -1076,5 +1076,5 @@ export const CONTENT_FLAGS: string[] = [
   'Slide 15\'s Know Why body has a stray space: "their own wellbeing ." ',
   'Slide 20, You Might Also Hear row 4: "Use practical solutions such as:" has four sub-bullets in the .docx. The list renders one level deep, so they show as siblings.',
   'The Click to reveal blocks (slides 14 and 20) name the speaker in their Topic / concept column ("Dyad might say…"). The block does not render that column.',
-  'The source gives neither video block a YouTube id. Slide 7 (scenario) was embedded from an id the user supplied (2026-12-03); slide 12 (knowledge) still renders as a placeholder.',
+  'The source gives neither video block a YouTube id. Slide 7 (scenario) was embedded from an id the user supplied (2026-12-03); slide 12 (knowledge) was embedded the same way (2026-12-09).',
 ]
